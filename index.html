@@ -204,12 +204,16 @@ function media(u,dir){
 }
 function cardHtml(x,ic,dir){return '<div class="card"><div class="ic">'+ic+'</div><h3>'+esc(x.t)+'</h3>'+media(x.u,dir)+'</div>'}
 function loadList(dir,done,file){
-  var r=new XMLHttpRequest();
-  r.open("GET",dir+"/"+(file||"list.txt")+"?v="+Date.now());
-  if(r.overrideMimeType)r.overrideMimeType("text/plain; charset=UTF-8");
-  r.onload=function(){done(r.status==200?parseList(r.responseText):[])};
-  r.onerror=function(){done([])};
-  r.send();
+  function get(name,cb){
+    var r=new XMLHttpRequest();
+    r.open("GET",dir+"/"+name+"?v="+Date.now());
+    if(r.overrideMimeType)r.overrideMimeType("text/plain; charset=UTF-8");
+    r.onload=function(){cb(r.status==200?parseList(r.responseText):[])};
+    r.onerror=function(){cb([])};
+    r.send();
+  }
+  if(file){get(file,done);return}
+  get("list.txt",function(a){get("files.txt",function(b){done(a.concat(b))})});
 }
 loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){return cardHtml(x,"🎬","video")}).join("")});
 loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"🎧","audio")}).join("")});
