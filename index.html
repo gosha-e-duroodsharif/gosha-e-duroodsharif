@@ -99,6 +99,7 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-align:center;box-shadow:var(--shadow);font-size:1.05rem}
 .social{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .social a{color:#fff;text-decoration:none;font-weight:700;padding:0 22px;border-radius:26px}
+#l-site{background:var(--gold);color:#241800!important}
 #l-yt{background:#d62323}#l-fb{background:#1877f2}#l-wa{background:#1fa855}
 .contact{text-align:center}
 .fl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;direction:ltr;max-width:1040px;margin:0 auto}
@@ -120,6 +121,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <div class="cta">
     <a class="b gold" href="#live">لائیو دیکھیں</a>
     <a class="b ghost" id="h-fb" href="#" target="_blank" rel="noopener">فیس بک پیج</a>
+    <a class="b ghost" id="h-site" href="#" rel="noopener">🌐 دوسری سائٹ</a>
     <a class="b ghost" id="h-yt" href="#" target="_blank" rel="noopener">▶ یوٹیوب سبسکرائب</a>
   </div>
   <div class="arch"></div>
@@ -179,6 +181,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
     <a id="l-yt" href="#">یوٹیوب</a>
     <a id="l-fb" href="#">فیس بک</a>
     <a id="l-wa" href="#">واٹس ایپ</a>
+    <a id="l-site" href="#" rel="noopener">🌐 دوسری سائٹ</a>
   </div>
 </section>
 </main>
@@ -191,6 +194,11 @@ var LINKS={
   fb:"https://www.facebook.com/share/19p4B91yuo/",
   wa:"https://wa.me/920000000000",
   web:"#"
+};
+/* دونوں ویب سائٹس کے لنک (ایک دوسرے سے جڑے ہوئے) */
+var SITES={
+  gh:"https://gosha-e-duroodsharif.github.io/gosha-e-duroodsharif/",
+  nl:"https://gosha-e-duroodshariflive.netlify.app/"
 };
 /* ================================== */
 
@@ -296,6 +304,12 @@ document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click"
 })();
 $("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2);
 $("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt;
+(function(){
+  var onNl=/netlify\.app$/i.test(location.hostname);
+  var url=onNl?SITES.gh:SITES.nl;
+  var label=onNl?"🌐 گِٹ ہب ویب سائٹ":"🌐 لائیو ویب سائٹ";
+  ["h-site","l-site"].forEach(function(id){var a=$(id);a.href=url;a.textContent=label});
+})();
 $("l-yt").href=LINKS.yt;$("l-fb").href=LINKS.fb;$("l-wa").href=LINKS.wa;$("h-fb").href=LINKS.fb;
 </script>
 </body>
