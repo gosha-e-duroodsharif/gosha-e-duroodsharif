@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -120,12 +120,13 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <div class="cta">
     <a class="b gold" href="#live">لائیو دیکھیں</a>
     <a class="b ghost" id="h-fb" href="#" target="_blank" rel="noopener">فیس بک پیج</a>
+    <a class="b ghost" id="h-yt" href="#" target="_blank" rel="noopener">▶ یوٹیوب سبسکرائب</a>
   </div>
   <div class="arch"></div>
 </header>
 
 <nav><div>
-  <a href="#live">لائیو</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
+  <a href="#live">لائیو</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
 </div></nav>
 
 <main>
@@ -138,6 +139,16 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
     <button class="tab" data-k="page">فیس بک پیج</button>
   </div>
   <div class="live" id="livebox"></div>
+</section>
+
+<section id="youtube">
+  <h2>ہمارا یوٹیوب چینل</h2><div class="orn">✦ ✦ ✦</div>
+  <div class="live">
+    <p><b>چینل کی تازہ ویڈیوز</b></p>
+    <div class="vid"><iframe id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <a class="b gold" id="yt-sub" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل سبسکرائب کریں</a>
+    <a class="b ghost" id="yt-open" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل کھولیں</a>
+  </div>
 </section>
 
 <section id="bayan-video">
@@ -193,13 +204,13 @@ function parseList(txt){
    .map(function(l){var p=l.split("|").map(function(s){return s.trim()});return {t:p[0],u:p[1]||"",c:p[2]||""}})
    .filter(function(x){return x.t&&x.u});
 }
-function pth(dir,u){return /^(https?:)?\/\//i.test(u)||u.indexOf("/")>-1?u:dir+"/"+encodeURI(u)}
+function pth(dir,u){return /^(https?:)?\/\//i.test(u)||u.indexOf("/")>-1?u:dir+"/"+encodeURIComponent(u)}
 function ytId(u){var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/);return m?m[1]:null}
 function media(u,dir){
   var id=ytId(u),p=pth(dir,u);
   if(id)return '<div class="cv"><iframe src="https://www.youtube.com/embed/'+id+'" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
-  if(/\.(mp4|webm|ogv|m4v)(\?|$)/i.test(u))return '<video controls preload="none" playsinline src="'+esc(p)+'" style="width:100%;border-radius:10px;margin-top:6px"></video>';
-  if(/\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(u))return '<audio controls preload="none" src="'+esc(p)+'" style="width:100%;margin-top:8px"></audio>';
+  if(/\.(mp4|webm|ogv|m4v|mov)(\?|$)/i.test(u))return '<video controls preload="none" playsinline src="'+esc(p)+'" style="width:100%;border-radius:10px;margin-top:6px"></video>';
+  if(/\.(mp3|m4a|ogg|oga|wav|aac|opus|flac)(\?|$)/i.test(u))return '<audio controls preload="none" src="'+esc(p)+'" style="width:100%;margin-top:8px"></audio>';
   return '<a href="'+esc(p)+'" target="_blank" rel="noopener">کھولیں</a>';
 }
 function cardHtml(x,ic,dir){return '<div class="card"><div class="ic">'+ic+'</div><h3>'+esc(x.t)+'</h3>'+media(x.u,dir)+'</div>'}
@@ -283,6 +294,8 @@ document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click"
   drawLive(start);
   if(start!="yt"){var l=document.getElementById("live");if(l&&l.scrollIntoView)l.scrollIntoView()}
 })();
+$("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2);
+$("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt;
 $("l-yt").href=LINKS.yt;$("l-fb").href=LINKS.fb;$("l-wa").href=LINKS.wa;$("h-fb").href=LINKS.fb;
 </script>
 </body>

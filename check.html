@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:820px;margin:0 auto;padding:18px;line-height:1.9;background:#fbf8ef;color:#16261d}
+h1{font-size:1.3rem;color:#0e7a45}
+.r{padding:4px 10px;border-radius:8px;margin:4px 0;direction:ltr;text-align:left;word-break:break-all;font-size:.95rem}
+.ok{background:#dff3e5}.bad{background:#fbdcdc}.warn{background:#fff3cd}
+b{font-weight:700}
+</style></head><body>
+<h1>Website check (جانچ)</h1>
+<p>Har line ke saamne <b>OK</b> (theek) ya <b>MISSING</b> (Netlify par nahi mili) likha hoga.</p>
+<div id="out"></div>
+<script>
+var out=document.getElementById("out");
+function add(cls,txt){var d=document.createElement("div");d.className="r "+cls;d.textContent=txt;out.appendChild(d)}
+function req(method,url,cb){var r=new XMLHttpRequest();r.open(method,url+(method=="GET"?"?v="+Date.now():""));if(method=="GET"&&r.overrideMimeType)r.overrideMimeType("text/plain; charset=UTF-8");r.onload=function(){cb(r.status,r.responseText)};r.onerror=function(){cb(0,"")};r.send()}
+function parse(t){return t.split(/\r?\n/).map(function(l){return l.replace(/^\uFEFF/,"").trim()}).filter(function(l){return l&&l.charAt(0)!="#"}).map(function(l){var p=l.split("|").map(function(s){return s.trim()});return{t:p[0],u:p[1]||""}}).filter(function(x){return x.t&&x.u})}
+function fpath(dir,u){return /^https?:/i.test(u)?u:(u.indexOf("/")>-1?u:dir+"/"+encodeURIComponent(u))}
+function checkList(dir,name,cb){
+  var url=dir+"/"+name;
+  req("GET",url,function(s,txt){
+    if(s!=200){add(name=="files.txt"?"warn":"bad",url+"  ->  "+(name=="files.txt"?"not found (agar is folder mein mp3/mp4 hai to update-lists.bat chalayen aur dobara upload karein)":"MISSING"));cb();return}
+    var items=parse(txt);
+    add("ok",url+"  ->  OK  ("+items.length+" item)");
+    var i=0;
+    (function next(){
+      if(i>=items.length){cb();return}
+      var it=items[i++],p=fpath(dir,it.u);
+      if(/^https?:/i.test(p)){add("ok","    "+it.t+"  ->  link");next();return}
+      req("HEAD",p,function(s2){add(s2==200?"ok":"bad","    "+it.u+"  ->  "+(s2==200?"OK":"MISSING (file Netlify par upload nahi hui)"));next()});
+    })();
+  });
+}
+function run(dirs,k,done){if(k>=dirs.length){done();return}checkList(dirs[k],"list.txt",function(){checkList(dirs[k],"files.txt",function(){run(dirs,k+1,done)})})}
+req("GET","kalam/folders.txt",function(s,txt){
+  var dirs=["audio","video"];
+  if(s!=200){add("bad","kalam/folders.txt  ->  MISSING");}
+  else{var f=parse(txt);add("ok","kalam/folders.txt  ->  OK  ("+f.length+" folder)");f.forEach(function(x){dirs.push("kalam/"+x.u)})}
+  run(dirs,0,function(){add("warn","Check mukammal.")});
+});
+</script></body></html>
