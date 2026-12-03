@@ -91,6 +91,8 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .ktitle{text-align:center;color:var(--g);margin:4px 0 12px;font-size:1.2rem}
 #qsel{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;width:100%;max-width:420px;margin:0 auto 14px;display:block}
 .qc{text-align:center;margin:0 0 12px}
+.qt{font:inherit;padding:6px 24px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.qt.on{background:var(--goldl);color:#2a1c00;font-weight:700}
 .qf{width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}
 .qp{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:inherit;font-size:.85rem;display:block;margin:6px auto 0}
 .qon{background:rgba(201,154,53,.18)}
@@ -189,14 +191,18 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
 
 <section id="quran">
   <h2>قرآنِ مجید</h2><div class="orn">✦ ✦ ✦</div>
-  <p class="qc">کنزالایمان کے ترجمے اور صراط الجنان کی تفسیر کے ساتھ (دعوتِ اسلامی)</p>
-  <select id="qsel" aria-label="سورت"></select>
-  <p class="qc">
-    <button class="b gold" id="qread">پڑھیں</button>
-    <button class="b gold" id="qlisten">سنیں</button>
-    <a class="b ghost" id="qnew" href="https://www.dawateislami.net/quran" target="_blank" rel="noopener">نئے ٹیب میں کھولیں</a>
-  </p>
-  <iframe id="qframe" class="qf" title="Quran - Dawat-e-Islami" loading="lazy"></iframe>
+  <div id="qlist">
+    <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
+    <div class="grid fgrid" id="qparas"></div>
+    <div class="grid fgrid hide" id="qsurahs"></div>
+    <p class="qc" style="margin-top:18px"><a class="b ghost" href="https://www.dawateislami.net/quran" target="_blank" rel="noopener">دعوتِ اسلامی کا قرآن (کنزالایمان اور تفسیر)</a></p>
+  </div>
+  <div id="qview" class="hide">
+    <button class="back" id="qback">→ واپس</button>
+    <h3 class="ktitle" id="qtitle"></h3>
+    <p class="qc" id="qctl"></p>
+    <div id="qtext"></div>
+  </div>
 </section>
 
 <section id="about">
@@ -268,15 +274,53 @@ loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){re
 loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"✦","audio")}).join("")});
 loadList("clips",function(items){$("g-clips").innerHTML=items.map(function(x){return cardHtml(x,"✦","clips")}).join("")});
 loadList("books",function(items){$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">✦</div><h3>'+esc(x.t)+'</h3><a class="b gold" href="'+u+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
-var QS="al-fatihah,al-baqarah,al-imran,an-nisa,al-maidah,al-anam,al-araf,al-anfal,al-taubah,yunus,hud,yusf,ar-rad,ibrahim,al-hijr,an-nahl,al-isra,al-kahf,maryam,taha,al-anbiya,al-hajj,al-muminun,an-nur,al-furqan,ash-shuara,an-naml,al-qasas,al-ankabut,ar-rum,luqman,as-sajdah,al-ahzab,saba,fatir,yasin,as-saffat,sad,az-zumar,ghafir,fussilat,ash-shura,az-zukhruf,ad-dukhan,al-jasia,al-ahqaf,muhammad,al-fath,al-hujurat,qaf,az-zariyat,at-tur,an-najm,al-qamar,ar-rahman,al-waqiah,al-hadid,al-mujadilah,al-hashr,al-mumtahinah,as-saff,al-jumuah,al-munafiqun,at-taghabun,at-talaq,at-tahrim,al-mulk,al-qalam,al-haqqah,al-maarij,nuh,al-jin,al-muzzammil,al-mudassir,al-qiyamah,ad-dahr,al-mursalat,an-naba,an-naziat,abasa,at-takwir,al-infitar,al-mutaffifin,al-inshiqaq,al-buruj,at-tariq,al-ala,al-ghashiyah,al-fajr,al-balad,ash-shams,al-lail,ad-duha,alam-nashrah,at-tin,al-alaq,al-qadr,al-baiyinah,az-zilzal,al-adiyat,al-qariah,at-takasur,al-asr,al-humazah,al-fil,quraish,al-maun,al-kausar,al-kafiroon,an-nasr,al-lahab,al-ikhlas,al-falaq,an-nas".split(",");
-var QC=0;
-function qshow(u){$("qframe").src=u;$("qnew").href=u}
-function qgo(i){QC=i;qshow("https://www.dawateislami.net/quran/surah-"+QS[i])}
-$("qread").addEventListener("click",function(){qgo(QC)});
-$("qlisten").addEventListener("click",function(){qshow("https://www.dawateislami.net/quran/quran-audio")});
-$("qsel").innerHTML=QS.map(function(x,i){return '<option value="'+i+'">'+(i+1)+". "+x.split("-").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(" ")+'</option>'}).join("");
-$("qsel").addEventListener("change",function(){qgo(+this.value)});
-qgo(0);
+var PARAS="الٓمّٓ,سَیَقُوْلُ,تِلْكَ الرُّسُلُ,لَنْ تَنَالُوا,وَ الْمُحْصَنٰتُ,لَا یُحِبُّ اللّٰهُ,وَ اِذَا سَمِعُوْا,وَ لَوْ اَنَّنَا,قَالَ الْمَلَاُ,وَ اعْلَمُوْۤا,یَعْتَذِرُوْنَ,وَ مَا مِنْ دَآبَّةٍ,وَ مَاۤ اُبَرِّئُ,رُبَمَا,سُبْحٰنَ الَّذِیْۤ,قَالَ اَلَمْ,اِقْتَرَبَ لِلنَّاسِ,قَدْ اَفْلَحَ,وَ قَالَ الَّذِیْنَ,اَمَّنْ خَلَقَ,اُتْلُ مَاۤ اُوْحِیَ,وَ مَنْ یَّقْنُتْ,وَ مَا لِیَ,فَمَنْ اَظْلَمُ,اِلَیْهِ یُرَدُّ,حٰمٓ,قَالَ فَمَا خَطْبُكُمْ,قَدْ سَمِعَ اللّٰهُ,تَبٰرَكَ الَّذِیْ,عَمَّ".split(",");
+var QP=new Audio(),QA=[],QI=-1,QALL=false;
+function qget(u,cb){fetch(u).then(function(r){return r.json()}).then(cb).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں۔</p>'})}
+function qmark(){var v=document.querySelectorAll("#qtext .qv");for(var k=0;k<v.length;k++)v[k].classList.toggle("qon",k==QI)}
+function qstop(){QALL=false;QP.pause();QI=-1;qmark()}
+function qplay(i,all){
+  if(i>=QA.length){qstop();return}
+  QALL=all;QI=i;QP.src=QA[i];
+  var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){});
+  qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
+}
+QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
+function qopen(kind,n,title){
+  qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
+  $("qtitle").textContent=title;$("qctl").innerHTML="";
+  $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
+  document.getElementById("quran").scrollIntoView();
+  qget("https://api.alquran.cloud/v1/"+kind+"/"+n+"/editions/quran-uthmani,ur.jalandhry,ar.alafasy",function(j){
+    var a=j.data[0].ayahs,u=j.data[1].ayahs,au=j.data[2]?j.data[2].ayahs:[];
+    QA=au.map(function(x){return x.audio});
+    if(QA.length)$("qctl").innerHTML='<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button>';
+    $("qtext").innerHTML=a.map(function(x,i){
+      var h=(kind=="juz"&&x.numberInSurah==1&&x.surah)?'<h3 class="ktitle">'+esc(x.surah.name)+'</h3>':'';
+      return h+'<div class="qv"><p class="qa">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</p><p class="qu">'+esc(u[i].text)+'</p>'+(QA[i]?'<button class="qp" data-i="'+i+'" title="سنیں">▶</button>':'')+'</div>';
+    }).join("");
+  });
+}
+$("qparas").innerHTML=PARAS.map(function(x,i){return '<button class="folder" data-k="juz" data-n="'+(i+1)+'" data-t="پارہ '+(i+1)+' — '+x+'"><span class="fic">✦</span><b>پارہ '+(i+1)+'<br>'+x+'</b></button>'}).join("");
+fetch("https://api.alquran.cloud/v1/surah").then(function(r){return r.json()}).then(function(j){
+  $("qsurahs").innerHTML=j.data.map(function(x){return '<button class="folder" data-k="surah" data-n="'+x.number+'" data-t="'+esc(x.name)+'"><span class="fic">✦</span><b>'+x.number+'. '+esc(x.name)+'<br>'+esc(x.englishName)+'</b></button>'}).join("");
+}).catch(function(){$("qsurahs").innerHTML='<p class="empty">سورتوں کی فہرست لوڈ نہیں ہو سکی۔</p>'});
+document.querySelectorAll(".qt").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".qt").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("qparas").classList.toggle("hide",b.getAttribute("data-q")!="qparas");
+  $("qsurahs").classList.toggle("hide",b.getAttribute("data-q")!="qsurahs");
+})});
+$("qlist").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-k]"):null;
+  if(b)qopen(b.getAttribute("data-k"),b.getAttribute("data-n"),b.getAttribute("data-t"));
+});
+$("qback").addEventListener("click",function(){qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide")});
+$("qview").addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest("#qall")){qplay(0,true);return}
+  if(t.closest("#qstop")){qstop();return}
+  var b=t.closest(".qp");if(b)qplay(+b.getAttribute("data-i"),false);
+});
 var KFOLDERS=[];
 function openFolder(i){
   var f=KFOLDERS[i];if(!f)return;
