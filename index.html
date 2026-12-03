@@ -121,7 +121,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <div class="cta">
     <a class="b gold" href="#live">لائیو دیکھیں</a>
     <a class="b ghost" id="h-fb" href="#" target="_blank" rel="noopener">فیس بک پیج</a>
-    <a class="b ghost" id="h-site" href="#" rel="noopener">🌐 دوسری سائٹ</a>
+    <a class="b ghost" id="h-site" href="#" rel="noopener">دوسری سائٹ</a>
     <a class="b ghost" id="h-yt" href="#" target="_blank" rel="noopener">▶ یوٹیوب سبسکرائب</a>
   </div>
   <div class="arch"></div>
@@ -181,7 +181,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
     <a id="l-yt" href="#">یوٹیوب</a>
     <a id="l-fb" href="#">فیس بک</a>
     <a id="l-wa" href="#">واٹس ایپ</a>
-    <a id="l-site" href="#" rel="noopener">🌐 دوسری سائٹ</a>
+    <a id="l-site" href="#" rel="noopener">دوسری سائٹ</a>
   </div>
 </section>
 </main>
@@ -198,7 +198,7 @@ var LINKS={
 /* دونوں ویب سائٹس کے لنک (ایک دوسرے سے جڑے ہوئے) */
 var SITES={
   gh:"https://gosha-e-duroodsharif.github.io/gosha-e-duroodsharif/",
-  nl:"https://gosha-e-duroodshariflive.netlify.app/"
+  cf:"https://gosha-e-duroodsharif-live.pages.dev/"
 };
 /* ================================== */
 
@@ -305,9 +305,9 @@ document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click"
 $("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2);
 $("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt;
 (function(){
-  var onNl=/netlify\.app$/i.test(location.hostname);
-  var url=onNl?SITES.gh:SITES.nl;
-  var label=onNl?"🌐 گِٹ ہب ویب سائٹ":"🌐 لائیو ویب سائٹ";
+  var onNl=/pages\.dev$/i.test(location.hostname);
+  var url=onNl?SITES.gh:SITES.cf;
+  var label=onNl?"گِٹ ہب ویب سائٹ":"لائیو ویب سائٹ";
   ["h-site","l-site"].forEach(function(id){var a=$(id);a.href=url;a.textContent=label});
 })();
 $("l-yt").href=LINKS.yt;$("l-fb").href=LINKS.fb;$("l-wa").href=LINKS.wa;$("h-fb").href=LINKS.fb;
