@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -90,6 +90,9 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .back{font-family:inherit;border:1px solid var(--g);background:transparent;color:var(--g);padding:0 16px;border-radius:20px;font-weight:700;cursor:pointer;margin-bottom:6px}
 .ktitle{text-align:center;color:var(--g);margin:4px 0 12px;font-size:1.2rem}
 #qsel{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;width:100%;max-width:420px;margin:0 auto 14px;display:block}
+.qc{text-align:center;margin:0 0 12px}
+.qp{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:inherit;font-size:.85rem;display:block;margin:6px auto 0}
+.qon{background:rgba(201,154,53,.18)}
 .qv{border-bottom:1px solid var(--line);padding:10px 4px}
 .qa{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:1.6rem;line-height:2.4;text-align:center;direction:rtl;margin:0}
 .qu{font-size:1rem;line-height:2;text-align:center;opacity:.85;margin:0}
@@ -247,25 +250,44 @@ function loadList(dir,done,file){
     var r=new XMLHttpRequest();
     r.open("GET",dir+"/"+name+"?v="+Date.now());
     if(r.overrideMimeType)r.overrideMimeType("text/plain; charset=UTF-8");
-    r.onload=function(){cb(r.status==200?parseList(r.responseText):[])};
+    r.onload=function(){var t=r.responseText||"";cb(r.status==200&&!/^\s*<(!doctype|html)/i.test(t)?parseList(t):[])};
     r.onerror=function(){cb([])};
     r.send();
   }
   if(file){get(file,done);return}
   get("list.txt",function(a){get("files.txt",function(b){done(a.concat(b))})});
 }
-loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){return cardHtml(x,"🎬","video")}).join("")});
-loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"🎧","audio")}).join("")});
-loadList("clips",function(items){$("g-clips").innerHTML=items.map(function(x){return cardHtml(x,"🎞️","clips")}).join("")});
-loadList("books",function(items){$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">📖</div><h3>'+esc(x.t)+'</h3><a class="b gold" href="'+u+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
+loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){return cardHtml(x,"✦","video")}).join("")});
+loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"✦","audio")}).join("")});
+loadList("clips",function(items){$("g-clips").innerHTML=items.map(function(x){return cardHtml(x,"✦","clips")}).join("")});
+loadList("books",function(items){$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">✦</div><h3>'+esc(x.t)+'</h3><a class="b gold" href="'+u+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
 function qget(u,cb){fetch(u).then(function(r){return r.json()}).then(cb).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں۔</p>'})}
+var QP=new Audio(),QA=[],QI=-1,QALL=false;
+function qmark(){var v=document.querySelectorAll("#qtext .qv");for(var k=0;k<v.length;k++)v[k].classList.toggle("qon",k==QI)}
+function qstop(){QALL=false;QP.pause();QI=-1;qmark()}
+function qplay(i,all){
+  if(i>=QA.length){qstop();return}
+  QALL=all;QI=i;QP.src=QA[i];
+  var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){});
+  qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
+}
+QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
 function qload(n){
+  qstop();
   $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
-  qget("https://api.alquran.cloud/v1/surah/"+n+"/editions/quran-uthmani,ur.jalandhry",function(j){
-    var a=j.data[0].ayahs,u=j.data[1].ayahs;
-    $("qtext").innerHTML=a.map(function(x,i){return '<div class="qv"><p class="qa">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</p><p class="qu">'+esc(u[i].text)+'</p></div>'}).join("");
+  qget("https://api.alquran.cloud/v1/surah/"+n+"/editions/quran-uthmani,ur.jalandhry,ar.alafasy",function(j){
+    var a=j.data[0].ayahs,u=j.data[1].ayahs,au=j.data[2]?j.data[2].ayahs:[];
+    QA=au.map(function(x){return x.audio});
+    var ctl=QA.length?'<p class="qc"><button class="b gold" id="qall">▶ پوری سورت سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button></p>':'';
+    $("qtext").innerHTML=ctl+a.map(function(x,i){return '<div class="qv"><p class="qa">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</p><p class="qu">'+esc(u[i].text)+'</p>'+(QA[i]?'<button class="qp" data-i="'+i+'" title="سنیں">▶</button>':'')+'</div>'}).join("");
   });
 }
+$("qtext").addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  if(t.closest("#qall")){qplay(0,true);return}
+  if(t.closest("#qstop")){qstop();return}
+  var b=t.closest(".qp");if(b)qplay(+b.getAttribute("data-i"),false);
+});
 qget("https://api.alquran.cloud/v1/surah",function(j){
   $("qsel").innerHTML=j.data.map(function(s){return '<option value="'+s.number+'">'+s.number+'. '+esc(s.name)+' ('+esc(s.englishName)+')</option>'}).join("");
   qload(1);
@@ -278,7 +300,7 @@ function openFolder(i){
   $("ktitle").textContent=f.t;$("g-kalam").innerHTML="";
   var dir="kalam/"+f.u;
   loadList(dir,function(items){
-    $("g-kalam").innerHTML=items.length?items.map(function(x){return cardHtml(x,"🕌",dir)}).join(""):'<p class="empty">اس فولڈر میں ابھی کچھ شامل نہیں کیا گیا۔</p>';
+    $("g-kalam").innerHTML=items.length?items.map(function(x){return cardHtml(x,"✦",dir)}).join(""):'<p class="empty">اس فولڈر میں ابھی کچھ شامل نہیں کیا گیا۔</p>';
   });
 }
 $("kfold").addEventListener("click",function(e){
@@ -288,7 +310,7 @@ $("kfold").addEventListener("click",function(e){
 $("kback").addEventListener("click",function(){$("kopen").classList.add("hide");$("kfold").classList.remove("hide")});
 loadList("kalam",function(items){
   KFOLDERS=items;
-  $("kfold").innerHTML=items.map(function(x,i){return '<button class="folder" data-i="'+i+'"><span class="fic">📁</span><b>'+esc(x.t)+'</b></button>'}).join("");
+  $("kfold").innerHTML=items.map(function(x,i){return '<button class="folder" data-i="'+i+'"><span class="fic">✦</span><b>'+esc(x.t)+'</b></button>'}).join("");
 },"folders.txt");
 
 
