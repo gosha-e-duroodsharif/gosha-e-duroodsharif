@@ -1,0 +1,4 @@
+# ہر لائن:  عنوان | ویڈیو فائل کا نام یا یوٹیوب لنک
+# مثال:
+# پہلا کلپ | clip1.mp4
+# دوسرا کلپ | https://www.youtube.com/shorts/ABCDEFGHIJK

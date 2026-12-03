@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -89,6 +89,10 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .fic{font-size:2.4rem;line-height:1.6}
 .back{font-family:inherit;border:1px solid var(--g);background:transparent;color:var(--g);padding:0 16px;border-radius:20px;font-weight:700;cursor:pointer;margin-bottom:6px}
 .ktitle{text-align:center;color:var(--g);margin:4px 0 12px;font-size:1.2rem}
+#qsel{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;width:100%;max-width:420px;margin:0 auto 14px;display:block}
+.qv{border-bottom:1px solid var(--line);padding:10px 4px}
+.qa{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:1.6rem;line-height:2.4;text-align:center;direction:rtl;margin:0}
+.qu{font-size:1rem;line-height:2;text-align:center;opacity:.85;margin:0}
 .empty{text-align:center;color:var(--muted);grid-column:1/-1}
 .hide{display:none}
 .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
@@ -128,7 +132,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
 </header>
 
 <nav><div>
-  <a href="#live">لائیو</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
+  <a href="#live">لائیو</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
 </div></nav>
 
 <main>
@@ -158,6 +162,11 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <div class="grid" id="g-video"></div>
 </section>
 
+<section id="clips">
+  <h2>مختصر کلپس</h2><div class="orn">✦ ✦ ✦</div>
+  <div class="grid" id="g-clips"></div>
+</section>
+
 <section id="bayan-audio">
   <h2>بیان (آڈیو)</h2><div class="orn">✦ ✦ ✦</div>
   <div class="grid" id="g-audio"></div>
@@ -167,6 +176,17 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <h2>کلام</h2><div class="orn">✦ ✦ ✦</div>
   <div class="grid fgrid" id="kfold"></div>
   <div id="kopen" class="hide"><button class="back" id="kback">→ واپس فولڈرز</button><h3 id="ktitle" class="ktitle"></h3><div class="grid" id="g-kalam"></div></div>
+</section>
+
+<section id="books">
+  <h2>کتب (پی ڈی ایف)</h2><div class="orn">✦ ✦ ✦</div>
+  <div class="grid" id="g-books"></div>
+</section>
+
+<section id="quran">
+  <h2>قرآنِ مجید</h2><div class="orn">✦ ✦ ✦</div>
+  <select id="qsel" aria-label="سورت"></select>
+  <div id="qtext"></div>
 </section>
 
 <section id="about">
@@ -236,6 +256,21 @@ function loadList(dir,done,file){
 }
 loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){return cardHtml(x,"🎬","video")}).join("")});
 loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"🎧","audio")}).join("")});
+loadList("clips",function(items){$("g-clips").innerHTML=items.map(function(x){return cardHtml(x,"🎞️","clips")}).join("")});
+loadList("books",function(items){$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">📖</div><h3>'+esc(x.t)+'</h3><a class="b gold" href="'+u+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
+function qget(u,cb){fetch(u).then(function(r){return r.json()}).then(cb).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں۔</p>'})}
+function qload(n){
+  $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
+  qget("https://api.alquran.cloud/v1/surah/"+n+"/editions/quran-uthmani,ur.jalandhry",function(j){
+    var a=j.data[0].ayahs,u=j.data[1].ayahs;
+    $("qtext").innerHTML=a.map(function(x,i){return '<div class="qv"><p class="qa">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</p><p class="qu">'+esc(u[i].text)+'</p></div>'}).join("");
+  });
+}
+qget("https://api.alquran.cloud/v1/surah",function(j){
+  $("qsel").innerHTML=j.data.map(function(s){return '<option value="'+s.number+'">'+s.number+'. '+esc(s.name)+' ('+esc(s.englishName)+')</option>'}).join("");
+  qload(1);
+});
+$("qsel").addEventListener("change",function(){qload(this.value)});
 var KFOLDERS=[];
 function openFolder(i){
   var f=KFOLDERS[i];if(!f)return;
