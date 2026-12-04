@@ -520,7 +520,7 @@ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https:
   if(!j.items||!j.items.length)return;
   $("yt-grid").innerHTML=j.items.map(function(x){var m=(x.link||"").match(/[?&]v=([\w-]{11})/);if(!m)return"";return '<button class="card ytv" data-id="'+m[1]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+m[1]+'/mqdefault.jpg" alt=""><h3>'+esc(x.title)+'</h3></button>'}).join("");
 }).catch(function(){});
-$("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt;
+$("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt+"/videos";
 (function(){
   var onNl=/pages\.dev$/i.test(location.hostname);
   var url=onNl?SITES.gh:SITES.cf;
@@ -588,8 +588,8 @@ render();
 /* ===== آسان طریقہ: یوٹیوب پلے لسٹ =====
    یوٹیوب پر پلے لسٹ بنائیں، اس کا لنک یہاں "" کے اندر پیسٹ کریں۔
    اس کے بعد جو ویڈیو پلے لسٹ میں ڈالیں گے وہ سائٹ پر خود آ جائے گی۔ */
-var PLAYLIST_VIDEO="";  /* بیان (ویڈیو) کی پلے لسٹ کا لنک */
-var PLAYLIST_CLIPS="";  /* مختصر کلپس کی پلے لسٹ کا لنک */
+var PLAYLIST_VIDEO="https://www.youtube.com/playlist?list=PLXXm1sZTIL6Y";  /* بیان (ویڈیو) کی پلے لسٹ کا لنک */
+var PLAYLIST_CLIPS="UUSHC71EHeBfGRPpm3ugsptzsg";  /* مختصر کلپس کی پلے لسٹ کا لنک */
 (function(){
 function pid(u){var m=String(u).match(/[?&]list=([\w-]+)/);return m?m[1]:(/^[\w-]{12,}$/.test(u)?u:"")}
 function load(u,boxId){
@@ -609,6 +609,38 @@ function load(u,boxId){
   }).catch(function(){});
 }
 load(PLAYLIST_VIDEO,"g-video-pl");load(PLAYLIST_CLIPS,"g-clips-pl");
+})();
+</script>
+<script>
+/* ===== چینل کی ساری ویڈیوز دکھانے کے لیے (اختیاری) =====
+   یوٹیوب API Key یہاں "" کے اندر لکھیں۔ خالی رہے تو پہلے جیسا چلتا رہے گا۔ */
+var YT_API_KEY="";
+(function(){
+if(!YT_API_KEY||typeof CHANNEL_ID==="undefined")return;
+var old=document.getElementById("yt-grid");if(!old)return;
+old.style.display="none";
+var box=document.createElement("div");box.className="grid";box.style.marginTop="12px";
+var more=document.createElement("button");more.className="b gold";more.type="button";more.style.marginTop="10px";more.textContent="مزید ویڈیوز";more.style.display="none";
+old.parentNode.insertBefore(box,old.nextSibling);box.parentNode.insertBefore(more,box.nextSibling);
+var token="";
+function load(){
+  var u="https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=24&playlistId=UU"+CHANNEL_ID.slice(2)+"&key="+encodeURIComponent(YT_API_KEY)+(token?"&pageToken="+token:"");
+  fetch(u).then(function(r){return r.json()}).then(function(j){
+    if(!j.items){old.style.display="";return}
+    j.items.forEach(function(x){
+      var sn=x.snippet||{},id=sn.resourceId&&sn.resourceId.videoId;
+      if(!id||/^(Private|Deleted) video$/.test(sn.title))return;
+      var b=document.createElement("button");b.className="card ytv";b.setAttribute("data-id",id);
+      var im=document.createElement("img");im.loading="lazy";im.alt="";im.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
+      var h=document.createElement("h3");h.textContent=sn.title;
+      b.appendChild(im);b.appendChild(h);box.appendChild(b);
+    });
+    token=j.nextPageToken||"";more.style.display=token?"":"none";
+  }).catch(function(){old.style.display=""});
+}
+box.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-id]"):null;if(b&&typeof ytPlay==="function")ytPlay(b.getAttribute("data-id"))});
+more.addEventListener("click",load);
+load();
 })();
 </script>
 </body>
