@@ -67,6 +67,9 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff3b3b;margin-left:8px;box-shadow:0 0 0 0 rgba(255,59,59,.7);animation:pl 1.4s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 12px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
 .live p{margin:2px 0}
+.ytv{padding:0;overflow:hidden;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.ytv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ytv h3{padding:8px 10px;font-size:.9rem;line-height:1.8}
 .vid{position:relative;width:100%;aspect-ratio:16/9;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
 .fbbox{max-width:500px;height:600px;margin:10px auto;border-radius:12px;overflow:hidden;background:#fff}
 .fbbox iframe{width:100%;height:100%;border:0}
@@ -91,11 +94,13 @@ h2+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:va
 .ktitle{text-align:center;color:var(--g);margin:4px 0 12px;font-size:1.2rem}
 #qsel{font:inherit;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;width:100%;max-width:420px;margin:0 auto 14px;display:block}
 .qc{text-align:center;margin:0 0 12px}
+.qpl{display:inline-block;margin-top:4px;padding:1px 14px;border-radius:20px;background:var(--goldl);color:#2a1c00;font-size:.85rem;font-weight:700}
 .qt{font:inherit;padding:6px 24px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
 .qt.on{background:var(--goldl);color:#2a1c00;font-weight:700}
 .qf{width:100%;height:70vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}
 .qp{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:inherit;font-size:.85rem;display:block;margin:6px auto 0}
 .qon{background:rgba(201,154,53,.18)}
+.qa .qv{display:inline;border:0;padding:0 2px;cursor:pointer;border-radius:6px}
 .qv{border-bottom:1px solid var(--line);padding:10px 4px}
 .qa{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:1.6rem;line-height:2.4;text-align:center;direction:rtl;margin:0}
 .qu{font-size:1rem;line-height:2;text-align:center;opacity:.85;margin:0}
@@ -158,6 +163,8 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
   <div class="live">
     <p><b>چینل کی تازہ ویڈیوز</b></p>
     <div class="vid"><iframe id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grid" id="yt-grid" style="margin-top:12px"></div>
+    <button class="b ghost" id="yt-all" style="margin-top:6px">پوری ویڈیوز کی فہرست</button>
     <a class="b gold" id="yt-sub" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل سبسکرائب کریں</a>
     <a class="b ghost" id="yt-open" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل کھولیں</a>
   </div>
@@ -195,8 +202,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
     <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
     <div class="grid fgrid" id="qparas"></div>
     <div class="grid fgrid hide" id="qsurahs"></div>
-    <p class="qc" style="margin-top:18px"><a class="b ghost" href="https://www.dawateislami.net/quran" target="_blank" rel="noopener">دعوتِ اسلامی کا قرآن (کنزالایمان اور تفسیر)</a></p>
-  </div>
+    </div>
   <div id="qview" class="hide">
     <button class="back" id="qback">→ واپس</button>
     <h3 class="ktitle" id="qtitle"></h3>
@@ -207,7 +213,7 @@ footer{text-align:center;padding:16px 12px 22px;background:var(--gd);color:#d8e6
 
 <section id="about">
   <h2>ہمارے بارے میں</h2><div class="orn">✦ ✦ ✦</div>
-  <div class="about">فیضِ رضا ایک اسلامی پلیٹ فارم ہے، جس کا مقصد سرکار کے بیانات، قلندری کلام، درودِ شریف اور سرکار کی تعلیمات کو عام کرنا ہے۔</div>
+  <div class="about">فیضِ رضا ایک اسلامی پلیٹ فارم ہے، جس کا مقصد صوفی شوکت رضا سرکار کے بیانات، قلندری کلام، درودِ شریف اور سرکار کی تعلیمات کو عام کرنا ہے۔</div>
 </section>
 
 <section id="contact" class="contact">
@@ -286,24 +292,34 @@ function qplay(i,all){
   qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
 }
 QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
-function qopen(kind,n,title){
+function qopen(kind,n,title,auto){
   qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
   $("qtitle").textContent=title;$("qctl").innerHTML="";
   $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
   document.getElementById("quran").scrollIntoView();
-  qget("https://api.alquran.cloud/v1/"+kind+"/"+n+"/editions/quran-uthmani,ur.jalandhry,ar.alafasy",function(j){
-    var a=j.data[0].ayahs,u=j.data[1].ayahs,au=j.data[2]?j.data[2].ayahs:[];
+  var base="https://api.alquran.cloud/v1/"+kind+"/"+n+"/";
+  function qj(ed){return fetch(base+ed).then(function(r){return r.json()}).then(function(j){return j.data.ayahs})}
+  Promise.all([qj("quran-uthmani"),qj("ar.alafasy").catch(function(){return []})]).then(function(r){
+    var a=r[0],au=r[1],html="",open=false;
     QA=au.map(function(x){return x.audio});
-    if(QA.length)$("qctl").innerHTML='<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button>';
-    $("qtext").innerHTML=a.map(function(x,i){
-      var h=(kind=="juz"&&x.numberInSurah==1&&x.surah)?'<h3 class="ktitle">'+esc(x.surah.name)+'</h3>':'';
-      return h+'<div class="qv"><p class="qa">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</p><p class="qu">'+esc(u[i].text)+'</p>'+(QA[i]?'<button class="qp" data-i="'+i+'" title="سنیں">▶</button>':'')+'</div>';
-    }).join("");
-  });
+    if(QA.length)$("qctl").innerHTML='<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button><br><small>کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی</small>';
+    a.forEach(function(x,i){
+      var newS=(i==0||(kind=="juz"&&x.numberInSurah==1));
+      if(newS){
+        if(open)html+="</p>";
+        if(kind=="juz"&&x.surah)html+='<h3 class="ktitle">'+esc(x.surah.name)+'</h3>';
+        html+='<p class="qa">';open=true;
+      }
+      html+='<span class="qv" data-i="'+i+'">'+esc(x.text)+' ﴿'+x.numberInSurah+'﴾</span> ';
+    });
+    if(open)html+="</p>";
+    $("qtext").innerHTML=html;
+    if(auto&&QA.length)qplay(0,true);
+  }).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔</p>'});
 }
-$("qparas").innerHTML=PARAS.map(function(x,i){return '<button class="folder" data-k="juz" data-n="'+(i+1)+'" data-t="پارہ '+(i+1)+' — '+x+'"><span class="fic">✦</span><b>پارہ '+(i+1)+'<br>'+x+'</b></button>'}).join("");
+$("qparas").innerHTML=PARAS.map(function(x,i){return '<button class="folder" data-k="juz" data-n="'+(i+1)+'" data-t="پارہ '+(i+1)+' — '+x+'"><span class="fic">✦</span><b>پارہ '+(i+1)+'<br>'+x+'<br><span class="qpl" data-auto="1">▶ سنیں</span></b></button>'}).join("");
 fetch("https://api.alquran.cloud/v1/surah").then(function(r){return r.json()}).then(function(j){
-  $("qsurahs").innerHTML=j.data.map(function(x){return '<button class="folder" data-k="surah" data-n="'+x.number+'" data-t="'+esc(x.name)+'"><span class="fic">✦</span><b>'+x.number+'. '+esc(x.name)+'<br>'+esc(x.englishName)+'</b></button>'}).join("");
+  $("qsurahs").innerHTML=j.data.map(function(x){return '<button class="folder" data-k="surah" data-n="'+x.number+'" data-t="'+esc(x.name)+'"><span class="fic">✦</span><b>'+x.number+'. '+esc(x.name)+'<br>'+esc(x.englishName)+'<br><small>'+(x.revelationType=="Meccan"?"مکی":"مدنی")+' · '+x.numberOfAyahs+' آیات</small><br><span class="qpl" data-auto="1">▶ سنیں</span></b></button>'}).join("");
 }).catch(function(){$("qsurahs").innerHTML='<p class="empty">سورتوں کی فہرست لوڈ نہیں ہو سکی۔</p>'});
 document.querySelectorAll(".qt").forEach(function(b){b.addEventListener("click",function(){
   document.querySelectorAll(".qt").forEach(function(x){x.classList.toggle("on",x===b)});
@@ -311,15 +327,15 @@ document.querySelectorAll(".qt").forEach(function(b){b.addEventListener("click",
   $("qsurahs").classList.toggle("hide",b.getAttribute("data-q")!="qsurahs");
 })});
 $("qlist").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-k]"):null;
-  if(b)qopen(b.getAttribute("data-k"),b.getAttribute("data-n"),b.getAttribute("data-t"));
+  var t=e.target,b=t.closest?t.closest("[data-k]"):null;
+  if(b)qopen(b.getAttribute("data-k"),b.getAttribute("data-n"),b.getAttribute("data-t"),!!(t.closest&&t.closest("[data-auto]")));
 });
 $("qback").addEventListener("click",function(){qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide")});
 $("qview").addEventListener("click",function(e){
   var t=e.target;if(!t||!t.closest)return;
   if(t.closest("#qall")){qplay(0,true);return}
   if(t.closest("#qstop")){qstop();return}
-  var b=t.closest(".qp");if(b)qplay(+b.getAttribute("data-i"),false);
+  var b=t.closest(".qv");if(b&&QA.length)qplay(+b.getAttribute("data-i"),true);
 });
 var KFOLDERS=[];
 function openFolder(i){
@@ -387,7 +403,15 @@ document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click"
   drawLive(start);
   if(start!="yt"){var l=document.getElementById("live");if(l&&l.scrollIntoView)l.scrollIntoView()}
 })();
-$("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2);
+function ytAll(){$("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2)}
+function ytPlay(id){var f=$("yt-latest");f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0";if(f.scrollIntoView)f.scrollIntoView({block:"center"})}
+ytAll();
+$("yt-all").addEventListener("click",ytAll);
+$("yt-grid").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-id]"):null;if(b)ytPlay(b.getAttribute("data-id"))});
+fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL_ID)).then(function(r){return r.json()}).then(function(j){
+  if(!j.items||!j.items.length)return;
+  $("yt-grid").innerHTML=j.items.map(function(x){var m=(x.link||"").match(/[?&]v=([\w-]{11})/);if(!m)return"";return '<button class="card ytv" data-id="'+m[1]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+m[1]+'/mqdefault.jpg" alt=""><h3>'+esc(x.title)+'</h3></button>'}).join("");
+}).catch(function(){});
 $("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt;
 (function(){
   var onNl=/pages\.dev$/i.test(location.hostname);
