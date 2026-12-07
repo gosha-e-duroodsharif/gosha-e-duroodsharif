@@ -3,3 +3,6 @@ dhamal 1 | dhamal-1.mp3
 dhamal 2 | dhamal-2.mp3
 dhamal 3 | dhamal-3.mp3
 dhamal 4 | dhamal-4.mp3
+dhamal 5 | dhamal-5.mp3
+dhamal 6 | dhamal-6.mp3
+dhamal 7 | dhamal-7.mp3
