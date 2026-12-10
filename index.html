@@ -468,6 +468,7 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 
 <section id="quran">
   <h2>قرآنِ مجید</h2><div class="orn">✦ ✦ ✦</div>
+  <p class="qc"><label for="qrec"><b>🎧 قاری منتخب کریں:</b></label><br><select id="qrec" style="font:inherit;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#0f0f0f;max-width:100%;min-width:260px"></select></p>
   <div id="qlist">
     <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
     <div class="grid fgrid" id="qparas"></div>
@@ -556,26 +557,69 @@ loadList("books",function(items){var BUILTIN=[{t:"روش روشن",u:"./rawash_r
 var PARAS="الٓمّٓ,سَیَقُوْلُ,تِلْكَ الرُّسُلُ,لَنْ تَنَالُوا,وَ الْمُحْصَنٰتُ,لَا یُحِبُّ اللّٰهُ,وَ اِذَا سَمِعُوْا,وَ لَوْ اَنَّنَا,قَالَ الْمَلَاُ,وَ اعْلَمُوْۤا,یَعْتَذِرُوْنَ,وَ مَا مِنْ دَآبَّةٍ,وَ مَاۤ اُبَرِّئُ,رُبَمَا,سُبْحٰنَ الَّذِیْۤ,قَالَ اَلَمْ,اِقْتَرَبَ لِلنَّاسِ,قَدْ اَفْلَحَ,وَ قَالَ الَّذِیْنَ,اَمَّنْ خَلَقَ,اُتْلُ مَاۤ اُوْحِیَ,وَ مَنْ یَّقْنُتْ,وَ مَا لِیَ,فَمَنْ اَظْلَمُ,اِلَیْهِ یُرَدُّ,حٰمٓ,قَالَ فَمَا خَطْبُكُمْ,قَدْ سَمِعَ اللّٰهُ,تَبٰرَكَ الَّذِیْ,عَمَّ".split(",");
 var QP=new Audio(),QA=[],QI=-1,QALL=false;
 function qget(u,cb){fetch(u).then(function(r){return r.json()}).then(cb).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں۔</p>'})}
-function qmark(){var v=document.querySelectorAll("#qtext .qv");for(var k=0;k<v.length;k++)v[k].classList.toggle("qon",k==QI)}
+function qmark(){var v=document.querySelectorAll("#qtext .qv");for(var k=0;k<v.length;k++)v[k].classList.toggle("qon",!QSINGLE&&k==QI)}
 function qstop(){QALL=false;QP.pause();QI=-1;qmark()}
 function qplay(i,all){
+  if(QSINGLE)i=0;
   if(i>=QA.length){qstop();return}
   QALL=all;QI=i;QP.src=QA[i];
   var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){});
   qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
 }
 QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
+var QRECS=[
+ {id:"ar.abdurrahmaansudais",n:"عبدالرحمٰن السدیس",g:"امامِ کعبہ (مکہ مکرمہ)"},
+ {id:"ar.saoodshuraym",n:"سعود الشریم",g:"امامِ کعبہ (مکہ مکرمہ)"},
+ {id:"ar.mahermuaiqly",n:"ماہر المعیقلی",g:"امامِ کعبہ (مکہ مکرمہ)"},
+ {id:"ar.hudhaify",n:"علی الحذیفی",g:"امامِ مسجدِ نبوی (مدینہ منورہ)"},
+ {id:"ar.muhammadayyoub",n:"محمد ایوب",g:"امامِ مسجدِ نبوی (مدینہ منورہ)"},
+ {id:"ar.alafasy",n:"مشاری راشد العفاسی",g:"دیگر مشہور قاری"},
+ {id:"ar.abdulbasitmurattal",n:"عبدالباسط عبدالصمد",g:"دیگر مشہور قاری"},
+ {id:"ar.husary",n:"محمود خلیل الحصری",g:"دیگر مشہور قاری"},
+ {id:"ar.minshawi",n:"محمد صدیق المنشاوی",g:"دیگر مشہور قاری"},
+ {id:"ar.ahmedajamy",n:"احمد العجمی",g:"دیگر مشہور قاری"},
+ {id:"ar.muhammadjibreel",n:"محمد جبریل",g:"دیگر مشہور قاری"}
+];
+/* اپنے قاری کی آڈیو کے لیے: ہر سورت کی mp3 کا لنک لکھیں، سورت نمبر کی جگہ {n} لکھیں (001، 002 ...)
+   مثال: var QCUSTOM=[{n:"جمیل راٹھور",u:"https://example.com/jamil/{n}.mp3"}]; */
+var QCUSTOM=[];
+var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
+var QCUR=null,QSINGLE=false,QLAST=null;
+function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
+function qrecFill(list){
+  var sel=$("qrec"),groups={},order=[],h="";
+  list.forEach(function(x){if(!groups[x.g]){groups[x.g]=[];order.push(x.g)}groups[x.g].push(x)});
+  order.forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+groups[g].map(function(x){return'<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>'});
+  if(QCUSTOM.length)h+='<optgroup label="خصوصی قاری">'+QCUSTOM.map(function(x,i){return'<option value="c:'+i+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>';
+  sel.innerHTML=h;
+  var ok=false;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value==QREC)ok=true;
+  if(!ok&&sel.options.length)QREC=sel.options[0].value;
+  sel.value=QREC;qsetrec(QREC);
+}
+qrecFill(QRECS);
+fetch("https://api.alquran.cloud/v1/edition/format/audio").then(function(r){return r.json()}).then(function(j){
+  var have={};j.data.forEach(function(e){have[e.identifier]=1});
+  var f=QRECS.filter(function(x){return have[x.id]});if(f.length)qrecFill(f);
+}).catch(function(){});
+$("qrec").addEventListener("change",function(){
+  var play=QI>=0||!QP.paused;qsetrec(this.value);
+  try{localStorage.setItem("qrec",QREC)}catch(e){}
+  if(QLAST&&!$("qview").classList.contains("hide"))qopen(QLAST[0],QLAST[1],QLAST[2],play);
+});
 function qopen(kind,n,title,auto){
+  QLAST=[kind,n,title];
   qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
   $("qtitle").textContent=title;$("qctl").innerHTML="";
   $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
   document.getElementById("quran").scrollIntoView();
   var base="https://api.alquran.cloud/v1/"+kind+"/"+n+"/";
   function qj(ed){return fetch(base+ed).then(function(r){return r.json()}).then(function(j){return j.data.ayahs})}
-  Promise.all([qj("quran-uthmani"),qj("ar.alafasy").catch(function(){return []})]).then(function(r){
+  Promise.all([qj("quran-uthmani"),(QCUR&&QCUR.custom?Promise.resolve([]):qj(QREC).catch(function(){return []}))]).then(function(r){
     var a=r[0],au=r[1],html="",open=false;
-    QA=au.map(function(x){return x.audio});
-    if(QA.length)$("qctl").innerHTML='<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button><br><small>کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی</small>';
+    QSINGLE=false;
+    if(QCUR&&QCUR.custom){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
+    else QA=au.map(function(x){return x.audio});
+    $("qctl").innerHTML=QA.length?'<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button><br><small>'+(QSINGLE?"مکمل سورت چلے گی":"کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی")+'</small>':'<small>اس قاری کی آڈیو اس حصے کے لیے دستیاب نہیں، اوپر سے کوئی اور قاری چنیں</small>';
     a.forEach(function(x,i){
       var newS=(i==0||(kind=="juz"&&x.numberInSurah==1));
       if(newS){
