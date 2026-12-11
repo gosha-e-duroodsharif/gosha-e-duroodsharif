@@ -356,6 +356,27 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 #awqat .cal-f button{font:inherit;font-size:.85rem;padding:2px 16px;border:0;border-radius:999px;background:#e8edf8;color:#0b1f4b;font-weight:700;cursor:pointer}
 #awqat .cal-f i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d62839;margin-left:4px}
 .ios-tip{max-width:560px;margin:12px auto 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(240,212,138,.6);font-size:.95rem;line-height:2}
+
+/* LIVE v2: tabs + go-live panel */
+.lvtabs .tab{display:inline-flex;align-items:center;gap:8px;padding:2px 18px 2px 14px;line-height:2.1}
+.lvtabs .tab svg{width:22px;height:22px;flex:none}
+.lvtabs .tab.yt{border-color:#e00;color:#c00}.lvtabs .tab.yt.on{background:#e00;color:#fff}
+.lvtabs .tab.fb{border-color:#1877f2;color:#1877f2}.lvtabs .tab.fb.on{background:#1877f2;color:#fff}
+.lvtabs .tab.tw{border-color:#9146ff;color:#7a2fe0}.lvtabs .tab.tw.on{background:#9146ff;color:#fff}
+.lvtabs .tab.on{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lvtabs .tab.yt{color:#ff6b6b}:root:not([data-theme="light"]) .lvtabs .tab.fb{color:#6aa9ff}:root:not([data-theme="light"]) .lvtabs .tab.tw{color:#b794ff}:root:not([data-theme="light"]) .lvtabs .tab.on{color:#fff}}
+.lvmain{min-height:140px;max-width:760px;margin:0 auto}
+.golive{max-width:760px;margin:16px auto 0;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:6px 16px;box-shadow:var(--shadow)}
+.golive>summary{cursor:pointer;font-weight:700;color:var(--text);padding:6px 0;list-style:none}
+.golive>summary::-webkit-details-marker{display:none}
+.golive[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.gl-body label{display:block;font-weight:700;margin-top:10px;font-size:.95rem}
+.gl-btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.gl-btns .b{color:#fff;text-align:center;flex:1 1 220px}
+.gl-yt{background:#e00}.gl-fb{background:#1877f2}
+.gl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.gl-row input{flex:1 1 220px;min-width:0;font:inherit;font-size:.9rem;padding:6px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text)}
+.gl-note{font-size:.85rem;color:var(--muted);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -393,14 +414,34 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 <main>
 <section id="live">
   <h2>لائیو نشریات</h2><div class="orn">✦ ✦ ✦</div>
-  <div class="live-row">
-    <div class="live" id="live-yt"></div>
-    <div class="live" id="live-web"></div>
+  <div class="tabs lvtabs" id="lv-tabs">
+    <button type="button" class="tab yt on" data-k="yt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#f00"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>یوٹیوب</span></button>
+    <button type="button" class="tab fb" data-k="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.4 19v-6h2l.4-2.4h-2.4V9.2c0-.7.3-1.2 1.3-1.2h1.2V5.9c-.2 0-1-.1-1.800-.1-1.800 0-3 1.100-3 3.100v1.700H9v2.400h2.100v6z" fill="#fff"/></svg><span>فیس بک</span></button>
+    <button type="button" class="tab tw" data-k="web"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#9146ff"/><path d="M7 6h10v7l-3 3h-2l-2 2v-2H7zM10 9v3h1V9zm3 0v3h1V9z" fill="#fff"/></svg><span>ویب لائیو</span></button>
+    <button type="button" class="tab fb" data-k="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M6 8h12v8H6zM8 10v4h8v-4z" fill="#fff"/></svg><span>فیس بک پیج</span></button>
   </div>
-  <div class="live-row">
-    <div class="live" id="live-fb"></div>
-    <div class="live" id="live-page"></div>
-  </div>
+  <div class="live lvmain" id="lv-main"></div>
+  <details class="golive" id="golive">
+    <summary>🎙 لائیو شروع کریں (منتظم کے لیے)</summary>
+    <div class="gl-body">
+      <p>اپنے فون یا کمپیوٹر سے لائیو شروع کرنے کے لیے نیچے سے پلیٹ فارم چنیں:</p>
+      <div class="gl-btns">
+        <a class="b gl-yt" href="https://studio.youtube.com/channel/UCC71EHeBfGRPpm3ugsptzsg/livestreaming" target="_blank" rel="noopener">▶ یوٹیوب پر لائیو شروع کریں</a>
+        <a class="b gl-fb" href="https://www.facebook.com/live/producer" target="_blank" rel="noopener">f فیس بک پر لائیو شروع کریں</a>
+      </div>
+      <p class="gl-note">یوٹیوب پر لائیو شروع ہوتے ہی وہ اس صفحے پر خود بخود نظر آنے لگتا ہے۔</p>
+      <label for="fb-in">فیس بک لائیو شروع کرنے کے بعد اس ویڈیو کا لنک یہاں لگائیں:</label>
+      <div class="gl-row">
+        <input id="fb-in" type="url" dir="ltr" placeholder="https://www.facebook.com/.../videos/...">
+        <button type="button" class="b gold" id="fb-go">یہاں دکھائیں</button>
+      </div>
+      <div id="fb-share" class="gl-share" style="display:none">
+        <label for="fb-link">یہ لنک سب کو بھیجیں تاکہ وہ بھی یہی لائیو دیکھیں:</label>
+        <div class="gl-row"><input id="fb-link" type="text" dir="ltr" readonly><button type="button" class="b gold" id="fb-copy">کاپی کریں</button></div>
+      </div>
+      <p id="gl-msg" class="gl-note" role="status"></p>
+    </div>
+  </details>
 </section>
 
 <section id="awqat">
@@ -684,7 +725,7 @@ var FB_PAGE="https://www.facebook.com/share/19p4B91yuo/";
 /* اگر کسی خاص فیس بک لائیو ویڈیو کو دکھانا ہو تو اس کا لنک یہاں لکھیں، ورنہ خالی رہنے دیں */
 var FB_LIVE="";
 var LIVE_ID={yt:"live-yt",web:"live-web",fb:"live-fb",page:"live-page"};
-function drawLive(k){
+function liveHtml(k){
   var h;
   if(k=="web"){
     h='<p><span class="dot"></span><b>ویب لائیو</b></p><div class="vid"><iframe src="https://player.twitch.tv/?channel='+TWITCH+'&parent='+location.hostname+'&autoplay=false&muted=false" title="Twitch Live" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p><a class="b gold" style="margin-top:6px" href="https://www.twitch.tv/'+TWITCH+'" target="_blank" rel="noopener">ٹوئچ پر کھولیں</a>';
@@ -701,12 +742,37 @@ function drawLive(k){
     }
     h='<p><span class="dot"></span><b>فیس بک لائیو</b></p>'+box+'<a class="b gold" style="margin-top:6px" href="'+LINKS.fb+'" target="_blank" rel="noopener">فیس بک پر کھولیں</a>';
   }
-  $(LIVE_ID[k]).innerHTML=h;
+  return h;
+}
+var FB_OK=/^https:\/\/((www|m|web)\.)?facebook\.com\/|^https:\/\/fb\.watch\//;
+function showLive(k){
+  var bs=document.querySelectorAll("#lv-tabs .tab");
+  for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-k")==k)}
+  $("lv-main").innerHTML=liveHtml(k);
 }
 (function(){
-  var q=new URLSearchParams(location.search),f=q.get("fb");
-  if(f&&/^https:\/\/((www|m|web)\.)?facebook\.com\/|^https:\/\/fb\.watch\//.test(f)){FB_LIVE=f}
-  ["yt","web","fb","page"].forEach(drawLive);
+  var q=new URLSearchParams(location.search),f=q.get("fb"),start="yt";
+  if(f&&FB_OK.test(f)){FB_LIVE=f;start="fb"}
+  var bs=document.querySelectorAll("#lv-tabs .tab");
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener("click",function(){showLive(this.getAttribute("data-k"))})}
+  showLive(start);
+  var inp=$("fb-in"),msg=$("gl-msg"),box=$("fb-share"),out=$("fb-link");
+  function shareFor(v){return location.origin+location.pathname+"?fb="+encodeURIComponent(v)+"#live"}
+  if(FB_LIVE){inp.value=FB_LIVE}
+  $("fb-go").addEventListener("click",function(){
+    var v=inp.value.trim();
+    if(!FB_OK.test(v)){msg.textContent="براہِ کرم فیس بک کا درست لنک لکھیں (https://www.facebook.com/... یا https://fb.watch/...)";return}
+    FB_LIVE=v;showLive("fb");
+    out.value=shareFor(v);box.style.display="block";
+    msg.textContent="فیس بک لائیو اوپر چل پڑا ہے۔ نیچے والا لنک سب کو بھیج دیں۔";
+    var m=$("lv-main");if(m.scrollIntoView)m.scrollIntoView({block:"center",behavior:"smooth"});
+  });
+  $("fb-copy").addEventListener("click",function(){
+    out.select();out.setSelectionRange(0,9999);
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    if(!ok&&navigator.clipboard){navigator.clipboard.writeText(out.value);ok=true}
+    msg.textContent=ok?"لنک کاپی ہو گیا۔":"لنک کو دبا کر کاپی کر لیں۔";
+  });
 })();
 function ytAll(){$("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2)}
 function ytPlay(id){var f=$("yt-latest");f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0";if(f.scrollIntoView)f.scrollIntoView({block:"center"})}
