@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<title>چیٹ — گوشہ درود شریف فیضِ رضا</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:#efeae2;color:#111;font-size:16px;line-height:1.7}
+header{background:#0b1f4b;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;display:flex;align-items:center;gap:10px}
+header a{color:#fff;text-decoration:none;font-size:1.4rem}
+header .t{flex:1;line-height:1.4}
+header .t b{display:block}
+header .t small{opacity:.8;font-size:.78rem}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer}
+#list{flex:1;overflow-y:auto;padding:10px 10px 6px;background:#efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23d9d2c5'/%3E%3C/svg%3E")}
+.m{max-width:82%;width:fit-content;margin:3px 0;padding:5px 9px 3px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12);word-break:break-word;position:relative}
+.m.ot{background:#fff;margin-right:auto;margin-left:0;border-top-left-radius:2px}
+.m.me{background:#d9fdd3;margin-left:auto;margin-right:0;border-top-right-radius:2px}
+.m .n{font-size:.82rem;font-weight:700;line-height:1.5}
+.m .n i{font-style:normal;background:#d62839;color:#fff;border-radius:8px;padding:0 6px;font-size:.7rem;margin-inline-start:6px}
+.m .x{white-space:pre-wrap}
+.m img{display:block;max-width:100%;border-radius:8px;margin:3px 0;cursor:pointer}
+.m audio{display:block;width:230px;max-width:100%;margin:4px 0}
+.m .tm{font-size:.68rem;color:#667;text-align:left;direction:ltr;line-height:1.3}
+.m .ad{display:flex;gap:6px;justify-content:flex-start}
+.m .ad button{border:0;background:#eee;border-radius:10px;font-size:.78rem;padding:0 8px;cursor:pointer}
+#st{text-align:center;font-size:.78rem;color:#667;padding:2px;min-height:20px}
+.bar{display:flex;gap:6px;align-items:flex-end;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#f0f2f5}
+.bar textarea{flex:1;border:0;border-radius:22px;padding:8px 14px;font:inherit;resize:none;max-height:110px;height:42px;outline:0}
+.bar button{border:0;border-radius:50%;width:42px;height:42px;font-size:1.15rem;cursor:pointer;background:#fff;flex:none}
+.bar #send{background:#0b1f4b;color:#fff}
+.rec{display:none;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#f0f2f5}
+.rec span{flex:1;color:#d62839;font-weight:700}
+.rec button{border:0;border-radius:20px;padding:6px 16px;font:inherit;cursor:pointer}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+#ov div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
+#ov input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:10px 0}
+#ov button{background:#0b1f4b;color:#fff;border:0;border-radius:20px;padding:8px 26px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" aria-label="واپس">→</a>
+  <div class="t"><b>گوشہ درود شریف فیضِ رضا — گروپ چیٹ</b><small id="who"></small></div>
+  <button id="bell" title="آواز">🔔</button>
+  <button id="ed" title="نام بدلیں">✎</button>
+  <button id="key" title="ایڈمن">🔑</button>
+</header>
+<div id="list"></div>
+<div id="st"></div>
+<div class="bar" id="bar">
+  <button id="att" title="تصویر">📎</button>
+  <textarea id="tx" rows="1" placeholder="پیغام لکھیں..."></textarea>
+  <button id="mic" title="وائس نوٹ">🎤</button>
+  <button id="send" title="بھیجیں">➤</button>
+</div>
+<div class="rec" id="rec"><span id="rt">🔴 ریکارڈنگ 0:00</span><button id="rc">✕ منسوخ</button><button id="rs" style="background:#0b1f4b;color:#fff">➤ بھیجیں</button></div>
+<input type="file" id="fi" accept="image/*" style="display:none">
+<div id="ov"><div><h3 style="margin:0">اپنا نام لکھیں</h3><input id="nm" maxlength="30" placeholder="مثلاً: احمد"><br><button id="ok">شروع کریں</button></div></div>
+
+<script>
+/* ===== یہاں وہی Cloudinary کی دو چیزیں لکھیں جو admin.html میں لکھی تھیں ===== */
+var CLOUD_NAME="tw5vr1yj";
+var UPLOAD_PRESET="feed_unsigned";
+/* ============================================================================ */
+var CF="https://gosha-e-duroodsharif-live.pages.dev";
+var API=/pages\.dev$/i.test(location.hostname)?"":CF;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+var uid=ls("chat_uid");if(!uid){uid="";var ch="abcdefghijklmnopqrstuvwxyz0123456789";for(var i=0;i<24;i++)uid+=ch.charAt(Math.floor(Math.random()*ch.length));ls("chat_uid",uid)}
+var name=ls("chat_name")||"",adminPass=ls("chat_ap")||"",sound=ls("chat_snd")!=="0";
+var last=0,first=true,busy=false,timer=null,sending=false;
+var COLORS=["#c0392b","#8e44ad","#2980b9","#16a085","#d35400","#2c3e50","#27ae60","#b9770e"];
+function colorOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
+function pad(n){return(n<10?"0":"")+n}
+function hm(t){var d=new Date(t),h=d.getHours();return pad(h%12||12)+":"+pad(d.getMinutes())+(h>=12?" PM":" AM")}
+function setSt(t,ms){$("st").textContent=t||"";if(ms)setTimeout(function(){if($("st").textContent===t)$("st").textContent=""},ms)}
+function who(){$("who").textContent=name?("آپ: "+name+(adminPass?" • ایڈمن":"")):""}
+function askName(){$("ov").style.display="flex";$("nm").value=name;$("nm").focus()}
+$("ok").onclick=function(){var v=$("nm").value.trim();if(!v)return;name=v.slice(0,30);ls("chat_name",name);$("ov").style.display="none";who()};
+$("nm").onkeydown=function(e){if(e.key==="Enter")$("ok").onclick()};
+$("ed").onclick=askName;
+$("bell").textContent=sound?"🔔":"🔕";
+$("bell").onclick=function(){sound=!sound;ls("chat_snd",sound?"1":"0");$("bell").textContent=sound?"🔔":"🔕"};
+var AC=null;
+function beep(){if(!sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.09)}catch(e){}}
+
+function mediaUrl(u,type){
+  if(type==="audio")return u.replace(/\.\w+$/,".mp3");
+  if(type==="image")return u.replace("/upload/","/upload/w_700,q_auto/");
+  return u;
+}
+function render(m){
+  var d=document.createElement("div");d.className="m "+(m.mine?"me":"ot");d.id="m"+m.id;
+  var h="";
+  if(!m.mine)h+='<div class="n" style="color:'+colorOf(m.name)+'">'+esc(m.name)+(m.admin?'<i>ایڈمن</i>':'')+'</div>';
+  else if(m.admin)h+='<div class="n" style="color:#d62839">ایڈمن</div>';
+  if(m.type==="image")h+='<a href="'+esc(m.url)+'" target="_blank" rel="noopener"><img loading="lazy" alt="" src="'+esc(mediaUrl(m.url,"image"))+'"></a>';
+  else if(m.type==="audio")h+='<audio controls preload="none" src="'+esc(mediaUrl(m.url,"audio"))+'"></audio>';
+  if(m.text)h+='<div class="x">'+esc(m.text)+'</div>';
+  h+='<div class="tm">'+hm(m.ts)+'</div>';
+  if(adminPass)h+='<div class="ad"><button data-a="del" data-id="'+m.id+'">🗑 حذف</button>'+(m.mine?'':'<button data-a="ban" data-id="'+m.id+'">🚫 بلاک</button>')+'</div>';
+  d.innerHTML=h;return d;
+}
+function apply(j){
+  var L=$("list"),near=(L.scrollHeight-L.scrollTop-L.clientHeight)<140,add=false,other=false;
+  (j.dels||[]).forEach(function(id){var e=$("m"+id);if(e)e.parentNode.removeChild(e)});
+  (j.msgs||[]).forEach(function(m){
+    if(m.id>last)last=m.id;
+    if($("m"+m.id))return;
+    L.appendChild(render(m));add=true;if(!m.mine)other=true;
+  });
+  if(first){
+    if(!L.children.length)setSt("ابھی کوئی پیغام نہیں، آپ پہلا پیغام لکھیں");
+    L.scrollTop=L.scrollHeight;first=false;
+  }else if(add){
+    setSt("");
+    var mineNew=(j.msgs||[]).some(function(m){return m.mine});
+    if(near||mineNew)L.scrollTop=L.scrollHeight;
+    if(other)beep();
+  }
+}
+function diag(e){
+  if(!e||e.code===undefined)return "❌ انٹرنیٹ یا کنکشن کا مسئلہ ہے";
+  if(e.code===200&&e.notJson||e.code===404)return "❌ چیٹ کا backend نہیں ملا: GitHub پر functions/api/chat فولڈر اور اس کی 4 فائلیں چیک کریں، پھر Retry deployment کریں";
+  if(e.code===500)return "❌ سرور error 500: Cloudflare میں D1 binding (نام DB، database chat) چیک کریں اور Retry deployment کریں";
+  return "❌ سرور سے جواب میں مسئلہ (کوڈ "+e.code+")";
+}
+function poll(){
+  if(busy)return;busy=true;clearTimeout(timer);
+  fetch(API+"/api/chat/messages?since="+last+"&uid="+encodeURIComponent(uid),{cache:"no-store"})
+   .then(function(r){return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t)}catch(e){}
+      if(r.ok&&j&&j.msgs)return j;
+      var er={code:r.status,notJson:!j};throw er;
+   })})
+   .then(function(j){apply(j);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
+   .catch(function(e){setSt(diag(e))})
+   .then(function(){busy=false;timer=setTimeout(poll,document.hidden?15000:3000)});
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){clearTimeout(timer);poll()}});
+
+function post(type,url,text){
+  if(!name){askName();return Promise.resolve()}
+  if(sending)return Promise.resolve();sending=true;
+  var hd={"content-type":"application/json"};if(adminPass)hd["x-pass"]=adminPass;
+  return fetch(API+"/api/chat/messages",{method:"POST",headers:hd,body:JSON.stringify({uid:uid,name:name,type:type,url:url||"",text:text||""})})
+   .then(function(r){
+     if(r.status===403)setSt("آپ کو اس چیٹ سے بلاک کر دیا گیا ہے",5000);
+     else if(r.status===429)setSt("آہستہ بھیجیں",2500);
+     else if(r.status===400)r.text().then(function(t){setSt(t==="name reserved"?"یہ نام استعمال نہیں ہو سکتا، کوئی اور نام لکھیں":"پیغام نہیں بھیجا جا سکا",4000);if(t==="name reserved")askName()});
+     else if(r.status===404||r.status===500)setSt(diag({code:r.status}),8000);
+     else if(!r.ok)setSt("بھیجنے میں مسئلہ",3000);
+     else{clearTimeout(timer);busy=false;poll()}
+     return r.ok;
+   })
+   .catch(function(){setSt("نیٹ ورک کا مسئلہ",3000)})
+   .then(function(ok){sending=false;return ok});
+}
+function sendText(){
+  var v=$("tx").value.trim();if(!v)return;
+  post("text","",v).then(function(ok){if(ok){$("tx").value="";$("tx").style.height="42px"}});
+}
+$("send").onclick=sendText;
+$("tx").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}};
+$("tx").oninput=function(){this.style.height="42px";this.style.height=Math.min(this.scrollHeight,110)+"px"};
+
+function upload(file,type,fname){
+  if(CLOUD_NAME.indexOf("YOUR_")===0){setSt("chat.html میں Cloudinary کا نام اور preset لکھیں",5000);return}
+  if(!name){askName();return}
+  var d=new FormData();if(fname)d.append("file",file,fname);else d.append("file",file);d.append("upload_preset",UPLOAD_PRESET);
+  setSt("اپلوڈ ہو رہا ہے...");
+  var x=new XMLHttpRequest();x.open("POST","https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/auto/upload");
+  x.upload.onprogress=function(e){if(e.lengthComputable)setSt("اپلوڈ ہو رہا ہے... "+Math.round(e.loaded/e.total*100)+"%")};
+  x.onload=function(){
+    if(x.status===200){setSt("");post(type,JSON.parse(x.responseText).secure_url,"")}
+    else{var m="";try{m=JSON.parse(x.responseText).error.message}catch(e){}setSt("اپلوڈ ناکام: "+m,5000)}
+  };
+  x.onerror=function(){setSt("اپلوڈ ناکام (نیٹ ورک)",4000)};
+  x.send(d);
+}
+$("att").onclick=function(){$("fi").click()};
+$("fi").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>9.5*1024*1024){setSt("تصویر 10MB سے چھوٹی رکھیں",4000);return}upload(f,"image")};
+
+/* وائس نوٹ */
+var rec=null,chunks=[],rStream=null,rTimer=null,rSec=0,rCancel=false;
+function recUI(on){$("bar").style.display=on?"none":"flex";$("rec").style.display=on?"flex":"none"}
+$("mic").onclick=function(){
+  if(!window.MediaRecorder||!navigator.mediaDevices){setSt("اس براؤزر میں وائس ریکارڈنگ دستیاب نہیں",4000);return}
+  if(!name){askName();return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    rStream=s;chunks=[];rCancel=false;rec=new MediaRecorder(s);
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=function(){
+      rStream.getTracks().forEach(function(t){t.stop()});clearInterval(rTimer);recUI(false);
+      var mt=rec.mimeType||"audio/webm";
+      if(rCancel||!chunks.length)return;
+      var b=new Blob(chunks,{type:mt});if(b.size<800)return;
+      upload(b,"audio","voice."+(mt.indexOf("mp4")>-1?"m4a":mt.indexOf("ogg")>-1?"ogg":"webm"));
+    };
+    rec.start();rSec=0;$("rt").textContent="🔴 ریکارڈنگ 0:00";recUI(true);
+    rTimer=setInterval(function(){rSec++;$("rt").textContent="🔴 ریکارڈنگ "+Math.floor(rSec/60)+":"+pad(rSec%60);if(rSec>=180)$("rs").onclick()},1000);
+  }).catch(function(){setSt("مائیکروفون کی اجازت نہیں ملی",4000)});
+};
+$("rs").onclick=function(){if(rec&&rec.state!=="inactive")rec.stop()};
+$("rc").onclick=function(){rCancel=true;if(rec&&rec.state!=="inactive")rec.stop()};
+
+/* ایڈمن */
+function admCall(path,id){
+  return fetch(API+"/api/chat/"+path,{method:"POST",headers:{"content-type":"application/json","x-pass":adminPass},body:JSON.stringify({id:id})});
+}
+$("key").onclick=function(){
+  if(adminPass){if(confirm("ایڈمن موڈ بند کریں؟")){adminPass="";ls("chat_ap",null);location.reload()}return}
+  var p=prompt("ایڈمن پاس ورڈ لکھیں");if(!p)return;
+  adminPass=p;
+  admCall("delete",0).then(function(r){
+    if(r.ok){ls("chat_ap",p);location.reload()}
+    else{adminPass="";setSt("پاس ورڈ غلط ہے",3000)}
+  });
+};
+$("list").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button[data-a]"):null;if(!b||!adminPass)return;
+  var id=+b.getAttribute("data-id"),a=b.getAttribute("data-a");
+  if(a==="ban"&&!confirm("اس صارف کو بلاک کریں؟ اس کے سب پیغامات بھی حذف ہو جائیں گے۔"))return;
+  if(a==="del"&&!confirm("یہ پیغام حذف کریں؟"))return;
+  admCall(a==="ban"?"ban":"delete",id).then(function(r){if(r.ok){clearTimeout(timer);busy=false;poll()}else setSt("ناکام",2500)});
+});
+
+who();if(!name)askName();poll();
+</script>
+</body>
+</html>

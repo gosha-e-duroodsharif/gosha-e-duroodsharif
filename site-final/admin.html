@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:20px auto;padding:0 12px}
+input,button{display:block;width:100%;padding:10px;margin:8px 0;font:inherit;box-sizing:border-box}
+button{background:#0b1f4b;color:#fff;border:0;border-radius:8px;cursor:pointer}
+.r{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding:6px 0}
+.r span{flex:1;word-break:break-word}.r button{width:auto;background:#d62839;margin:0}
+progress{width:100%}
+</style></head><body>
+<h2>نئی پوسٹ</h2>
+<input id="p" type="password" placeholder="پاس ورڈ">
+<input id="t" placeholder="عنوان">
+<input id="f" type="file" accept="video/*,audio/*,image/*">
+<input id="l" placeholder="یا لنک (یوٹیوب / فیس بک وغیرہ)">
+<button id="go">اپلوڈ کریں</button>
+<progress id="pg" value="0" max="100" style="display:none"></progress>
+<p id="s"></p><h3>پوسٹس</h3><div id="L"></div>
+<script>
+/* ===== یہاں اپنی Cloudinary کی دو چیزیں لکھیں ===== */
+var CLOUD_NAME="tw5vr1yj";
+var UPLOAD_PRESET="feed_unsigned";
+/* ================================================ */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+$("p").value=localStorage.getItem("ap")||"";
+function list(){fetch("/api/feed",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){
+  $("L").innerHTML=a.length?a.map(function(x){return '<div class="r"><span>'+esc(x.title||x.url)+' <small>('+x.type+')</small></span><button data-id="'+x.id+'">حذف</button></div>'}).join(""):"<p>کوئی پوسٹ نہیں</p>"})}
+$("L").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id||!confirm("حذف کریں؟"))return;
+  fetch("/api/delete",{method:"POST",headers:{"x-pass":$("p").value},body:JSON.stringify({id:id})}).then(function(r){$("s").textContent=r.ok?"حذف ہو گیا":"ناکام (پاس ورڈ؟)";list()})};
+function save(title,url,type){
+  return fetch("/api/upload",{method:"POST",headers:{"x-pass":$("p").value,"content-type":"application/json"},body:JSON.stringify({title:title,url:url,type:type})}).then(function(r){
+    if(r.ok){$("s").textContent="ہو گیا ✅";$("t").value=$("l").value=$("f").value="";list()}
+    else $("s").textContent=r.status==401?"پاس ورڈ غلط ہے":"ناکام"});
+}
+$("go").onclick=function(){
+  localStorage.setItem("ap",$("p").value);
+  var file=$("f").files[0],title=$("t").value,link=$("l").value.trim();
+  if(!file){if(!link){$("s").textContent="فائل یا لنک دیں";return}save(title,link,"link");return}
+  if(CLOUD_NAME.indexOf("YOUR_")==0){$("s").textContent="admin.html میں Cloudinary کا نام اور preset لکھیں";return}
+  var d=new FormData();d.append("file",file);d.append("upload_preset",UPLOAD_PRESET);
+  $("s").textContent="اپلوڈ ہو رہا ہے...";$("pg").style.display="block";$("pg").value=0;
+  var x=new XMLHttpRequest();x.open("POST","https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/auto/upload");
+  x.upload.onprogress=function(e){if(e.lengthComputable)$("pg").value=e.loaded/e.total*100};
+  x.onload=function(){$("pg").style.display="none";
+    if(x.status==200){var j=JSON.parse(x.responseText),t=(file.type||"").split("/")[0];save(title,j.secure_url,t)}
+    else{var m="";try{m=JSON.parse(x.responseText).error.message}catch(e){}$("s").textContent="Cloudinary ناکام: "+m}};
+  x.onerror=function(){$("pg").style.display="none";$("s").textContent="ناکام (نیٹ ورک)"};
+  x.send(d);
+};
+list();
+</script></body></html>

@@ -387,7 +387,7 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 </header>
 
 <nav><div>
-  <a href="#live">لائیو</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
+  <a href="#live">لائیو</a><a href="chat.html">💬 چیٹ</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
 </div></nav>
 
 <main>
@@ -691,7 +691,7 @@ function drawLive(k){
   }else if(k=="page"){
     h='<p><b>ہمارا فیس بک پیج</b></p><div class="fbbox"><iframe src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(FB_PAGE)+'&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false" title="Facebook Page" allow="encrypted-media" loading="lazy"></iframe></div><a class="b gold" style="margin-top:6px" href="'+LINKS.fb+'" target="_blank" rel="noopener">فیس بک پیج کھولیں</a>';
   }else if(k=="yt"){
-    h='<p><span class="dot"></span><b>یوٹیوب لائیو</b></p><div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p><a class="b gold" style="margin-top:6px" href="'+LINKS.yt+'" target="_blank" rel="noopener">یوٹیوب پر کھولیں</a>';
+    h='<p><span class="dot"></span><b>یوٹیوب لائیو</b></p><div id="ytl"><p style="margin:14px 0">لائیو چیک ہو رہا ہے...</p></div><a class="b gold" style="margin-top:6px" href="'+LINKS.yt+'" target="_blank" rel="noopener">یوٹیوب پر کھولیں</a>';
   }else{
     var box;
     if(FB_LIVE){
@@ -708,6 +708,56 @@ function drawLive(k){
   if(f&&/^https:\/\/((www|m|web)\.)?facebook\.com\/|^https:\/\/fb\.watch\//.test(f)){FB_LIVE=f}
   ["yt","web","fb","page"].forEach(drawLive);
 })();
+/* ===== یوٹیوب لائیو: API سے چیک کر کے خود دکھانا ===== */
+var YTL_ID="";
+function ytlFallback(){
+  var b=$("ytl");if(!b)return;
+  b.innerHTML='<div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p>';
+}
+function ytLive(){
+  var b=$("ytl");if(!b)return;
+  if(typeof YT_API_KEY==="undefined"||!YT_API_KEY){if(!YTL_ID)ytlFallback();return}
+  var k=encodeURIComponent(YT_API_KEY);
+  fetch("https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=10&playlistId=UU"+CHANNEL_ID.slice(2)+"&key="+k)
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(j.error)throw j.error;
+    var ids=(j.items||[]).map(function(x){return x.contentDetails.videoId}).join(",");
+    if(!ids)return {items:[]};
+    return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails&id="+ids+"&key="+k).then(function(r){return r.json()});
+  })
+  .then(function(v){
+    if(v.error)throw v.error;
+    var live=null,up=null;
+    (v.items||[]).forEach(function(x){
+      var c=x.snippet&&x.snippet.liveBroadcastContent;
+      if(c==="live"&&!live)live=x;
+      if(c==="upcoming"&&!up)up=x;
+    });
+    if(live){
+      if(YTL_ID===live.id)return;YTL_ID=live.id;
+      var emb=live.status&&live.status.embeddable;
+      var h=emb===false
+       ?'<p style="margin:14px 0">لائیو چل رہا ہے، لیکن یوٹیوب سٹوڈیو میں اس کی <b>Allow embedding</b> بند ہے، اس لیے یہاں نہیں چل سکتا۔</p><a class="b gold" href="https://www.youtube.com/watch?v='+live.id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>'
+       :'<div class="vid"><iframe src="https://www.youtube.com/embed/'+live.id+'?autoplay=1&mute=1&rel=0&playsinline=1" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p style="font-size:.85rem;opacity:.85">'+esc(live.snippet.title)+'</p>';
+      b.innerHTML=h;
+    }else{
+      if(YTL_ID==="none"+(up?up.id:""))return;YTL_ID="none"+(up?up.id:"");
+      var msg='ابھی یوٹیوب لائیو نہیں چل رہا۔ لائیو شروع ہوتے ہی یہاں خود نظر آ جائے گا۔';
+      if(up&&up.liveStreamingDetails&&up.liveStreamingDetails.scheduledStartTime){
+        var d=new Date(up.liveStreamingDetails.scheduledStartTime);
+        msg='اگلا لائیو: '+esc(up.snippet.title)+'<br>'+d.toLocaleString("ur-PK",{dateStyle:"medium",timeStyle:"short"});
+      }
+      b.innerHTML='<p style="margin:14px 0">'+msg+'</p>';
+    }
+  })
+  .catch(function(e){
+    if(!YTL_ID)ytlFallback();
+    try{console.warn("YT live check:",e&&e.message?e.message:e)}catch(x){}
+  });
+}
+window.addEventListener("load",function(){ytLive();setInterval(function(){if(!document.hidden)ytLive()},60000)});
+
 function ytAll(){$("yt-latest").src="https://www.youtube.com/embed/videoseries?list=UU"+CHANNEL_ID.slice(2)}
 function ytPlay(id){var f=$("yt-latest");f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&rel=0";if(f.scrollIntoView)f.scrollIntoView({block:"center"})}
 ytAll();
@@ -760,6 +810,8 @@ var g1=document.createElement("optgroup");g1.label="پاکستان";var g2=docum
 CITIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0];(i<NPK?g1:g2).appendChild(o)});sel.appendChild(g1);sel.appendChild(g2);
 function todayIn(tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
 function addDays(str,n){var a=str.split("-").map(Number),t=new Date(Date.UTC(a[0],a[1]-1,a[2]+n));return t.getUTCFullYear()+"-"+pad(t.getUTCMonth()+1)+"-"+pad(t.getUTCDate())}
+function nowHrs(tz){var p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date()).split(":");return (+p[0])+p[1]/60+p[2]/3600}
+var RAFT=false,RSUN=0,RTD=false;
 function render(){
   var c=CITIES[+sel.value],a=(di.value||todayIn(c[4])).split("-").map(Number),y=a[0],m=a[1],d=a[2];
   var off=offset(c[4],y,m,d),T=calc(c[2],c[3],y,m,d,off);
@@ -768,9 +820,10 @@ function render(){
   var dohwa=T.dohwa,sub=function(h,t){return'<div class="aw-sub"><span>'+fmt(h)+'</span>'+t+'</div>'},sub0=function(t){return'<div class="aw-sub">'+t+'</div>'};
   var rows=[["ختم سحری",sub0("فجر کی اذان 2 منٹ بعد دی جائے"),T.fajr],["طلوعِ آفتاب",sub(T.sunrise+20/60,"اشراق و چاشت"),T.sunrise],["ضحوۂ کبریٰ",sub0("کروہ وقت"),dohwa],["ظہر",sub(T.asr,"عصر (شافعی)"),T.dhuhr],["عصر (حنفی)",sub(T.sunset-20/60,"کروہ وقت"),T.asr2],["مغرب / افطار",sub0("غروبِ آفتاب"),T.sunset],["عشاء (حنفی)",sub(T.isha2,"عشاء (شافعی)"),T.isha]];
   $("aw-list").innerHTML=rows.map(function(r,i){return'<li><span class="n">'+(i+1)+'</span><div><div class="aw-name">'+r[0]+'</div>'+r[1]+'</div><div class="aw-time">'+fmt(r[2])+'</div></li>'}).join("");
-  var h=hijri(y,m,d),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  var isT=(todayIn(c[4])==y+"-"+pad(m)+"-"+pad(d)),aft=isT&&nowHrs(c[4])>=T.sunset;RAFT=aft;RSUN=T.sunset;RTD=isT;
+  var h=hijri(y,m,d+(aft?1:0)),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   $("aw-chips").innerHTML='<div class="aw-chip"><b>'+h.d+" "+HM[h.m-1]+"</b>"+h.y+'</div><div class="aw-chip"><b>'+DAYS[wd]+'</b></div><div class="aw-chip"><b>'+c[0]+"</b><small>("+c[1]+')</small></div><div class="aw-chip"><b>'+d+" "+MON[m-1]+"</b>"+y+"</div>";
-  awSide(y,m,d,c);CAL.y=y;CAL.m=m;drawCal();
+  awSide(y,m,d,c,aft);CAL.y=y;CAL.m=m;drawCal();
   try{localStorage.setItem("aw-city",sel.value)}catch(e){}
 }
 var HF=null;try{HF=new Intl.DateTimeFormat("en-u-ca-islamic-civil",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"});HF.formatToParts(0)}catch(e){HF=null}
@@ -801,14 +854,14 @@ function upcoming(td){
   });
   out.sort(function(p,q){return p.x.i-q.x.i});return out;
 }
-function awSide(y,m,d,c){
-  var h=hij(y,m,d),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
-  $("hj").innerHTML='<small>ہجری تاریخ</small><div class="hj-big">'+h.d+'</div><div class="hj-mon">'+HM[h.m-1]+' '+h.y+'</div><div class="hj-g">'+DAYS[wd]+' • '+d+' '+MON[m-1]+' '+y+'</div><small>چاند دیکھنے کے لحاظ سے ایک دن کا فرق ہو سکتا ہے</small>';
+function awSide(y,m,d,c,aft){
+  var h=hij(y,m,d+(aft?1:0)),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  $("hj").innerHTML='<small>ہجری تاریخ</small><div class="hj-big">'+h.d+'</div><div class="hj-mon">'+HM[h.m-1]+' '+h.y+'</div><div class="hj-g">'+DAYS[wd]+' • '+d+' '+MON[m-1]+' '+y+'</div>'+(aft?'<small>✦ مغرب کے بعد اگلی اسلامی تاریخ شروع ہو چکی ہے</small>':'')+'<small>چاند دیکھنے کے لحاظ سے ایک دن کا فرق ہو سکتا ہے</small>';
   var td=todayIn(c[4]);
   if(evCache!==td){evOut=upcoming(td);evCache=td}
   $("ev-list").innerHTML=evOut.length?evOut.slice(0,12).map(function(r){
-    var x=r.x,n=x.i==0?"آج":(x.i==1?"کل":x.i+" دن باقی");
-    return'<li class="'+(x.i==0?"today":"")+'"><div class="ev-d"><b>'+x.d+'</b><small>'+MON[x.m-1]+'</small></div><div class="ev-t"><b>'+esc(r.e.t)+'</b><small>'+x.h.d+' '+HM[x.h.m-1]+' '+x.h.y+' ہجری • '+x.d+' '+MON[x.m-1]+' '+x.y+'</small>'+(r.e.c?'<small>'+esc(r.e.c)+'</small>':'')+'</div><span class="ev-n">'+n+'</span></li>';
+    var x=r.x,xh=(r.e.c&&/رات/.test(r.e.c))?hij(x.y,x.m,x.d+1):x.h,n=x.i==0?"آج":(x.i==1?"کل":x.i+" دن باقی");
+    return'<li class="'+(x.i==0?"today":"")+'"><div class="ev-d"><b>'+x.d+'</b><small>'+MON[x.m-1]+'</small></div><div class="ev-t"><b>'+esc(r.e.t)+'</b><small>'+xh.d+' '+HM[xh.m-1]+' '+xh.y+' ہجری • '+x.d+' '+MON[x.m-1]+' '+x.y+'</small>'+(r.e.c?'<small>'+esc(r.e.c)+'</small>':'')+'</div><span class="ev-n">'+n+'</span></li>';
   }).join(""):'<li class="ev-empty">ابھی کوئی تقریب شامل نہیں کی گئی۔</li>';
 }
 var CAL={y:0,m:0},calToday="",WKS=["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
@@ -848,7 +901,7 @@ $("cal").addEventListener("click",function(e){
   if(a=="t"){di.value=todayIn(CITIES[+sel.value][4]);render();return}
   if(d){di.value=CAL.y+"-"+pad(CAL.m)+"-"+pad(+d);render()}
 });
-function calLive(){var c=CITIES[+sel.value],tds=todayIn(c[4]);if(calToday&&tds!==calToday){var was=(di.value===calToday);calToday=tds;if(was)di.value=tds;evCache="";render()}}
+function calLive(){var c=CITIES[+sel.value],tds=todayIn(c[4]);if(calToday&&tds!==calToday){var was=(di.value===calToday);calToday=tds;if(was)di.value=tds;evCache="";render()}else if(RTD&&di.value===tds&&(nowHrs(c[4])>=RSUN)!==RAFT){render()}}
 setInterval(calLive,30000);
 var saved="0";try{saved=localStorage.getItem("aw-city")||"0"}catch(e){}
 sel.value=CITIES[+saved]?saved:"0";di.value=todayIn(CITIES[+sel.value][4]);
@@ -856,10 +909,17 @@ sel.onchange=function(){render()};di.onchange=function(){render()};
 $("aw-prev").onclick=function(){di.value=addDays(di.value,-1);render()};
 $("aw-next").onclick=function(){di.value=addDays(di.value,1);render()};
 $("aw-today").onclick=function(){di.value=todayIn(CITIES[+sel.value][4]);render()};
-loadList("events",function(items){EVENTS=items;evCache="";render()},"list.txt");
+/* تقریبات: یہاں نئی تقریب لکھیں۔ g:دن-مہینہ-سال (انگریزی تاریخ)۔ c میں وقت وغیرہ۔ "رات" لکھا ہو تو ہجری تاریخ شام والی دکھے گی */
+var BUILTIN_EV=[
+ {t:"محفلِ شبِ 13 رجب المرجب",u:"g:22-12-2026",c:"رات ٹھیک 10:30 بجے"}
+];
+loadList("events",function(items){
+  EVENTS=BUILTIN_EV.concat(items.filter(function(x){return !BUILTIN_EV.some(function(b){return b.u===x.u&&b.t===x.t})}));
+  evCache="";render()
+},"list.txt");
 
 /* ===== ہیرو: ڈیجیٹل گھڑی، پانچ نمازوں کے اوقات اور اسلامی تاریخ ===== */
-var HP=[["فجر","fajr"],["ظہر","dhuhr"],["عصر","asr2"],["مغرب","sunset"],["عشاء","isha"]],hKey="",hT=null,hF=null,hNx="";
+var HP=[["فجر","fajr"],["ظہر","dhuhr"],["عصر","asr2"],["مغرب","sunset"],["عشاء","isha"]],hKey="",hT=null,hF=null,hNx="",hY=0,hM=0,hD=0,hC="",hDirty=false,hAft=false;
 function hz(){
   var c=CITIES[+sel.value]||CITIES[0],tz=c[4],td=todayIn(tz);
   if(hKey!==sel.value+"|"+td){
@@ -869,10 +929,15 @@ function hz(){
     hF=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",hour:"2-digit",minute:"2-digit",second:"2-digit"});
     var f12=function(h){var ts=Math.round((Date.UTC(y,m-1,d)+(h-off)*36e5)/1000)*1000,p=hF.format(ts).split(":"),hh=+p[0];return pad(hh%12||12)+":"+p[1]+"<small>"+(hh>=12?"PM":"AM")+"</small>"};
     $("hpray").innerHTML=HP.map(function(i){return'<div data-k="'+i[1]+'"><b>'+i[0]+'</b><span>'+f12(hT[i[1]])+'</span></div>'}).join("");
-    var h=hij(y,m,d),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
-    $("hdate").innerHTML=h.d+" "+HM[h.m-1]+" "+h.y+" ہجری<br>"+DAYS[wd]+" • "+d+" "+MON[m-1]+" "+y+" • "+c[0];
+    hY=y;hM=m;hD=d;hC=c[0];hDirty=true;
   }
   var p=hF.format(new Date()).split(":"),hh=+p[0],now=hh+p[1]/60+p[2]/3600;
+  var aft=now>=hT.sunset;
+  if(hDirty||aft!==hAft){
+    hAft=aft;hDirty=false;
+    var hj2=hij(hY,hM,hD+(aft?1:0)),wd2=new Date(Date.UTC(hY,hM-1,hD)).getUTCDay();
+    $("hdate").innerHTML=hj2.d+" "+HM[hj2.m-1]+" "+hj2.y+" ہجری<br>"+DAYS[wd2]+" • "+hD+" "+MON[hM-1]+" "+hY+" • "+hC;
+  }
   $("hclock").innerHTML=pad(hh%12||12)+":"+p[1]+":"+p[2]+"<small>"+(hh>=12?"PM":"AM")+"</small>";
   var nx="fajr";for(var k=0;k<HP.length;k++){if(hT[HP[k][1]]>now){nx=HP[k][1];break}}
   if(nx!==hNx){hNx=nx;Array.prototype.forEach.call($("hpray").children,function(e){e.className=e.getAttribute("data-k")==nx?"nx":""})}
