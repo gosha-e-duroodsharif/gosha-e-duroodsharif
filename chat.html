@@ -39,6 +39,20 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
 #ov div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
 #ov input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:10px 0}
 #ov button{background:#0b1f4b;color:#fff;border:0;border-radius:20px;padding:8px 26px;font:inherit;cursor:pointer}
+#gate,#mp{position:fixed;inset:0;background:rgba(11,31,75,.94);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+#gate>div,#mp>div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;text-align:center}
+#gate p{margin:6px 0;color:#445}
+#gate input,#mp input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:8px 0}
+#gate input{direction:ltr;text-align:center}
+#gate button.p,#mp button.p{display:block;width:100%;background:#0b1f4b;color:#fff;border:0;border-radius:20px;padding:8px 20px;font:inherit;cursor:pointer;margin:6px 0}
+#gerr{color:#d62839;min-height:26px;font-size:.9rem}
+#gadm{display:inline-block;margin-top:6px;color:#667;font-size:.8rem;cursor:pointer;text-decoration:underline}
+#mp>div{max-height:90vh;display:flex;flex-direction:column;text-align:right}
+#ml{overflow-y:auto;flex:1;margin:6px 0;min-height:60px}
+.mr{display:flex;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:6px 0}
+.mr b{flex:1;word-break:break-word}
+.mr button{border:0;border-radius:10px;font:inherit;font-size:.78rem;padding:2px 10px;cursor:pointer;background:#e8eefc;color:#0b1f4b}
+.mr button.d{background:#fde4e7;color:#d62839}
 </style>
 </head>
 <body>
@@ -47,6 +61,7 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
   <div class="t"><b>گوشہ درود شریف فیضِ رضا — گروپ چیٹ</b><small id="who"></small></div>
   <button id="bell" title="آواز">🔔</button>
   <button id="ed" title="نام بدلیں">✎</button>
+  <button id="mb" title="ممبرز" style="display:none">👥</button>
   <button id="key" title="ایڈمن">🔑</button>
 </header>
 <div id="list"></div>
@@ -58,6 +73,18 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
   <button id="send" title="بھیجیں">➤</button>
 </div>
 <div class="rec" id="rec"><span id="rt">🔴 ریکارڈنگ 0:00</span><button id="rc">✕ منسوخ</button><button id="rs" style="background:#0b1f4b;color:#fff">➤ بھیجیں</button></div>
+<div id="gate"><div><h3 style="margin:0">🔒 یہ چیٹ نجی ہے</h3>
+<p>اس چیٹ میں صرف وہی لوگ آ سکتے ہیں جنہیں ایڈمن نے اجازت دی ہو۔ ایڈمن سے ملا ہوا لنک کھولیں یا اپنا کوڈ یہاں لکھیں۔</p>
+<input id="gc" placeholder="کوڈ" autocomplete="off" spellcheck="false">
+<button class="p" id="gok">داخل ہوں</button>
+<div id="gerr"></div>
+<a id="gadm">ایڈمن لاگ اِن</a></div></div>
+<div id="mp"><div><h3 style="margin:0;text-align:center">👥 ممبرز (جنہیں اجازت ہے)</h3>
+<input id="mn" maxlength="30" placeholder="نئے ممبر کا نام">
+<button class="p" id="madd">➕ شامل کریں اور لنک بنائیں</button>
+<div id="mmsg" style="min-height:22px;font-size:.85rem;color:#0a7a3d;text-align:center"></div>
+<div id="ml"></div>
+<button class="p" id="mclose" style="background:#667">بند کریں</button></div></div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <div id="ov"><div><h3 style="margin:0">اپنا نام لکھیں</h3><input id="nm" maxlength="30" placeholder="مثلاً: احمد"><br><button id="ok">شروع کریں</button></div></div>
 
@@ -73,6 +100,8 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 var uid=ls("chat_uid");if(!uid){uid="";var ch="abcdefghijklmnopqrstuvwxyz0123456789";for(var i=0;i<24;i++)uid+=ch.charAt(Math.floor(Math.random()*ch.length));ls("chat_uid",uid)}
 var name=ls("chat_name")||"",adminPass=ls("chat_ap")||"",sound=ls("chat_snd")!=="0";
+var tk=ls("chat_tk")||"",denied=false;
+function hdr(extra){var h=extra||{};if(adminPass)h["x-pass"]=adminPass;else if(tk)h["x-token"]=tk;return h}
 var last=0,first=true,busy=false,timer=null,sending=false;
 var COLORS=["#c0392b","#8e44ad","#2980b9","#16a085","#d35400","#2c3e50","#27ae60","#b9770e"];
 function colorOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
@@ -126,31 +155,32 @@ function apply(j){
 }
 function diag(e){
   if(!e||e.code===undefined)return "❌ انٹرنیٹ یا کنکشن کا مسئلہ ہے";
-  if(e.code===200&&e.notJson||e.code===404)return "❌ چیٹ کا backend نہیں ملا: GitHub پر functions/api/chat فولڈر اور اس کی 4 فائلیں چیک کریں، پھر Retry deployment کریں";
+  if(e.code===200&&e.notJson||e.code===404)return "❌ چیٹ کا backend نہیں ملا: GitHub پر functions/api/chat فولڈر اور اس کی 5 فائلیں (messages, members, delete, ban, _middleware) چیک کریں، پھر Retry deployment کریں";
   if(e.code===500)return "❌ سرور error 500: Cloudflare میں D1 binding (نام DB، database chat) چیک کریں اور Retry deployment کریں";
   return "❌ سرور سے جواب میں مسئلہ (کوڈ "+e.code+")";
 }
 function poll(){
-  if(busy)return;busy=true;clearTimeout(timer);
-  fetch(API+"/api/chat/messages?since="+last+"&uid="+encodeURIComponent(uid),{cache:"no-store"})
+  if(busy||denied)return;busy=true;clearTimeout(timer);
+  fetch(API+"/api/chat/messages?since="+last,{cache:"no-store",headers:hdr()})
    .then(function(r){return r.text().then(function(t){
       var j=null;try{j=JSON.parse(t)}catch(e){}
       if(r.ok&&j&&j.msgs)return j;
       var er={code:r.status,notJson:!j};throw er;
    })})
    .then(function(j){apply(j);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
-   .catch(function(e){setSt(diag(e))})
-   .then(function(){busy=false;timer=setTimeout(poll,document.hidden?15000:3000)});
+   .catch(function(e){if(e&&e.code===401){onDenied();return}setSt(diag(e))})
+   .then(function(){busy=false;if(!denied)timer=setTimeout(poll,document.hidden?15000:3000)});
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){clearTimeout(timer);poll()}});
 
 function post(type,url,text){
   if(!name){askName();return Promise.resolve()}
   if(sending)return Promise.resolve();sending=true;
-  var hd={"content-type":"application/json"};if(adminPass)hd["x-pass"]=adminPass;
+  var hd=hdr({"content-type":"application/json"});
   return fetch(API+"/api/chat/messages",{method:"POST",headers:hd,body:JSON.stringify({uid:uid,name:name,type:type,url:url||"",text:text||""})})
    .then(function(r){
-     if(r.status===403)setSt("آپ کو اس چیٹ سے بلاک کر دیا گیا ہے",5000);
+     if(r.status===401){onDenied()}
+     else if(r.status===403)setSt("آپ کو اس چیٹ سے بلاک کر دیا گیا ہے",5000);
      else if(r.status===429)setSt("آہستہ بھیجیں",2500);
      else if(r.status===400)r.text().then(function(t){setSt(t==="name reserved"?"یہ نام استعمال نہیں ہو سکتا، کوئی اور نام لکھیں":"پیغام نہیں بھیجا جا سکا",4000);if(t==="name reserved")askName()});
      else if(r.status===404||r.status===500)setSt(diag({code:r.status}),8000);
@@ -219,7 +249,7 @@ $("key").onclick=function(){
   adminPass=p;
   admCall("delete",0).then(function(r){
     if(r.ok){ls("chat_ap",p);location.reload()}
-    else{adminPass="";setSt("پاس ورڈ غلط ہے",3000)}
+    else{adminPass="";setSt("پاس ورڈ غلط ہے",3000);if($("gate").style.display==="flex")$("gerr").textContent="ایڈمن پاس ورڈ غلط ہے"}
   });
 };
 $("list").addEventListener("click",function(e){
@@ -230,7 +260,90 @@ $("list").addEventListener("click",function(e){
   admCall(a==="ban"?"ban":"delete",id).then(function(r){if(r.ok){clearTimeout(timer);busy=false;poll()}else setSt("ناکام",2500)});
 });
 
-who();if(!name)askName();poll();
+/* ===== نجی چیٹ: صرف ایڈمن کے شامل کیے ہوئے ممبرز ===== */
+function showGate(msg){$("gate").style.display="flex";$("gerr").textContent=msg||"";try{$("gc").focus()}catch(e){}}
+function onDenied(){
+  var wasAdmin=!!adminPass;
+  denied=true;clearTimeout(timer);
+  if(wasAdmin){adminPass="";ls("chat_ap",null)}else{tk="";ls("chat_tk",null)}
+  showGate(wasAdmin?"ایڈمن پاس ورڈ اب درست نہیں":"آپ کو اس چیٹ کی اجازت نہیں رہی۔ ایڈمن سے نیا کوڈ لیں۔");
+}
+function tryCode(code){
+  code=String(code||"").trim().toLowerCase();
+  if(!/^[a-f0-9]{32}$/.test(code)){showGate("کوڈ درست نہیں، دوبارہ دیکھیں");return}
+  $("gate").style.display="flex";$("gerr").textContent="چیک ہو رہا ہے...";
+  fetch(API+"/api/chat/members",{headers:{"x-token":code},cache:"no-store"}).then(function(r){
+    if(r.status===401)throw {auth:1};
+    if(!r.ok)throw {};
+    return r.json();
+  }).then(function(j){
+    tk=code;ls("chat_tk",tk);name=j.name||"";who();denied=false;
+    $("gate").style.display="none";$("ed").style.display="none";
+    last=0;first=true;$("list").innerHTML="";poll();
+  }).catch(function(e){
+    if(e&&e.auth){tk="";ls("chat_tk",null);showGate("یہ کوڈ غلط ہے یا ایڈمن نے ختم کر دیا ہے")}
+    else showGate("انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں");
+  });
+}
+$("gok").onclick=function(){tryCode($("gc").value)};
+$("gc").onkeydown=function(e){if(e.key==="Enter")$("gok").onclick()};
+$("gadm").onclick=function(){$("key").onclick()};
+
+/* ایڈمن کا ممبرز پینل */
+var MEM=[];
+function mFetch(path,opt){opt=opt||{};var h=opt.headers||{};h["x-pass"]=adminPass;opt.headers=h;opt.cache="no-store";return fetch(API+"/api/chat/members"+path,opt)}
+function mDraw(){
+  $("ml").innerHTML=MEM.length?MEM.map(function(m){var u=esc(m.uid);return '<div class="mr"><b>'+esc(m.name)+'</b><button data-a="lk" data-u="'+u+'">🔗 لنک</button><button data-a="cd" data-u="'+u+'">کوڈ</button><button class="d" data-a="rm" data-u="'+u+'">حذف</button></div>'}).join(""):'<p style="text-align:center;color:#667">ابھی کوئی ممبر شامل نہیں</p>';
+}
+function mLoad(){
+  $("ml").innerHTML='<p style="text-align:center">لوڈ ہو رہا ہے...</p>';
+  mFetch("?list=1").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){MEM=j.members||[];mDraw()}).catch(function(){$("ml").innerHTML='<p style="text-align:center">فہرست لوڈ نہیں ہو سکی</p>'});
+}
+function inviteLink(t){return location.href.split("#")[0].split("?")[0]+"#join="+t}
+function copyTxt(t,msg){
+  function done(){$("mmsg").textContent=msg}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt("کاپی کر لیں:",t)});
+  else prompt("کاپی کر لیں:",t);
+}
+$("mb").onclick=function(){$("mmsg").textContent="";$("mp").style.display="flex";mLoad()};
+$("mclose").onclick=function(){$("mp").style.display="none"};
+$("mn").onkeydown=function(e){if(e.key==="Enter")$("madd").onclick()};
+$("madd").onclick=function(){
+  var n=$("mn").value.trim();if(!n)return;
+  mFetch("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n})}).then(function(r){
+    if(r.status===400)return r.text().then(function(t){throw t});
+    if(!r.ok)throw "x";
+    return r.json();
+  }).then(function(m){
+    $("mn").value="";MEM.unshift(m);mDraw();
+    copyTxt(inviteLink(m.token),"✅ "+m.name+" شامل ہو گیا۔ لنک کاپی ہو گیا، اسے اسی شخص کو بھیجیں");
+  }).catch(function(t){$("mmsg").textContent=t==="name reserved"?"یہ نام استعمال نہیں ہو سکتا":(t==="name"?"نام لکھیں":"ناکام")});
+};
+$("ml").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button[data-a]"):null;if(!b)return;
+  var u=b.getAttribute("data-u"),a=b.getAttribute("data-a"),m=null;
+  for(var i=0;i<MEM.length;i++)if(MEM[i].uid===u)m=MEM[i];
+  if(!m)return;
+  if(a==="lk")copyTxt(inviteLink(m.token),"✅ "+m.name+" کا لنک کاپی ہو گیا");
+  else if(a==="cd")copyTxt(m.token,"✅ "+m.name+" کا کوڈ کاپی ہو گیا");
+  else if(a==="rm"){
+    if(!confirm(m.name+" کو ہٹا دیں؟ اس کا کوڈ فوراً بند ہو جائے گا۔"))return;
+    mFetch("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({remove:u})}).then(function(r){
+      if(r.ok){MEM=MEM.filter(function(x){return x.uid!==u});mDraw();$("mmsg").textContent="ہٹا دیا گیا"}else $("mmsg").textContent="ناکام";
+    });
+  }
+});
+
+/* شروع */
+who();
+$("mb").style.display=adminPass?"":"none";
+$("ed").style.display=adminPass?"":"none";
+var jm=/[#&]join=([a-fA-F0-9]{32})/.exec(location.hash||"");
+if(jm){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+if(adminPass){if(!name)askName();poll()}
+else if(jm)tryCode(jm[1]);
+else if(tk)tryCode(tk);
+else showGate("");
 </script>
 </body>
 </html>
