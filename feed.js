@@ -6,7 +6,7 @@
   function ytId(u){var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/);return m?m[1]:null}
   function media(x){
     var u=x.url.charAt(0)=="/"?API+x.url:x.url,e=esc(u),id=ytId(u);
-    if(id)return '<div class="cv"><iframe src="https://www.youtube.com/embed/'+id+'" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    if(id)return '<div class="cv"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/'+id+'" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
     if(/facebook\.com|fb\.watch/i.test(u))return '<div class="cv"><iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(u)+'&show_text=false" allowfullscreen loading="lazy"></iframe></div>';
     if(x.type=="video")return '<video controls preload="metadata" playsinline src="'+e+'" style="width:100%;border-radius:10px;margin-top:6px"></video>';
     if(x.type=="audio")return '<audio controls preload="none" src="'+e+'" style="width:100%;margin-top:8px"></audio>';

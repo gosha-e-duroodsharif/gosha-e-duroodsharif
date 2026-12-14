@@ -456,7 +456,7 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
   <h2>ہمارا یوٹیوب چینل</h2><div class="orn">✦ ✦ ✦</div>
   <div class="live">
     <p><b>چینل کی تازہ ویڈیوز</b></p>
-    <div class="vid"><iframe id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <div class="grid" id="yt-grid" style="margin-top:12px"></div>
     <button class="b ghost" id="yt-all" style="margin-top:6px">پوری ویڈیوز کی فہرست</button>
     <a class="b gold" id="yt-sub" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل سبسکرائب کریں</a>
@@ -567,7 +567,7 @@ function pth(dir,u){return /^(https?:)?\/\//i.test(u)||u.indexOf("/")>-1?u:dir+"
 function ytId(u){var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/);return m?m[1]:null}
 function media(u,dir){
   var id=ytId(u),p=pth(dir,u);
-  if(id)return '<div class="cv"><iframe src="https://www.youtube.com/embed/'+id+'" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+  if(id)return '<div class="cv"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/'+id+'" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
   if(/\.(mp4|webm|ogv|m4v|mov)(\?|$)/i.test(u))return '<video controls preload="none" playsinline src="'+esc(p)+'" style="width:100%;border-radius:10px;margin-top:6px"></video>';
   if(/\.(mp3|m4a|ogg|oga|wav|aac|opus|flac)(\?|$)/i.test(u))return '<audio controls preload="none" src="'+esc(p)+'" style="width:100%;margin-top:8px"></audio>';
   return '<a href="'+esc(p)+'" target="_blank" rel="noopener">کھولیں</a>';
@@ -804,9 +804,31 @@ function drawLive(k){
 })();
 /* ===== یوٹیوب لائیو: API سے چیک کر کے خود دکھانا ===== */
 var YTL_ID="";
+var YTAPI=0;
+function ytErrMsg(c){
+  c=+c;
+  if(c===101||c===150)return"اس لائیو کے مالک نے دوسری ویب سائٹس پر چلانے کی اجازت نہیں دی (Allow embedding بند ہے، یا کاپی رائٹ دعویٰ کی وجہ سے بلاک ہے)۔";
+  if(c===153)return"یوٹیوب کو اس صفحے کا ریفرر نہیں ملا (عموماً ایپ/WebView یا فائل سے کھولنے پر ہوتا ہے)۔ براؤزر میں https لنک سے کھولیں۔";
+  if(c===100)return"یہ ویڈیو دستیاب نہیں یا نجی ہے۔";
+  return"پلیئر میں مسئلہ آیا (کوڈ "+c+")۔";
+}
+function ytMount(id,title){
+  var b=$("ytl");if(!b)return;
+  var cap='<p style="font-size:.85rem;opacity:.85">'+esc(title||"")+'</p>';
+  function plain(){b.innerHTML='<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&rel=0&playsinline=1" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'+cap}
+  function mk(){
+    b.innerHTML='<div class="vid"><div id="ytp"></div></div>'+cap;
+    try{new YT.Player("ytp",{videoId:id,playerVars:{autoplay:1,mute:1,rel:0,playsinline:1},events:{onError:function(e){
+      b.innerHTML='<p style="margin:14px 0">'+ytErrMsg(e.data)+'</p><p style="font-size:.78rem;opacity:.7;direction:ltr">ID: '+esc(id)+' • error '+e.data+'</p><a class="b gold" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>';
+    }}})}catch(x){plain()}
+  }
+  if(window.YT&&YT.Player){mk();return}
+  window.onYouTubeIframeAPIReady=mk;
+  if(!YTAPI){YTAPI=1;var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=plain;document.head.appendChild(t)}
+}
 function ytlFallback(){
   var b=$("ytl");if(!b)return;
-  b.innerHTML='<div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p>';
+  b.innerHTML='<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p>';
 }
 function ytLive(){
   var b=$("ytl");if(!b)return;
@@ -818,7 +840,7 @@ function ytLive(){
     if(j.error)throw j.error;
     var ids=(j.items||[]).map(function(x){return x.contentDetails.videoId}).join(",");
     if(!ids)return {items:[]};
-    return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails&id="+ids+"&key="+k).then(function(r){return r.json()});
+    return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails,contentDetails&id="+ids+"&key="+k).then(function(r){return r.json()});
   })
   .then(function(v){
     if(v.error)throw v.error;
@@ -829,12 +851,14 @@ function ytLive(){
       if(c==="upcoming"&&!up)up=x;
     });
     if(live){
-      if(YTL_ID===live.id)return;YTL_ID=live.id;
+      if(YTL_ID===live.id)return;
       var emb=live.status&&live.status.embeddable;
-      var h=emb===false
-       ?'<p style="margin:14px 0">لائیو چل رہا ہے، لیکن یوٹیوب سٹوڈیو میں اس کی <b>Allow embedding</b> بند ہے، اس لیے یہاں نہیں چل سکتا۔</p><a class="b gold" href="https://www.youtube.com/watch?v='+live.id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>'
-       :'<div class="vid"><iframe src="https://www.youtube.com/embed/'+live.id+'?autoplay=1&mute=1&rel=0&playsinline=1" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p style="font-size:.85rem;opacity:.85">'+esc(live.snippet.title)+'</p>';
-      b.innerHTML=h;
+      if(emb!==false){YTL_ID=live.id;ytMount(live.id,live.snippet.title);return}
+      YTL_ID="x"+live.id; /* ہر منٹ دوبارہ چیک ہو گا، سیٹنگ ٹھیک ہوتے ہی خود چل پڑے گا */
+      var cd=live.contentDetails||{},why=[];
+      if(cd.contentRating&&cd.contentRating.ytRating==="ytAgeRestricted")why.push("ویڈیو age-restricted ہے");
+      if(live.status&&live.status.privacyStatus&&live.status.privacyStatus!=="public")why.push("پرائیویسی: "+esc(live.status.privacyStatus));
+      b.innerHTML='<p style="margin:14px 0">لائیو چل رہا ہے، لیکن یوٹیوب کے مطابق <b>اس لائیو</b> کی embedding بند ہے۔ Studio میں اسی لائیو کی Customization میں Allow embedding آن کریں، یا (اگر آن ہے) تو کاپی رائٹ دعویٰ دیکھیں۔</p>'+(why.length?'<p style="font-size:.85rem;opacity:.85">'+why.join(" • ")+'</p>':'')+'<p style="font-size:.78rem;opacity:.7;direction:ltr">ID: '+esc(live.id)+' • embeddable: false</p><a class="b gold" href="https://www.youtube.com/watch?v='+live.id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>';
     }else{
       if(YTL_ID==="none"+(up?up.id:""))return;YTL_ID="none"+(up?up.id:"");
       var msg='ابھی یوٹیوب لائیو نہیں چل رہا۔ لائیو شروع ہوتے ہی یہاں خود نظر آ جائے گا۔';
@@ -1059,7 +1083,7 @@ function load(u,boxId){
       var ic=document.createElement("div");ic.className="ic";ic.textContent="✦";
       var h=document.createElement("h3");h.textContent=x.title;
       var v=document.createElement("div");v.className="cv";
-      var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+m[1];f.title=x.title;f.loading="lazy";f.allowFullscreen=true;f.setAttribute("allow","accelerometer; encrypted-media; picture-in-picture");
+      var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+m[1];f.title=x.title;f.referrerPolicy="strict-origin-when-cross-origin";f.loading="lazy";f.allowFullscreen=true;f.setAttribute("allow","accelerometer; encrypted-media; picture-in-picture");
       v.appendChild(f);c.appendChild(ic);c.appendChild(h);c.appendChild(v);box.appendChild(c);
     });
   }).catch(function(){});
