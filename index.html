@@ -617,15 +617,21 @@ var QRECS=[
 ];
 /* اپنے قاری کی آڈیو کے لیے: ہر سورت کی mp3 کا لنک لکھیں، سورت نمبر کی جگہ {n} لکھیں (001، 002 ...)
    مثال: var QCUSTOM=[{n:"جمیل راٹھور",u:"https://example.com/jamil/{n}.mp3"}]; */
-var QCUSTOM=[];
+/* ===== قاری اسد عطاری مدنی (دعوتِ اسلامی) — آڈیو archive.org سے ===== */
+var ASAD_N="Al_Fatiha,Al_Baqarah,Aal_Imran,Nisa,Al_Maidah,Al_An_aam,Al_Araf,Al_Anfal,Tauba,Yunus,Hud,Yusuf,Raad,Ibrahim,Al_Hijar,Al_Nahl,Al_Isra,Al_Kahf,Maryam,Taa_Haa,Ambiya,Al_Hajj,Muminoon_,Noor,Furqaan,Ash_Shuara,Al_Naml,Al_Qasas,Ankaboot,Room,Luqman,Al_Sajdah,Al_Ahzab,Al_Saba,Al_Faatir,Yaseen,Saaffaat,Saad,Zumar,Momin,Fussilat,Shura,Zukhruf,Dukhaan,Jaasiyah,Ahqaaf,Muhammad,Fath,Hujraat,Qaaf,Zaariyat,Toor,Najm,Qamar,Rehmaan,Waaqi_ah,Hadeed,Mujaadalah,Hashr,Mumtahina,Saff,Jumu_ah,Munaafiqoon,Taghaabun,Talaaq,Tahreem,Mulk,Qalam,Haaqqah,Ma_aarij,Nuh,Jinn,Muzzammil,Muddathir,Qiyaamah,Dahr,Mursalaat,Nabaa,Naazi_aat,Abasa,Takweer,Infitaar,Mutaffifeen,Inshiqaaq,Burooj,Taariq,A_la,Ghaashiyah,Fajr,Balad,Shams,Layl,Duha,Alam_Nashrah,Teen,Alaq,Qadr,Bayyinah,Zilzaal,Aadiyaat,Qaari_ah,Takaathur,Asr,Humazah,Feel,Quraish,Maa_oon,Kausar,Kaafiroon,Nasr,Lahab,Ikhlaas,Falaq,Naas".split(",");
+function asadUrl(n){
+  var by=(n==3||n==4||n==6)?"By":"by";
+  return "https://archive.org/download/RecitationQuranByQariAsadRazaAttariBestInTheWorldDawatEIslami/"+("00"+n).slice(-3)+"_Surah_"+ASAD_N[n-1]+"_"+by+"_Qari_Asad_Raza_"+(n==8?"Attri":"Attari")+"_Best_Quran_Recitation_in_the_"+(n==77?"Word":"World")+(n==1?"_20":n==2?"_2":"")+".mp3";
+}
+var QCUSTOM=[{n:"قاری اسد عطاری مدنی",f:asadUrl}];
 var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
 var QCUR=null,QSINGLE=false,QLAST=null;
-function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
+function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u,fn:c.f}}}
 function qrecFill(list){
   var sel=$("qrec"),groups={},order=[],h="";
   list.forEach(function(x){if(!groups[x.g]){groups[x.g]=[];order.push(x.g)}groups[x.g].push(x)});
   order.forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+groups[g].map(function(x){return'<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>'});
-  if(QCUSTOM.length)h+='<optgroup label="خصوصی قاری">'+QCUSTOM.map(function(x,i){return'<option value="c:'+i+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>';
+  if(QCUSTOM.length)h+='<optgroup label="دعوتِ اسلامی / خصوصی قاری">'+QCUSTOM.map(function(x,i){return'<option value="c:'+i+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>';
   sel.innerHTML=h;
   var ok=false;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value==QREC)ok=true;
   if(!ok&&sel.options.length)QREC=sel.options[0].value;
@@ -663,7 +669,7 @@ function qopen(kind,n,title,auto){
     var a=r[0],au=r[1],tx=r[2],html="",open=false;
     if(tr&&!tx.length)tr="";
     QSINGLE=false;
-    if(QCUR&&QCUR.custom){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
+    if(QCUR&&QCUR.custom){if(kind=="surah"&&(QCUR.url||QCUR.fn)){QSINGLE=true;QA=[QCUR.fn?QCUR.fn(+n):QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
     else QA=au.map(function(x){return x.audio});
     $("qctl").innerHTML=QA.length?'<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button><br><small>'+(QSINGLE?"مکمل سورت چلے گی":"کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی")+'</small>':'<small>اس قاری کی آڈیو اس حصے کے لیے دستیاب نہیں، اوپر سے کوئی اور قاری چنیں</small>';
     a.forEach(function(x,i){
