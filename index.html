@@ -706,7 +706,8 @@ function qtrFill(list){
   sel.innerHTML=h;
   var ok=list.some(function(x){return x.identifier==QTRS});QTR=ok?QTRS:"";sel.value=QTR;
 }
-fetch("https://api.alquran.cloud/v1/edition?format=text&language=ur&type=translation").then(function(r){return r.json()}).then(function(j){qtrFill(j.data||[])}).catch(function(){});
+var QTRL=[{identifier:"ur.kanzuliman",name:"کنزالایمان — امام احمد رضا خان"},{identifier:"ur.qadri",name:"عرفان القرآن — ڈاکٹر طاہر القادری"}];
+qtrFill(QTRL);
 $("qtr").addEventListener("change",function(){
   var play=QI>=0||!QP.paused;QTR=this.value;QTRS=QTR;
   try{localStorage.setItem("qtr",QTR)}catch(e){}
