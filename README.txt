@@ -9,6 +9,7 @@ functions/api/upload.js
 functions/api/delete.js
 functions/api/chat/_middleware.js
 functions/api/chat/messages.js
+functions/api/chat/members.js      <-- YEH FILE ZAROOR RAKHEN (admin ki members list isi se chalti hai)
 functions/api/chat/delete.js
 functions/api/chat/ban.js
 

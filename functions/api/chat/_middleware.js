@@ -1,6 +1,6 @@
 const CORS = {
   "access-control-allow-origin": "*",
-  "access-control-allow-headers": "content-type, x-pass",
+  "access-control-allow-headers": "content-type, x-pass, x-token",
   "access-control-allow-methods": "GET, POST, OPTIONS"
 };
 export async function onRequest(context) {
