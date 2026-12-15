@@ -58,6 +58,7 @@ nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,t
 nav div{display:flex;gap:6px;overflow-x:auto;padding:4px 10px;justify-content:center;scrollbar-width:none}
 nav a{white-space:nowrap;text-decoration:none;color:var(--text);padding:0 14px;border-radius:20px;font-weight:700;font-size:.92rem}
 nav a:hover{background:var(--g);color:#fff}
+#chatlnk .cb{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;background:#d62839;color:#fff;font-size:.72rem;font-weight:700;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 
 main{max-width:1040px;margin:0 auto;padding:10px 16px 40px}
@@ -459,7 +460,7 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 </header>
 
 <nav><div>
-  <a href="#live">لائیو</a><a href="chat.html">💬 چیٹ</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
+  <a href="#live">لائیو</a><a href="chat.html" id="chatlnk">💬 چیٹ</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
 </div></nav>
 
 <main>
@@ -1413,6 +1414,34 @@ function load(){
 box.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-id]"):null;if(b&&typeof ytPlay==="function")ytPlay(b.getAttribute("data-id"))});
 more.addEventListener("click",load);
 load();
+})();
+</script>
+<script>
+/* چیٹ کے نئے پیغامات کا بیج (صرف اس کے لیے جو چیٹ میں داخل ہو چکا ہو) */
+(function(){
+var CF="https://gosha-e-duroodsharif-live.pages.dev",API=/pages\.dev$/i.test(location.hostname)?"":CF;
+function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+var a=document.getElementById("chatlnk");if(!a)return;
+var base=document.title,tm=null;
+function show(n){
+  var o=a.querySelector(".cb");
+  if(!n){if(o)o.parentNode.removeChild(o);document.title=base;return}
+  if(!o){o=document.createElement("span");o.className="cb";a.appendChild(o)}
+  o.textContent=n>99?"99+":n;document.title="("+n+") "+base;
+}
+function chk(){
+  clearTimeout(tm);
+  var pass=g("chat_ap"),tk=g("chat_tk"),seen=+g("chat_seen")||0;
+  if((!pass&&!tk)||!seen){tm=setTimeout(chk,60000);return}
+  var h={};if(pass)h["x-pass"]=pass;else h["x-token"]=tk;
+  fetch(API+"/api/chat/messages?since="+seen,{headers:h,cache:"no-store"})
+   .then(function(r){return r.ok?r.json():null})
+   .then(function(j){if(j&&j.msgs)show(j.msgs.filter(function(m){return !m.mine}).length)})
+   .catch(function(){})
+   .then(function(){tm=setTimeout(chk,document.hidden?120000:30000)});
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+chk();
 })();
 </script>
 <script>

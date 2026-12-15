@@ -60,6 +60,19 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
 .mr button{border:0;border-radius:10px;font:inherit;font-size:.78rem;padding:2px 10px;cursor:pointer;background:#e8eefc;color:#0b1f4b}
 .mr button.w{background:#d8f5df;color:#0a7a3d}
 .mr button.d{background:#fde4e7;color:#d62839}
+#ob{display:none;background:#fff;border-bottom:1px solid #ddd;font-size:.85rem}
+#ob .r{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer}
+#ob .dot{width:10px;height:10px;border-radius:50%;background:#aaa;flex:none}
+#ob.ok .dot{background:#1fa855;box-shadow:0 0 0 3px rgba(31,168,85,.22)}
+#ob.bad .dot{background:#d62839;box-shadow:0 0 0 3px rgba(214,40,57,.2)}
+#ob .s{flex:1;font-weight:700}
+#ob.bad .s{color:#d62839}
+#ob .nb{border:0;border-radius:12px;background:#0b1f4b;color:#fff;font:inherit;font-size:.78rem;padding:0 10px;cursor:pointer}
+#ol{display:none;flex-wrap:wrap;gap:6px;padding:2px 12px 8px}
+#ob.open #ol{display:flex}
+#ol span{background:#e9f7ee;color:#0a7a3d;border-radius:12px;padding:0 10px;font-size:.8rem}
+#ol span.a{background:#fde4e7;color:#d62839}
+#jump{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:20px;background:#0b1f4b;color:#fff;font:inherit;font-weight:700;padding:6px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
 </style>
 </head>
 <body>
@@ -72,7 +85,9 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
   <button id="key" title="ایڈمن">🔑</button>
 </header>
 <button id="mbar">👥 ممبرز کی فہرست  •  ➕ نیا ممبر شامل کریں</button>
+<div id="ob"><div class="r" id="orow"><i class="dot"></i><span class="s" id="os"></span><button class="nb" id="nbtn" style="display:none">🔔 اطلاعات چالو کریں</button><button class="nb" id="oc"></button></div><div id="ol"></div></div>
 <div id="list"></div>
+<button id="jump"></button>
 <div id="st"></div>
 <div class="bar" id="bar">
   <button id="att" title="تصویر">📎</button>
@@ -145,21 +160,27 @@ function render(m){
   d.innerHTML=h;return d;
 }
 function apply(j){
-  var L=$("list"),near=(L.scrollHeight-L.scrollTop-L.clientHeight)<140,add=false,other=false;
+  var L=$("list"),near=(L.scrollHeight-L.scrollTop-L.clientHeight)<140,add=false,fresh=[];
   (j.dels||[]).forEach(function(id){var e=$("m"+id);if(e)e.parentNode.removeChild(e)});
   (j.msgs||[]).forEach(function(m){
     if(m.id>last)last=m.id;
     if($("m"+m.id))return;
-    L.appendChild(render(m));add=true;if(!m.mine)other=true;
+    L.appendChild(render(m));add=true;if(!m.mine)fresh.push(m);
   });
   if(first){
     if(!L.children.length)setSt("ابھی کوئی پیغام نہیں، آپ پہلا پیغام لکھیں");
-    L.scrollTop=L.scrollHeight;first=false;
+    var back=fresh.filter(function(m){return seen>0&&m.id>seen}).length;
+    if(back)setSt("آپ کی غیر حاضری میں "+back+" نئے پیغام آئے",6000);
+    L.scrollTop=L.scrollHeight;first=false;if(!document.hidden)clearUnread();
   }else if(add){
     setSt("");
     var mineNew=(j.msgs||[]).some(function(m){return m.mine});
     if(near||mineNew)L.scrollTop=L.scrollHeight;
-    if(other)beep();
+    if(fresh.length){
+      if(document.hidden||!(near||mineNew)){unread+=fresh.length;updUnread()}else clearUnread();
+      if(document.hidden)showNote(fresh.length>1?fresh.length+" نئے پیغام":fresh[0].name,noteBody(fresh[fresh.length-1]));
+      beep();buzz();
+    }else if(mineNew&&!document.hidden)clearUnread();
   }
 }
 function diag(e){
@@ -176,8 +197,8 @@ function poll(){
       if(r.ok&&j&&j.msgs)return j;
       var er={code:r.status,notJson:!j};throw er;
    })})
-   .then(function(j){apply(j);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
-   .catch(function(e){if(e&&e.code===401){onDenied();return}setSt(diag(e))})
+   .then(function(j){apply(j);setConn(true);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
+   .catch(function(e){if(e&&e.code===401){onDenied();return}setConn(false);setSt(diag(e))})
    .then(function(){busy=false;if(!denied)timer=setTimeout(poll,document.hidden?15000:3000)});
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){clearTimeout(timer);poll()}});
@@ -288,7 +309,7 @@ $("list").addEventListener("click",function(e){
 function showGate(msg){$("gate").style.display="flex";$("gerr").textContent=msg||"";try{$("gc").focus()}catch(e){}}
 function onDenied(){
   var wasAdmin=!!adminPass;
-  denied=true;clearTimeout(timer);
+  denied=true;clearTimeout(timer);connOk=null;drawOb();
   if(wasAdmin){adminPass="";ls("chat_ap",null)}else{tk="";ls("chat_tk",null)}
   showGate(wasAdmin?"ایڈمن پاس ورڈ اب درست نہیں":"آپ کو اس چیٹ کی اجازت نہیں رہی۔ ایڈمن سے نیا کوڈ لیں۔");
 }
@@ -361,6 +382,63 @@ $("ml").addEventListener("click",function(e){
     });
   }
 });
+
+/* ===== نوٹیفکیشن + آن لائن ===== */
+var unread=0,baseTitle=document.title,seen=+ls("chat_seen")||0,ONL=[],connOk=null,onlineErr=false,beatOn=false;
+function markSeen(){seen=last;ls("chat_seen",String(last))}
+function updUnread(){
+  document.title=unread?"("+unread+") "+baseTitle:baseTitle;
+  var J=$("jump");J.textContent="⬇ "+unread+" نئے پیغام";J.style.display=(unread&&!document.hidden)?"block":"none";
+}
+function clearUnread(){unread=0;updUnread();markSeen()}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}}
+$("jump").onclick=function(){var L=$("list");L.scrollTop=L.scrollHeight;clearUnread()};
+$("list").addEventListener("scroll",function(){var L=this;if(unread&&(L.scrollHeight-L.scrollTop-L.clientHeight)<140&&!document.hidden)clearUnread()});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)return;
+  var L=$("list");if((L.scrollHeight-L.scrollTop-L.clientHeight)<140)clearUnread();else updUnread();
+  beat();
+});
+function noteBody(m){return m.type==="image"?"📷 تصویر بھیجی"+(m.text?": "+m.text.slice(0,60):""):m.type==="audio"?"🎤 وائس نوٹ بھیجا":(m.name+": "+String(m.text||"").slice(0,80))}
+function canNotify(){return "Notification" in window&&Notification.permission==="granted"}
+function showNote(title,body){
+  if(!canNotify())return;
+  var o={body:body,tag:"gchat",renotify:true,dir:"rtl",lang:"ur"};
+  function plain(){try{new Notification(title,o)}catch(e){}}
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+      navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification(title,o);else plain()}).catch(plain);
+    else plain();
+  }catch(e){plain()}
+}
+$("nbtn").onclick=function(e){
+  e.stopPropagation();
+  if(!("Notification" in window)){setSt("اس براؤزر میں نوٹیفکیشن دستیاب نہیں",3000);return}
+  try{var p=Notification.requestPermission(function(){drawOb()});if(p&&p.then)p.then(drawOb)}catch(e){}
+};
+function setConn(ok){connOk=ok;drawOb();if(ok&&!beatOn){beatOn=true;beat();setInterval(beat,20000)}}
+function drawOb(){
+  var o=$("ob");
+  if(connOk===null){o.style.display="none";return}
+  o.style.display="block";o.classList.toggle("ok",!!connOk);o.classList.toggle("bad",!connOk);
+  $("os").textContent=connOk?"✅ چیٹ چل رہی ہے":"⚠️ کنکشن میں مسئلہ";
+  $("oc").textContent=onlineErr?"👥 —":"👥 آن لائن: "+ONL.length;
+  $("ol").innerHTML=onlineErr?"<span>آن لائن فہرست کے لیے functions/api/chat/online.js فائل ڈالیں</span>":
+    (ONL.length?ONL.map(function(u){return '<span class="'+(u.admin?"a":"")+'">'+esc(u.name)+(u.me?" (آپ)":"")+(u.admin?" • ایڈمن":"")+'</span>'}).join(""):"<span>کوئی آن لائن نہیں</span>");
+  $("nbtn").style.display=("Notification" in window&&Notification.permission==="default")?"":"none";
+}
+$("orow").onclick=function(){$("ob").classList.toggle("open")};
+function beat(){
+  if(denied||document.hidden||(!adminPass&&!tk))return;
+  fetch(API+"/api/chat/online",{method:"POST",headers:hdr({"content-type":"application/json"}),body:JSON.stringify({name:name}),cache:"no-store"})
+   .then(function(r){
+     if(r.status===401){onDenied();return null}
+     if(r.status===404||r.status===500){onlineErr=true;drawOb();return null}
+     return r.ok?r.json():null;
+   })
+   .then(function(j){if(j&&j.online){onlineErr=false;ONL=j.online;drawOb()}})
+   .catch(function(){});
+}
 
 /* شروع */
 who();
