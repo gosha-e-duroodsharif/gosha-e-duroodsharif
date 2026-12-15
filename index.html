@@ -731,8 +731,10 @@ function qnote(note){
   if(QMODE!="ar"){
     var e=qengine();
     if(QRT&&!QX.length)t="ترجمہ لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں";
+    else if(QHUMAN[QTR])t="ترجمے کی آواز: شمشاد علی خان کی اصل ریکارڈنگ (ترجمہ: فتح محمد جالندھری)";
     else if(e=="voice")t="ترجمے کی آواز: مشینی اردو آواز ("+QVOICE.name+") — یہ کسی قاری کی ریکارڈنگ نہیں";
     else t="اس ڈیوائس میں اردو آواز نہیں ملی، اس لیے آن لائن مشینی آواز چلے گی (انٹرنیٹ ضروری)";
+    if(!QHUMAN[QTR]&&!(QRT&&!QX.length))t+=" — قاری کی اصل آواز سننے کے لیے اوپر ترجمہ 'جالندھری' منتخب کریں";
     if(QMODE=="both"&&QSINGLE)t+=" — اس قاری کی آڈیو ایک ہی فائل ہے، اس لیے ترجمہ الگ سے چلے گا";
   }else t="کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی";
   el.textContent=t;
@@ -776,6 +778,17 @@ function qStepAr(i,tok,done){
   if(QMODE!="tr"&&!QSINGLE&&nx&&QB._u!==nx){try{QB.pause()}catch(e){}QB._u=nx;QB.src=nx;QB.load()}
 }
 function qStepTr(i,tok,done){
+  QSTEP="tr";QCB=null;
+  var hu=qhumanUrl(i);
+  if(!hu){qTts(i,tok,done);return}
+  function go(){
+    QT.onended=function(){QT.onended=null;QT.onerror=null;if(tok===QSEQ)done()};
+    QT.onerror=function(){QT.onended=null;QT.onerror=null;if(tok===QSEQ){QRESTART=null;qTts(i,tok,done)}};
+    QT.src=hu;var pr=QT.play();if(pr&&pr.catch)pr.catch(function(){if(tok===QSEQ&&!QPAUSED){QPAUSED=true;qui()}});
+  }
+  QRESTART=go;go();
+}
+function qTts(i,tok,done){
   QSTEP="tr";QCB=null;
   var eng=qengine(),parts=qchunks(QX[i],eng=="voice"?200:180),k=0;
   function step(){
@@ -861,7 +874,11 @@ function qrecFill(list){
 qrecFill(QRECS);
 
 /* ---- ترجمہ ---- */
-var QTRL=[{identifier:"ur.kanzuliman",name:"کنزالایمان — امام احمد رضا خان"},{identifier:"ur.qadri",name:"عرفان القرآن — ڈاکٹر طاہر القادری"}];
+var QTRL=[{identifier:"ur.kanzuliman",name:"کنزالایمان — امام احمد رضا خان"},{identifier:"ur.qadri",name:"عرفان القرآن — ڈاکٹر طاہر القادری"},{identifier:"ur.jalandhry",name:"جالندھری — 🎙 اصل آواز: شمشاد علی خان"}];
+/* ترجمے کی اصل ریکارڈنگ (everyayah.com): شمشاد علی خان، ترجمہ فتح محمد جالندھری */
+var QHUMAN={"ur.jalandhry":"https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/"};
+var QID=[];
+function qhumanUrl(i){var b=QHUMAN[QTR],a=QID[i];if(!b||!a)return"";return b+("00"+a.s).slice(-3)+("00"+a.a).slice(-3)+".mp3"}
 var QTR="";try{QTR=localStorage.getItem("qtr")||""}catch(e){}
 function qtrFill(){
   var sel=$("qtr"),h='<option value="">بغیر ترجمہ</option>';
@@ -914,7 +931,7 @@ function qgo(d){if(!QLAST)return;var k=QLAST[0],n=+QLAST[1]+d;if(n<1||n>qmax(k))
 function qopen(kind,n,title,auto){
   QLAST=[kind,n,title];qsave("qlast",JSON.stringify(QLAST));
   qstop();
-  var tok=++QTOK;QNODES=[];QA=[];QX=[];QSINGLE=false;QRT=false;QRA=false;
+  var tok=++QTOK;QNODES=[];QA=[];QX=[];QID=[];QSINGLE=false;QRT=false;QRA=false;
   QSTART=auto===true?0:(typeof auto==="number"?auto:-1);
   if(QMODE!="ar"&&!QTR){QTR=QTRL[0].identifier;qsave("qtr",QTR);$("qtr").value=QTR}
   $("qlist").classList.add("hide");$("qview").classList.remove("hide");
@@ -928,6 +945,7 @@ function qopen(kind,n,title,auto){
     if(tok!==QTOK)return;
     var tx=(r[1]&&r[1].data)?r[1].data.ayahs:[];
     QX=tx.map(function(x){return x.text});
+    QID=r[0].data.ayahs.map(function(x){return{s:(x.surah||r[0].data).number,a:x.numberInSurah}});
     qrender(kind,r[0].data,tx);
     QRT=true;qui();qnote();qtry(tok);
   }).catch(function(){
