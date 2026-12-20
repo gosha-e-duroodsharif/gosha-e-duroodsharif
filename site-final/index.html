@@ -687,7 +687,7 @@ var LIVE_ID={yt:"live-yt",web:"live-web",fb:"live-fb",page:"live-page"};
 function drawLive(k){
   var h;
   if(k=="web"){
-    h='<p><span class="dot"></span><b>ویب لائیو</b></p><div class="vid"><iframe src="https://player.twitch.tv/?channel='+TWITCH+'&parent='+location.hostname+'&autoplay=false&muted=false" title="Twitch Live" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p><a class="b gold" style="margin-top:6px" href="https://www.twitch.tv/'+TWITCH+'" target="_blank" rel="noopener">ٹوئچ پر کھولیں</a>';
+    h='<p><span class="dot"></span><b>ہماری ویب سائٹ پر براہِ راست نشریات</b></p><div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'&playsinline=1&rel=0" title="Website Live Stream" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب آپ یوٹیوب پر لائیو ہوں گے تو یہی نشریات یہاں بھی دیکھی جا سکیں گی۔</p>';
   }else if(k=="page"){
     h='<p><b>ہمارا فیس بک پیج</b></p><div class="fbbox"><iframe src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(FB_PAGE)+'&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false" title="Facebook Page" allow="encrypted-media" loading="lazy"></iframe></div><a class="b gold" style="margin-top:6px" href="'+LINKS.fb+'" target="_blank" rel="noopener">فیس بک پیج کھولیں</a>';
   }else if(k=="yt"){
