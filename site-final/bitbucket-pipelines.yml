@@ -1,0 +1,9 @@
+
+image: node:22
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Deploy to Cloudflare Pages
+          script:
+            - npx wrangler@latest pages deploy site-final --project-name="$CLOUDFLARE_PROJECT_NAME"

@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4b;--gold:#b8892b;--goldl:#e4c46d;--red:#d62839;--paper:#fbf8ef;--line:#eadfbf}
+*{box-sizing:border-box}
+body{font-family:"Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;max-width:560px;margin:0 auto;padding:0 14px 40px;background:var(--paper);color:#16261d;line-height:1.7}
+.top{margin:0 -14px 22px;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;text-align:center;color:var(--goldl);background:radial-gradient(ellipse at 50% 0%,#1d4fa3 0%,#12306e 45%,#0b1f4b 100%);border-bottom:3px solid var(--goldl);font-family:"Noto Nastaliq Urdu",serif;font-size:1.25rem;line-height:2}
+h2,h3{color:var(--navy);margin:8px 0}
+.fold{position:relative;margin-top:22px;padding:20px 16px 12px;background:#fffaf0;border:2px solid var(--goldl);border-radius:6px 18px 18px 18px;box-shadow:0 10px 24px rgba(11,31,75,.14)}
+.fold::before{content:"";position:absolute;top:-16px;right:18px;width:110px;height:18px;background:linear-gradient(#e4c46d,#c9a24a);border-radius:9px 9px 0 0;clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
+input,button{display:block;width:100%;padding:10px 12px;margin:8px 0;font:inherit;box-sizing:border-box}
+input{border:1px solid var(--goldl);background:#fff;border-radius:10px;outline:0}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(228,196,109,.35)}
+button{background:linear-gradient(160deg,#1d4fa3,#0b1f4b);color:var(--goldl);border:0;border-radius:22px;cursor:pointer;font-weight:700}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.r{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-right:5px solid var(--goldl);border-radius:10px;padding:6px 12px;margin:8px 0;box-shadow:0 2px 6px rgba(11,31,75,.07)}
+.r span{flex:1;word-break:break-word}
+.r button{width:auto;background:var(--red);color:#fff;margin:0;padding:4px 14px;font-weight:400}
+progress{width:100%;accent-color:var(--gold)}
+#s{min-height:24px;font-weight:700;color:var(--navy)}
+</style></head><body>
+<div class="top">ایڈمن پینل — گوشہ درود شریف فیضِ رضا</div>
+<div class="fold">
+<h2>نئی پوسٹ</h2>
+<input id="p" type="password" placeholder="پاس ورڈ">
+<input id="t" placeholder="عنوان">
+<input id="f" type="file" accept="video/*,audio/*,image/*">
+<input id="l" placeholder="یا لنک (یوٹیوب / فیس بک وغیرہ)">
+<button id="go">اپلوڈ کریں</button>
+<progress id="pg" value="0" max="100" style="display:none"></progress>
+<p id="s"></p></div>
+<h3>پوسٹس</h3><div id="L"></div>
+<script>
+/* ===== یہاں اپنی Cloudinary کی دو چیزیں لکھیں ===== */
+var CLOUD_NAME="tw5vr1yj";
+var UPLOAD_PRESET="feed_unsigned";
+/* ================================================ */
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+$("p").value=localStorage.getItem("ap")||"";
+function list(){fetch("/api/feed",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){
+  $("L").innerHTML=a.length?a.map(function(x){return '<div class="r"><span>'+esc(x.title||x.url)+' <small>('+x.type+')</small></span><button data-id="'+x.id+'">حذف</button></div>'}).join(""):"<p>کوئی پوسٹ نہیں</p>"})}
+$("L").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id||!confirm("حذف کریں؟"))return;
+  fetch("/api/delete",{method:"POST",headers:{"x-pass":$("p").value},body:JSON.stringify({id:id})}).then(function(r){$("s").textContent=r.ok?"حذف ہو گیا":"ناکام (پاس ورڈ؟)";list()})};
+function save(title,url,type){
+  return fetch("/api/upload",{method:"POST",headers:{"x-pass":$("p").value,"content-type":"application/json"},body:JSON.stringify({title:title,url:url,type:type})}).then(function(r){
+    if(r.ok){$("s").textContent="ہو گیا ✅";$("t").value=$("l").value=$("f").value="";list()}
+    else $("s").textContent=r.status==401?"پاس ورڈ غلط ہے":"ناکام"});
+}
+$("go").onclick=function(){
+  localStorage.setItem("ap",$("p").value);
+  var file=$("f").files[0],title=$("t").value,link=$("l").value.trim();
+  if(!file){if(!link){$("s").textContent="فائل یا لنک دیں";return}save(title,link,"link");return}
+  if(CLOUD_NAME.indexOf("YOUR_")==0){$("s").textContent="admin.html میں Cloudinary کا نام اور preset لکھیں";return}
+  var d=new FormData();d.append("file",file);d.append("upload_preset",UPLOAD_PRESET);
+  $("s").textContent="اپلوڈ ہو رہا ہے...";$("pg").style.display="block";$("pg").value=0;
+  var x=new XMLHttpRequest();x.open("POST","https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/auto/upload");
+  x.upload.onprogress=function(e){if(e.lengthComputable)$("pg").value=e.loaded/e.total*100};
+  x.onload=function(){$("pg").style.display="none";
+    if(x.status==200){var j=JSON.parse(x.responseText),t=(file.type||"").split("/")[0];save(title,j.secure_url,t)}
+    else{var m="";try{m=JSON.parse(x.responseText).error.message}catch(e){}$("s").textContent="Cloudinary ناکام: "+m}};
+  x.onerror=function(){$("pg").style.display="none";$("s").textContent="ناکام (نیٹ ورک)"};
+  x.send(d);
+};
+list();
+</script></body></html>

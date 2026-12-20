@@ -14,7 +14,7 @@
 <title>گوشہ درود شریف فیضِ رضا اویسیہ قلندریہ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8ef;--card:#ffffff;--text:#16261d;--muted:#5b6c61;--g:#d62839;--gd:#0b1f4b;--gold:#b8892b;--goldl:#e4c46d;--line:#eadfbf;--shadow:0 6px 22px rgba(11,31,75,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08130d;--card:#102117;--text:#eef3ea;--muted:#9fb3a6;--g:#d62839;--gold:#e4c46d;--line:#25402f;--shadow:0 6px 22px rgba(0,0,0,.35)}}
@@ -58,7 +58,6 @@ nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,t
 nav div{display:flex;gap:6px;overflow-x:auto;padding:4px 10px;justify-content:center;scrollbar-width:none}
 nav a{white-space:nowrap;text-decoration:none;color:var(--text);padding:0 14px;border-radius:20px;font-weight:700;font-size:.92rem}
 nav a:hover{background:var(--g);color:#fff}
-#chatlnk .cb{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;background:#d62839;color:#fff;font-size:.72rem;font-weight:700;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 
 main{max-width:1040px;margin:0 auto;padding:10px 16px 40px}
@@ -357,78 +356,60 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 #awqat .cal-f button{font:inherit;font-size:.85rem;padding:2px 16px;border:0;border-radius:999px;background:#e8edf8;color:#0b1f4b;font-weight:700;cursor:pointer}
 #awqat .cal-f i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#d62839;margin-left:4px}
 .ios-tip{max-width:560px;margin:12px auto 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(240,212,138,.6);font-size:.95rem;line-height:2}
-/* ===== قرآن UI (نیا) ===== */
-#quran{--qpaper:#fffcf3;--qink:#14213d;--qgold:#b8892b;--qnavy:#0b1f4b;--qhl:rgba(184,137,43,.30);--qtint:rgba(184,137,43,.09);--qframe:rgba(184,137,43,.5);--qfs:1.8}
-#quran #qview.qdk{--qpaper:#0d1b13;--qink:#f3eed9;--qgold:#e4c46d;--qhl:rgba(228,196,109,.24);--qtint:rgba(228,196,109,.08);--qframe:rgba(228,196,109,.45)}
-#quran .hide{display:none!important}
-#quran .qbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
-#quran .qlab{font-weight:700;color:var(--gd)}
-#quran .qsel,#quran .qin,#quran .qtsel{font:inherit;font-size:.95rem;line-height:1.9;padding:4px 16px;border-radius:999px;border:1.5px solid #dcc27a;background:#fff;color:#0f0f0f;max-width:100%;box-shadow:0 2px 8px rgba(11,31,75,.08)}
-#quran .qsel{min-width:240px}
-#quran .qin{display:block;width:100%;max-width:420px;margin:0 auto 14px;text-align:center}
-#quran .qsel:focus,#quran .qin:focus,#quran .qtsel:focus{outline:3px solid rgba(228,196,109,.9);outline-offset:2px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+/* ایمبیڈڈ ریڈر (کتب خانہ / کنزالایمان) */
+.vf{position:relative;width:100%;height:82vh;min-height:480px;margin-top:10px;border-radius:6px 16px 16px 16px;overflow:hidden;border:2px solid var(--goldl);background:var(--card);box-shadow:var(--shadow)}
+.vf::before{content:"لوڈ ہو رہا ہے...";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.vf iframe{position:relative;display:block;width:100%;height:100%;border:0;background:#fff}
 
-/* cards */
-#quran .fgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-#quran .qcard{display:flex;flex-direction:column;align-items:center;padding:14px 8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;line-height:1.9;text-align:center}
-#quran .qcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#b8892b,#e4c46d,#b8892b)}
-#quran .qnum{position:relative;width:48px;height:48px;display:block;margin:0 auto 4px}
-#quran .qnum::before,#quran .qnum::after{content:"";position:absolute;top:7px;right:7px;bottom:7px;left:7px;border:1.5px solid #b8892b;background:var(--card);border-radius:3px}
-#quran .qnum::after{transform:rotate(45deg)}
-#quran .qnum i{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.95rem;line-height:1;color:var(--text);font-family:system-ui,sans-serif}
-#quran .qname{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:1.25rem;line-height:1.9;color:var(--text)}
-#quran .qmeta{font-size:.78rem;color:var(--muted);line-height:1.7}
-#quran .qcard .qpl{margin-top:6px}
+/* ===== قرآن کا نیا انداز ===== */
+#quran .qbar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+#quran .qbar select{font:inherit;padding:6px 14px;border-radius:14px;border:1.5px solid var(--goldl);background:var(--card);color:var(--text);max-width:100%;min-width:240px}
+#qsearch{display:block;width:100%;max-width:520px;margin:0 auto 14px;padding:9px 18px;font:inherit;border:1.5px solid var(--goldl);border-radius:999px;background:var(--card);color:var(--text);outline:0}
+#qsearch:focus{box-shadow:0 0 0 3px rgba(228,196,109,.4)}
+.qlistgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.qrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;font:inherit;color:inherit;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);cursor:pointer}
+.qrow:focus-visible,.qpb:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.qstar,.qn{flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#12805a,#0a4a34);color:var(--goldl);clip-path:polygon(50.0% 0.0%,64.5% 14.9%,85.4% 14.6%,85.1% 35.5%,100.0% 50.0%,85.1% 64.5%,85.4% 85.4%,64.5% 85.1%,50.0% 100.0%,35.5% 85.1%,14.6% 85.4%,14.9% 64.5%,0.0% 50.0%,14.9% 35.5%,14.6% 14.6%,35.5% 14.9%);line-height:1}
+.qstar{width:46px;height:46px;font-size:.85rem}
+.qinfo{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.8}
+.qinfo b{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:1.2rem;color:var(--text)}
+.qinfo small{color:var(--muted);font-size:.78rem;direction:ltr;text-align:right}
+.qmeta{font-size:.74rem;color:var(--muted);white-space:nowrap}
+#quran .qrow .qpl{flex:none;width:36px;height:36px;padding:0;margin:0;border:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(145deg,#12805a,#0a4a34);color:#fff;font-size:.9rem}
+.qbanner{position:relative;margin:10px 0 12px;padding:4px 44px;text-align:center;border-radius:14px;border:2px solid var(--goldl);background:radial-gradient(ellipse at 50% 0,#17805b,#0a4a34);box-shadow:var(--shadow)}
+.qbanner::before,.qbanner::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--goldl)}
+.qbanner::before{right:14px}.qbanner::after{left:14px}
+.qbanner h3{margin:0;color:var(--goldl);font-size:1.4rem;line-height:2}
+.qctl{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;margin:0 0 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qctl .b.on{background:#0a4a34;color:var(--goldl);border-color:#0a4a34}
+.qctl small{flex-basis:100%;text-align:center;color:var(--muted)}
+#qtext .qv{display:block;margin:0 0 12px;padding:10px 14px 14px;background:var(--card);border:1px solid var(--line);border-right:5px solid var(--goldl);border-radius:16px;box-shadow:var(--shadow);cursor:pointer}
+#qtext .qv.qon{border-color:#12805a;border-right-color:#12805a;background:rgba(18,128,90,.09);outline:2px solid rgba(18,128,90,.35)}
+.qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.qn{width:38px;height:38px;font-size:.8rem}
+.qpb{width:36px;height:36px;border-radius:50%;border:1.5px solid #12805a;background:var(--card);color:#12805a;cursor:pointer;font-size:.9rem;padding:0}
+.qar{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:1.75rem;line-height:2.4;text-align:right;direction:rtl;color:var(--text)}
+.qur{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:1.02rem;line-height:2.4;color:var(--muted);text-align:right}
+#qtext.notr .qur{display:none}
+@media (max-width:420px){.qar{font-size:1.5rem}.qmeta{display:none}}
 
-/* reader */
-#quran .qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto}
-#quran .qtop .back{margin:0}
-#quran .qtool{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin:0}
-#quran .qtb{font:inherit;min-width:44px;height:38px;border-radius:999px;border:1.5px solid #dcc27a;background:#fff;color:#0b1f4b;font-weight:700;cursor:pointer;padding:0 14px;line-height:1}
-#quran .qtsel{height:38px;padding:0 12px}
-#quran .ktitle{text-align:center;margin:10px 0 4px;color:var(--g)}
-#quran .qmodes{display:flex;max-width:440px;margin:6px auto 2px;border:1.5px solid #b8892b;border-radius:999px;overflow:hidden;background:#fff}
-#quran .qmodes button{flex:1;font:inherit;font-size:.9rem;line-height:1.9;padding:3px 6px;border:0;background:transparent;color:#16261d;cursor:pointer}
-#quran .qmodes button+button{border-right:1px solid rgba(184,137,43,.45)}
-#quran .qmodes button.on{background:linear-gradient(135deg,#f6dc8c,#d9a93a);color:#2a1c00;font-weight:700}
-#quran .qvnote{text-align:center;font-size:.8rem;color:var(--muted);min-height:20px;margin:2px 8px 6px;line-height:1.7}
-#quran .qpage{position:relative;max-width:760px;margin:6px auto 0;background:var(--qpaper);color:var(--qink);border:1.5px solid var(--qgold);border-radius:16px;padding:26px 16px 30px;box-shadow:0 10px 30px rgba(11,31,75,.15)}
-#quran .qpage::before{content:"";position:absolute;top:6px;right:6px;bottom:6px;left:6px;border:1px solid var(--qframe);border-radius:11px;pointer-events:none}
-#quran #qtext{position:relative}
-#quran .qban{position:relative;display:flex;flex-direction:column;align-items:center;margin:26px auto 6px;max-width:520px;padding:4px 40px 8px;color:#f7e7b0;background:linear-gradient(180deg,#16367a,#0b1f4b);border:2px solid #b8892b;border-radius:10px;outline:1px solid #b8892b;outline-offset:3px;line-height:1.7}
-#quran #qtext>.qban:first-child{margin-top:8px}
-#quran .qban::before,#quran .qban::after{content:"\2756";position:absolute;top:50%;margin-top:-.7em;color:#e4c46d;font-size:1.1rem;line-height:1.4}
-#quran .qban::before{right:14px}#quran .qban::after{left:14px}
-#quran .qbn{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:1.7rem;line-height:1.9}
-#quran .qban small{font-size:.8rem;opacity:.85;line-height:1.6}
-#quran .qcont{text-align:center;color:var(--muted);font-size:.9rem;margin:6px 0 0}
-#quran .qbis{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:calc(var(--qfs)*1rem);line-height:2.3;text-align:center;margin:10px 0 0;color:var(--qink)}
-#quran .qa{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(var(--qfs)*1rem);line-height:2.7;text-align:justify;text-align-last:center;direction:rtl;margin:0;color:var(--qink);word-spacing:.05em}
-#quran .qa .qv{display:inline;border:0;padding:2px 3px;border-radius:8px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}
-#quran .qa .qv.qon{background:var(--qhl)}
-#quran .qb{display:block;padding:14px 4px 12px;border-bottom:1px dashed var(--qframe);border-radius:10px;cursor:pointer;transition:background .25s}
-#quran .qb:last-child{border-bottom:0}
-#quran .qb.qon{background:var(--qhl)}
-#quran .qar{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:calc(var(--qfs)*1rem);line-height:2.6;text-align:center;direction:rtl;color:var(--qink)}
-#quran .qtr{margin:4px 6px 0;padding:8px 14px;background:var(--qtint);border-right:3px solid var(--qgold);border-radius:8px;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:calc(var(--qfs)*.56rem);line-height:2.8;text-align:right;direction:rtl;color:var(--qink)}
-#quran .qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;padding:0 .25em;margin:0 .2em;border:1.5px solid var(--qgold);border-radius:999px;font-size:.5em;line-height:1;color:var(--qgold);vertical-align:middle;font-family:"Amiri Quran",serif}
-#quran .qnav{display:flex;justify-content:space-between;gap:10px;max-width:760px;margin:14px auto 0}
-#quran .qnav .back{margin:0}#quran .qnav .back[disabled]{opacity:.35;pointer-events:none}
-#quran .empty{text-align:center}
-#quran .qsk{display:block;padding:18px 6px}
-#quran .qsk i{display:block;height:22px;border-radius:11px;margin:0 0 16px;background:linear-gradient(90deg,var(--line),#f3e6bd,var(--line));background-size:200% 100%;animation:qsh 1.3s linear infinite}
-#quran .qsk i:nth-child(3n+2){width:88%}#quran .qsk i:nth-child(3n){width:70%;margin-left:auto;margin-right:auto}
-@keyframes qsh{to{background-position:-200% 0}}
-
-/* player */
-#quran .qplayer{position:sticky;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;width:max-content;max-width:100%;margin:16px auto 0;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#16367a,#0b1f4b);border:1.5px solid #b8892b;box-shadow:0 10px 28px rgba(11,31,75,.45)}
-#quran .qplayer button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f7e7b0;cursor:pointer;padding:0}
-#quran .qplayer button.qpp{width:48px;height:48px;background:linear-gradient(135deg,#f6dc8c,#d9a93a);color:#2a1c00}
-#quran .qplayer button:disabled{opacity:.4;cursor:default}
-#quran .qplayer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#quran .qinfo{direction:rtl;color:#f7e7b0;font-size:.85rem;line-height:1.5;min-width:96px;text-align:center}
-@media (prefers-reduced-motion:reduce){#quran .qsk i{animation:none}#quran .qa .qv,#quran .qb{transition:none}}
-@media (max-width:520px){#quran .qpage{padding:22px 8px 26px}#quran .qban{padding:4px 34px 8px}#quran .qplayer{gap:6px;padding:6px 10px}#quran .qinfo{min-width:80px}#quran .qmodes button{font-size:.82rem}}
+/* ===== کتب خانہ: تلاش اور ریڈر پاپ اپ ===== */
+#bsearch{display:block;width:100%;max-width:520px;margin:0 auto 14px;padding:9px 18px;font:inherit;border:1.5px solid var(--goldl);border-radius:999px;background:var(--card);color:var(--text);outline:0}
+#bsearch:focus{box-shadow:0 0 0 3px rgba(228,196,109,.4)}
+#bk-ov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(5,12,32,.75);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#bk-ov.on{display:flex}
+#bk-ov .bk-pop{position:relative;width:100%;max-width:900px;height:92vh;display:flex;flex-direction:column;background:#fffaf0;border:2px solid #e4c46d;border-radius:6px 20px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:14px 12px 12px;color:#16261d;text-align:center}
+#bk-ov .bk-pop::before{content:"";position:absolute;top:-16px;right:20px;width:110px;height:18px;background:linear-gradient(#e4c46d,#c9a24a);border-radius:9px 9px 0 0;clip-path:polygon(0 0,84% 0,100% 100%,0 100%)}
+#bk-ov h3{margin:0 44px 6px;font-size:1.15rem;line-height:2;color:#0b1f4b}
+#bk-ov .bk-x{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:0;background:#0b1f4b;color:#fff;font-size:1.1rem;cursor:pointer;line-height:1}
+#bk-ov .bk-x:focus-visible{outline:3px solid #d62839;outline-offset:2px}
+#bk-ov .bk-f{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#fff;border:1px solid #eadfbf}
+#bk-ov .bk-f iframe{display:block;width:100%;height:100%;border:0}
+#bk-ov .bk-dl{margin:8px 0 0}
+#bk-ov .bk-dl a{display:inline-block;padding:4px 22px;border-radius:999px;background:#0b1f4b;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -447,20 +428,20 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
     <img class="pic" src="data:image/jpeg;base64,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" alt="تصویر">
   </div>
   <div class="hpray" id="hpray"></div>
-  <div class="ios-tip" id="ios-tip" style="display:none"></div>
+  <div class="ios-tip" id="ios-tip" style="display:none">آئی فون پر: <b>Safari</b> کھولیں، نیچے <b>Share ⬆️</b> دبائیں، پھر <b>Add to Home Screen</b> چنیں۔<br><small>(Chrome یا WhatsApp/Facebook کے اندر والے براؤزر سے آئی فون پر انسٹال نہیں ہوتا)</small></div>
   <div class="patron" dir="ltr"><span>بفیضانِ نظر: صوفی شوکت رضا سرکار</span></div>
   <div class="cta">
     <a class="b gold" href="#live">لائیو دیکھیں</a>
     <a class="b ghost" id="h-fb" href="#" target="_blank" rel="noopener">فیس بک پیج</a>
     <a class="b ghost" id="h-site" href="#" rel="noopener">دوسری سائٹ</a>
-    <button class="b ghost" id="h-install" type="button">📲 ایپ انسٹال کریں</button>
+    <button class="b ghost" id="h-install" type="button" style="display:none">📲 ایپ انسٹال کریں</button>
     <a class="b ghost" id="h-yt" href="#" target="_blank" rel="noopener">▶ یوٹیوب سبسکرائب</a>
   </div>
   <div class="arch"></div>
 </header>
 
 <nav><div>
-  <a href="#live">لائیو</a><a href="chat.html" id="chatlnk">💬 چیٹ</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب</a><a href="#quran">قرآنِ مجید</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
+  <a href="#live">لائیو</a><a href="chat.html">💬 چیٹ</a><a href="#awqat">اوقاتِ نماز</a><a href="#youtube">یوٹیوب چینل</a><a href="#bayan-video">بیان (ویڈیو)</a><a href="#clips">مختصر کلپس</a><a href="#bayan-audio">بیان (آڈیو)</a><a href="#kalam">کلام</a><a href="#books">کتب خانہ</a><a href="#quran">قرآنِ مجید</a><a href="#kanz">کنزالایمان</a><a href="#about">ہمارے بارے میں</a><a href="#contact">رابطہ</a>
 </div></nav>
 
 <main>
@@ -503,7 +484,7 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
   <h2>ہمارا یوٹیوب چینل</h2><div class="orn">✦ ✦ ✦</div>
   <div class="live">
     <p><b>چینل کی تازہ ویڈیوز</b></p>
-    <div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <div class="vid"><iframe id="yt-latest" title="YouTube Channel Videos" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
     <div class="grid" id="yt-grid" style="margin-top:12px"></div>
     <button class="b ghost" id="yt-all" style="margin-top:6px">پوری ویڈیوز کی فہرست</button>
     <a class="b gold" id="yt-sub" style="margin-top:6px" href="#" target="_blank" rel="noopener">چینل سبسکرائب کریں</a>
@@ -535,48 +516,32 @@ section>h2::before{width:10px;height:10px;flex:0 0 auto;border-radius:50%;backgr
 </section>
 
 <section id="books">
-  <h2>کتب (پی ڈی ایف)</h2><div class="orn">✦ ✦ ✦</div>
+  <h2>کتب خانہ</h2><div class="orn">✦ ✦ ✦</div>
+  <input id="bsearch" type="search" placeholder="کتاب تلاش کریں" aria-label="کتاب تلاش کریں">
   <div class="grid" id="g-books"></div>
 </section>
-
 <section id="quran">
   <h2>قرآنِ مجید</h2><div class="orn">✦ ✦ ✦</div>
-  <div class="qbar"><label class="qlab" for="qrec">🎧 قاری:</label><select id="qrec" class="qsel"></select></div>
+  <div class="qbar"><label for="qrec"><b>🎧 قاری:</b></label><select id="qrec"></select></div>
   <div id="qlist">
-    <p class="qc" id="qresume"></p>
-    <input id="qsearch" class="qin" type="search" placeholder="سورت یا پارہ تلاش کریں (نام یا نمبر)" aria-label="تلاش" autocomplete="off">
-    <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
-    <div class="grid fgrid" id="qparas"></div>
-    <div class="grid fgrid hide" id="qsurahs"></div>
+    <p class="qc"><button class="qt on" data-q="qsurahs">سورتیں</button> <button class="qt" data-q="qparas">پارے</button></p>
+    <input id="qsearch" type="search" placeholder="سورت تلاش کریں: نام یا نمبر لکھیں (مثلاً Yaseen یا 36)" aria-label="سورت تلاش کریں">
+    <div class="qlistgrid" id="qsurahs"></div>
+    <div class="qlistgrid hide" id="qparas"></div>
   </div>
   <div id="qview" class="hide">
-    <div class="qtop">
-      <button class="back" id="qback">→ واپس</button>
-      <div class="qtool">
-        <button class="qtb" id="qfm" aria-label="لکھائی چھوٹی">A−</button>
-        <button class="qtb" id="qfp" aria-label="لکھائی بڑی">A+</button>
-        <select id="qtr" class="qtsel" aria-label="ترجمہ"></select>
-        <button class="qtb" id="qdk" aria-label="رات / دن">🌙</button>
-      </div>
-    </div>
-    <h3 class="ktitle" id="qtitle"></h3>
-    <div class="qmodes" id="qmodes" role="group" aria-label="سننے کا انداز">
-      <button type="button" data-m="ar" class="on">🎙 تلاوت</button>
-      <button type="button" data-m="tr">🗣 ترجمہ</button>
-      <button type="button" data-m="both">تلاوت + ترجمہ</button>
-    </div>
-    <p class="qvnote" id="qvnote"></p>
-    <div class="qpage" id="qpage"><div id="qtext"></div></div>
-    <div class="qnav"><button class="back" id="qprev">→ پچھلا</button><button class="back" id="qnext">اگلا ←</button></div>
-    <div class="qplayer" id="qplayer" role="group" aria-label="تلاوت">
-      <button type="button" id="pbPrev" aria-label="پچھلی آیت"></button>
-      <button type="button" id="pbPlay" class="qpp" aria-label="چلائیں"></button>
-      <button type="button" id="pbNext" aria-label="اگلی آیت"></button>
-      <span class="qinfo" id="pbInfo" aria-live="polite"></span>
-      <button type="button" id="pbStop" aria-label="روکیں"></button>
-    </div>
+    <button class="back" id="qback">→ واپس</button>
+    <div class="qbanner"><h3 id="qtitle"></h3></div>
+    <div class="qctl" id="qctl"></div>
+    <div id="qtext"></div>
   </div>
 </section>
+
+<section id="kanz">
+  <h2>کنزالایمان — ترجمہ و تفسیر (اعلیٰ حضرت)</h2><div class="orn">✦ ✦ ✦</div>
+  <div class="vf"><iframe src="https://www.scribd.com/embeds/856749880/content?start_page=1&amp;view_mode=scroll&amp;show_recommendations=false" title="کنزالایمان" loading="lazy" allowfullscreen scrolling="no"></iframe></div>
+</section>
+
 
 <section id="about">
   <h2>ہمارے بارے میں &nbsp;•&nbsp; About Us</h2><div class="orn">✦ ✦ ✦</div>
@@ -609,6 +574,7 @@ var LINKS={
 };
 /* دونوں ویب سائٹس کے لنک (ایک دوسرے سے جڑے ہوئے) */
 var SITES={
+  gh:"https://gosha-e-duroodsharif.github.io/gosha-e-duroodsharif/",
   cf:"https://gosha-e-duroodsharif-live.pages.dev/"
 };
 /* ================================== */
@@ -627,7 +593,7 @@ function pth(dir,u){return /^(https?:)?\/\//i.test(u)||u.indexOf("/")>-1?u:dir+"
 function ytId(u){var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{11})/);return m?m[1]:null}
 function media(u,dir){
   var id=ytId(u),p=pth(dir,u);
-  if(id)return '<div class="cv"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/'+id+'" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+  if(id)return '<div class="cv"><iframe src="https://www.youtube.com/embed/'+id+'" title="Video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
   if(/\.(mp4|webm|ogv|m4v|mov)(\?|$)/i.test(u))return '<video controls preload="none" playsinline src="'+esc(p)+'" style="width:100%;border-radius:10px;margin-top:6px"></video>';
   if(/\.(mp3|m4a|ogg|oga|wav|aac|opus|flac)(\?|$)/i.test(u))return '<audio controls preload="none" src="'+esc(p)+'" style="width:100%;margin-top:8px"></audio>';
   return '<a href="'+esc(p)+'" target="_blank" rel="noopener">کھولیں</a>';
@@ -648,197 +614,41 @@ function loadList(dir,done,file){
 loadList("video",function(items){$("g-video").innerHTML=items.map(function(x){return cardHtml(x,"✦","video")}).join("")});
 loadList("audio",function(items){$("g-audio").innerHTML=items.map(function(x){return cardHtml(x,"✦","audio")}).join("")});
 loadList("clips",function(items){$("g-clips").innerHTML=items.map(function(x){return cardHtml(x,"✦","clips")}).join("")});
-loadList("books",function(items){var BUILTIN=[{t:"روش روشن",u:"./rawash_roshan_fainal.pdf"}];items=BUILTIN.filter(function(b){return !items.some(function(x){return x.u===b.u})}).concat(items);$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">✦</div><h3>'+esc(x.t)+'</h3><a class="b gold" href="'+u+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
+loadList("books",function(items){var BUILTIN=[{t:"روش روشن",u:"./rawash_roshan_fainal.pdf"}];items=BUILTIN.filter(function(b){return !items.some(function(x){return x.u===b.u})}).concat(items);$("g-books").innerHTML=items.map(function(x){var u=esc(pth("books",x.u));return '<div class="card"><div class="ic">✦</div><h3>'+esc(x.t)+'</h3><a class="b gold bk-read" href="'+u+'" data-t="'+esc(x.t)+'" target="_blank" rel="noopener">پڑھیں</a> <a class="b ghost" href="'+u+'" download>ڈاؤن لوڈ</a></div>'}).join("")});
 var PARAS="الٓمّٓ,سَیَقُوْلُ,تِلْكَ الرُّسُلُ,لَنْ تَنَالُوا,وَ الْمُحْصَنٰتُ,لَا یُحِبُّ اللّٰهُ,وَ اِذَا سَمِعُوْا,وَ لَوْ اَنَّنَا,قَالَ الْمَلَاُ,وَ اعْلَمُوْۤا,یَعْتَذِرُوْنَ,وَ مَا مِنْ دَآبَّةٍ,وَ مَاۤ اُبَرِّئُ,رُبَمَا,سُبْحٰنَ الَّذِیْۤ,قَالَ اَلَمْ,اِقْتَرَبَ لِلنَّاسِ,قَدْ اَفْلَحَ,وَ قَالَ الَّذِیْنَ,اَمَّنْ خَلَقَ,اُتْلُ مَاۤ اُوْحِیَ,وَ مَنْ یَّقْنُتْ,وَ مَا لِیَ,فَمَنْ اَظْلَمُ,اِلَیْهِ یُرَدُّ,حٰمٓ,قَالَ فَمَا خَطْبُكُمْ,قَدْ سَمِعَ اللّٰهُ,تَبٰرَكَ الَّذِیْ,عَمَّ".split(",");
-var QP=new Audio(),QB=new Audio(),QT=new Audio(),QA=[],QX=[],QI=-1,QALL=false,QTOK=0,QSEQ=0,QNODES=[],QSTART=-1,QSINGLE=false,QCUR=null,QLAST=null,QMEM={},QINIT=false,QRT=false,QRA=false,QPAUSED=false,QCB=null,QSTEP="",QU=null,QVOICE=null,QRESTART=null,QMODE="ar",QUNL=false;
-try{QMODE=localStorage.getItem("qmode")||"ar"}catch(e){}
-if(QMODE!="ar"&&QMODE!="tr"&&QMODE!="both")QMODE="ar";
-QP.preload="auto";QB.preload="auto";
-var QAPI="https://api.alquran.cloud/v1/";
-var QIC={
- play:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
- pause:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
- prev:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg>',
- next:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg>',
- stop:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>'
-};
-$("pbPrev").innerHTML=QIC.prev;$("pbNext").innerHTML=QIC.next;$("pbStop").innerHTML=QIC.stop;$("pbPlay").innerHTML=QIC.play;
-var SURAHS=["الفاتحہ|Al-Faatiha|7|M", "البقرہ|Al-Baqara|286|D", "آل عمران|Aal-i-Imraan|200|D", "النساء|An-Nisaa|176|D", "المائدہ|Al-Maaida|120|D", "الانعام|Al-An'aam|165|M", "الاعراف|Al-A'raaf|206|M", "الانفال|Al-Anfaal|75|D", "التوبہ|At-Tawba|129|D", "یونس|Yunus|109|M", "ھود|Hud|123|M", "یوسف|Yusuf|111|M", "الرعد|Ar-Ra'd|43|D", "ابراہیم|Ibrahim|52|M", "الحجر|Al-Hijr|99|M", "النحل|An-Nahl|128|M", "بنی اسرائیل|Al-Israa|111|M", "الکہف|Al-Kahf|110|M", "مریم|Maryam|98|M", "طٰہٰ|Taa-Haa|135|M", "الانبیاء|Al-Anbiyaa|112|M", "الحج|Al-Hajj|78|D", "المؤمنون|Al-Mu'minoon|118|M", "النور|An-Noor|64|D", "الفرقان|Al-Furqaan|77|M", "الشعراء|Ash-Shu'araa|227|M", "النمل|An-Naml|93|M", "القصص|Al-Qasas|88|M", "العنکبوت|Al-Ankaboot|69|M", "الروم|Ar-Room|60|M", "لقمان|Luqman|34|M", "السجدہ|As-Sajda|30|M", "الاحزاب|Al-Ahzaab|73|D", "سبا|Saba|54|M", "فاطر|Faatir|45|M", "یٰسین|Yaseen|83|M", "الصافات|As-Saaffaat|182|M", "ص|Saad|88|M", "الزمر|Az-Zumar|75|M", "المؤمن|Ghafir|85|M", "حٰم السجدہ|Fussilat|54|M", "الشورٰی|Ash-Shura|53|M", "الزخرف|Az-Zukhruf|89|M", "الدخان|Ad-Dukhaan|59|M", "الجاثیہ|Al-Jaathiya|37|M", "الاحقاف|Al-Ahqaaf|35|M", "محمد|Muhammad|38|D", "الفتح|Al-Fath|29|D", "الحجرات|Al-Hujuraat|18|D", "ق|Qaaf|45|M", "الذاریات|Adh-Dhaariyat|60|M", "الطور|At-Tur|49|M", "النجم|An-Najm|62|M", "القمر|Al-Qamar|55|M", "الرحمٰن|Ar-Rahmaan|78|D", "الواقعہ|Al-Waaqia|96|M", "الحدید|Al-Hadid|29|D", "المجادلہ|Al-Mujaadila|22|D", "الحشر|Al-Hashr|24|D", "الممتحنہ|Al-Mumtahana|13|D", "الصف|As-Saff|14|D", "الجمعہ|Al-Jumu'a|11|D", "المنافقون|Al-Munaafiqoon|11|D", "التغابن|At-Taghaabun|18|D", "الطلاق|At-Talaaq|12|D", "التحریم|At-Tahrim|12|D", "الملک|Al-Mulk|30|M", "القلم|Al-Qalam|52|M", "الحاقہ|Al-Haaqqa|52|M", "المعارج|Al-Ma'aarij|44|M", "نوح|Nooh|28|M", "الجن|Al-Jinn|28|M", "المزمل|Al-Muzzammil|20|M", "المدثر|Al-Muddaththir|56|M", "القیامہ|Al-Qiyaama|40|M", "الدھر|Al-Insaan|31|D", "المرسلات|Al-Mursalaat|50|M", "النبا|An-Naba|40|M", "النازعات|An-Naazi'aat|46|M", "عبس|Abasa|42|M", "التکویر|At-Takwir|29|M", "الانفطار|Al-Infitaar|19|M", "المطففین|Al-Mutaffifin|36|M", "الانشقاق|Al-Inshiqaaq|25|M", "البروج|Al-Burooj|22|M", "الطارق|At-Taariq|17|M", "الاعلٰی|Al-A'laa|19|M", "الغاشیہ|Al-Ghaashiya|26|M", "الفجر|Al-Fajr|30|M", "البلد|Al-Balad|20|M", "الشمس|Ash-Shams|15|M", "اللیل|Al-Lail|21|M", "الضحٰی|Ad-Dhuhaa|11|M", "الم نشرح|Ash-Sharh|8|M", "التین|At-Tin|8|M", "العلق|Al-Alaq|19|M", "القدر|Al-Qadr|5|M", "البینہ|Al-Bayyina|8|D", "الزلزال|Az-Zalzala|8|D", "العادیات|Al-Aadiyaat|11|M", "القارعہ|Al-Qaari'a|11|M", "التکاثر|At-Takaathur|8|M", "العصر|Al-Asr|3|M", "الھمزہ|Al-Humaza|9|M", "الفیل|Al-Fil|5|M", "قریش|Quraish|4|M", "الماعون|Al-Maa'un|7|M", "الکوثر|Al-Kawthar|3|M", "الکافرون|Al-Kaafiroon|6|M", "النصر|An-Nasr|3|D", "اللہب|Al-Masad|5|M", "الاخلاص|Al-Ikhlaas|4|M", "الفلق|Al-Falaq|5|M", "الناس|An-Naas|6|M"];
-function qsname(n){return SURAHS[n-1].split("|")[0]}
-
-/* ---- تیز لوڈ: میموری + Cache API (قرآن کا متن کبھی نہیں بدلتا) ---- */
-function qcacheGet(u){
-  if(!window.caches)return Promise.resolve(null);
-  return caches.open("quran-v1").then(function(c){return c.match(u)}).then(function(m){return m?m.json():null}).catch(function(){return null});
-}
-function qjson(u){
-  if(QMEM[u])return Promise.resolve(QMEM[u]);
-  return qcacheGet(u).then(function(j){
-    if(j){QMEM[u]=j;return j}
-    return fetch(u).then(function(r){
-      if(!r.ok)throw new Error("net");
-      if(window.caches){var cp=r.clone();caches.open("quran-v1").then(function(c){c.put(u,cp)}).catch(function(){})}
-      return r.json();
-    }).then(function(j){QMEM[u]=j;return j});
-  });
-}
-function qnorm(w){return String(w).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[\u0622\u0623\u0625\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u06CC/g,"\u064A").replace(/\u06A9/g,"\u0643").toLowerCase()}
-function ard(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩".charAt(+d)})}
-var BIS="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
-function qsk(n){var h='<div class="qsk" aria-label="لوڈ ہو رہا ہے">';for(var i=0;i<n;i++)h+="<i></i>";return h+"</div>"}
-function qmax(k){return k=="juz"?30:114}
-function qttl(k,n){return k=="juz"?"پارہ "+n+" — "+PARAS[n-1]:"سورۃ "+qsname(n)}
-
-/* ---- ترجمے کی آواز ---- */
-function qpickVoice(){
-  QVOICE=null;if(!window.speechSynthesis)return;
-  var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
-  for(var i=0;i<vs.length;i++){if(/^ur([-_]|$)/i.test(vs[i].lang)){QVOICE=vs[i];break}}
-}
-function qengine(){qpickVoice();return(QVOICE&&window.SpeechSynthesisUtterance)?"voice":"web"}
-if(window.speechSynthesis){qpickVoice();try{speechSynthesis.addEventListener("voiceschanged",function(){qpickVoice();qnote()})}catch(e){}}
-function qunlock(){
-  if(QUNL||!window.speechSynthesis||!window.SpeechSynthesisUtterance||QMODE=="ar")return;QUNL=true;
-  try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
-}
-function qchunks(t,max){
-  t=String(t).replace(/\s+/g," ").trim();
-  var parts=t.match(/[^۔.!؟?؛;]+[۔.!؟?؛;]*/g)||[t],out=[],cur="";
-  parts.forEach(function(p){
-    p=p.trim();if(!p)return;
-    while(p.length>max){var cut=p.lastIndexOf(" ",max);if(cut<40)cut=max;if(cur){out.push(cur);cur=""}out.push(p.slice(0,cut));p=p.slice(cut).trim()}
-    if(!p)return;
-    if((cur+" "+p).length>max){if(cur)out.push(cur);cur=p}else cur=cur?cur+" "+p:p;
-  });
-  if(cur)out.push(cur);
-  return out;
-}
-function qcancelTTS(){
-  if(QU){QU._d=true;QU=null}
-  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
-  QT.onended=null;QT.onerror=null;try{QT.pause()}catch(e){}
-}
-
-/* ---- چلانے کا انجن: ہر آیت = تلاوت (آڈیو) پھر ترجمہ (آواز) ---- */
-function qCanPlay(){if(QMODE=="ar")return QA.length>0;if(QMODE=="tr")return QX.length>0;return QX.length>0||QA.length>0}
+var QP=new Audio(),QA=[],QI=-1,QALL=false;
+function qget(u,cb){fetch(u).then(function(r){return r.json()}).then(cb).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں۔</p>'})}
+var QREP=false,QSHOW=true;try{QSHOW=localStorage.getItem("qtr")!=="0"}catch(e){}
 function qmark(){
-  var hl=!(QSINGLE&&QMODE=="ar");
-  for(var k=0;k<QNODES.length;k++)QNODES[k].classList.toggle("qon",hl&&k==QI);
-}
-function qnote(note){
-  var el=$("qvnote"),t="";
-  if(note){el.textContent=note;return}
-  if(QMODE!="ar"){
-    var e=qengine();
-    if(QRT&&!QX.length)t="ترجمہ لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں";
-    else if(QHUMAN[QTR])t="ترجمے کی آواز: شمشاد علی خان کی اصل ریکارڈنگ (ترجمہ: فتح محمد جالندھری)";
-    else if(e=="voice")t="ترجمے کی آواز: مشینی اردو آواز ("+QVOICE.name+") — یہ کسی قاری کی ریکارڈنگ نہیں";
-    else t="اس ڈیوائس میں اردو آواز نہیں ملی، اس لیے آن لائن مشینی آواز چلے گی (انٹرنیٹ ضروری)";
-    if(!QHUMAN[QTR]&&!(QRT&&!QX.length))t+=" — قاری کی اصل آواز سننے کے لیے اوپر ترجمہ 'جالندھری' منتخب کریں";
-    if(QMODE=="both"&&QSINGLE)t+=" — اس قاری کی آڈیو ایک ہی فائل ہے، اس لیے ترجمہ الگ سے چلے گا";
-  }else t="کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی";
-  el.textContent=t;
-}
-function qui(){
-  var playing=QI>=0&&!QPAUSED,has=qCanPlay(),multi=!(QSINGLE&&QMODE=="ar");
-  $("pbPlay").innerHTML=playing?QIC.pause:QIC.play;
-  $("pbPlay").setAttribute("aria-label",playing?"روکیں":"چلائیں");
-  $("pbPlay").disabled=!has;$("pbStop").disabled=!has;
-  $("pbPrev").disabled=!has||!multi;$("pbNext").disabled=!has||!multi;
-  var n=QNODES.length||QA.length||QX.length;
-  $("pbInfo").textContent=!has?((QRT&&(QRA||QMODE=="tr"))?(QMODE=="ar"?"آڈیو دستیاب نہیں":"ترجمہ دستیاب نہیں"):"لوڈ ہو رہا ہے…"):(QSINGLE&&QMODE=="ar")?"مکمل سورت":(QI>=0?"آیت "+ard(QI+1)+" / "+ard(n):ard(n)+" آیات");
-}
-function qstop(){
-  QSEQ++;QALL=false;QPAUSED=false;QCB=null;QRESTART=null;
-  try{QP.pause();QB.pause()}catch(e){}
-  qcancelTTS();QI=-1;qmark();qui();
-}
-function qpause(){
-  if(QI<0||QPAUSED)return;QPAUSED=true;
-  if(QSTEP=="ar")QP.pause();
-  else if(QT.src&&QT.onended)QT.pause();
-  else qcancelTTS();
-  qui();
-}
-function qresume(){
-  if(!QPAUSED)return;QPAUSED=false;
-  if(QSTEP=="ar"){var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){QPAUSED=true;qui()})}
-  else if(QT.src&&QT.onended){var p2=QT.play();if(p2&&p2.catch)p2.catch(function(){QPAUSED=true;qui()})}
-  else if(QRESTART)QRESTART();
-  qui();
-}
-function qFail(){qstop();qnote("آواز چل نہیں سکی۔ انٹرنیٹ چیک کریں، یا کوئی اور قاری / انداز چنیں")}
-function qStepAr(i,tok,done){
-  var u=QA[i];QSTEP="ar";
-  if(QB._u===u){try{QP.pause()}catch(e){}var t=QP;QP=QB;QB=t}
-  else{try{QP.pause()}catch(e){}QP._u=u;QP.src=u}
-  QCB=function(){if(tok===QSEQ)done()};
-  var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){if(tok===QSEQ){QPAUSED=true;qui()}});
-  var nx=QA[i+1];
-  if(QMODE!="tr"&&!QSINGLE&&nx&&QB._u!==nx){try{QB.pause()}catch(e){}QB._u=nx;QB.src=nx;QB.load()}
-}
-function qStepTr(i,tok,done){
-  QSTEP="tr";QCB=null;
-  var hu=qhumanUrl(i);
-  if(!hu){qTts(i,tok,done);return}
-  function go(){
-    QT.onended=function(){QT.onended=null;QT.onerror=null;if(tok===QSEQ)done()};
-    QT.onerror=function(){QT.onended=null;QT.onerror=null;if(tok===QSEQ){QRESTART=null;qTts(i,tok,done)}};
-    QT.src=hu;var pr=QT.play();if(pr&&pr.catch)pr.catch(function(){if(tok===QSEQ&&!QPAUSED){QPAUSED=true;qui()}});
+  var v=document.querySelectorAll("#qtext .qv");
+  for(var k=0;k<v.length;k++){
+    var on=!QSINGLE&&k==QI;
+    v[k].classList.toggle("qon",on);
+    var pb=v[k].querySelector(".qpb");if(pb)pb.textContent=(on&&!QP.paused)?"⏸":"▶";
   }
-  QRESTART=go;go();
+  var pz=$("qpause");if(pz)pz.textContent=(QI>=0&&!QP.paused)?"⏸ وقفہ":"▶ جاری";
 }
-function qTts(i,tok,done){
-  QSTEP="tr";QCB=null;
-  var eng=qengine(),parts=qchunks(QX[i],eng=="voice"?200:180),k=0;
-  function step(){
-    if(tok!==QSEQ||QPAUSED)return;
-    if(k>=parts.length){done();return}
-    var p=parts[k++];
-    if(eng=="voice"){
-      var u=new SpeechSynthesisUtterance(p);u.voice=QVOICE;u.lang=QVOICE.lang;u.rate=.92;
-      u.onend=function(){if(!u._d)step()};
-      u.onerror=function(){if(!u._d)qFail()};
-      QU=u;speechSynthesis.speak(u);
-    }else{
-      QT.onended=function(){QT.onended=null;QT.onerror=null;step()};
-      QT.onerror=function(){QT.onended=null;QT.onerror=null;qFail()};
-      QT.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ur&q="+encodeURIComponent(p);
-      var pr=QT.play();if(pr&&pr.catch)pr.catch(function(){if(tok===QSEQ&&!QPAUSED){QPAUSED=true;qui()}});
-    }
-  }
-  QRESTART=function(){k=0;setTimeout(step,eng=="voice"?80:0)};
-  setTimeout(step,eng=="voice"?80:0);
-}
+function qstop(){QALL=false;QP.pause();QI=-1;qmark()}
 function qplay(i,all){
-  var m=QMODE;
-  if(QSINGLE&&m=="ar")i=0;
-  var n=(QSINGLE&&m=="ar")?1:(QNODES.length||QA.length||QX.length);
-  if(i<0||i>=n){qstop();return}
-  if(m!="ar"&&!QX.length){qstop();qnote(QRT?"ترجمہ لوڈ نہیں ہو سکا":"ترجمہ ابھی لوڈ ہو رہا ہے…");return}
-  if(m=="ar"&&!QA.length){qstop();return}
-  var tok=++QSEQ;qcancelTTS();try{QP.pause()}catch(e){}
-  QCB=null;QRESTART=null;QPAUSED=false;QALL=all;QI=i;
-  var doTr=(m!="ar")&&!!QX[i],doAr=(m!="tr")&&QA.length>0&&!(QSINGLE&&m!="ar")&&!!QA[i];
-  qmark();qui();
-  var v=QNODES[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center",behavior:"smooth"});
-  function next(){if(tok!==QSEQ)return;if(QALL&&!(QSINGLE&&m=="ar"))qplay(i+1,true);else qstop()}
-  function afterAr(){if(tok!==QSEQ)return;if(doTr)qStepTr(i,tok,next);else next()}
-  if(doAr)qStepAr(i,tok,afterAr);
-  else if(doTr)qStepTr(i,tok,next);
-  else next();
+  if(QSINGLE)i=0;
+  if(i>=QA.length){qstop();return}
+  QALL=all;QI=i;QP.src=QA[i];
+  var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){});
+  qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
 }
-function qAudioEnded(){if(this!==QP)return;var f=QCB;QCB=null;if(f)f()}
-function qAudioErr(){if(this!==QP||QI<0||QSTEP!="ar")return;QCB=null;qFail()}
-QP.addEventListener("ended",qAudioEnded);QB.addEventListener("ended",qAudioEnded);
-QP.addEventListener("error",qAudioErr);QB.addEventListener("error",qAudioErr);
-function qtry(tok){
-  if(tok!==QTOK||QSTART<0||!QRT)return;
-  if(QMODE!="tr"&&!QRA)return;
-  var s=QSTART;QSTART=-1;qplay(Math.max(0,Math.min(s,(QNODES.length||1)-1)),true);
+function qtoggle(){
+  if(QI<0){qplay(0,true);return}
+  if(QP.paused){var p=QP.play();if(p&&p.catch)p.catch(function(){})}else QP.pause();
 }
-
-/* ---- قاری ---- */
+QP.addEventListener("play",qmark);QP.addEventListener("pause",qmark);
+QP.addEventListener("error",function(){
+  if(QI<0)return;var m=document.querySelector("#qctl small");
+  if(m)m.textContent="آڈیو لوڈ نہیں ہو سکی، دوبارہ کوشش کریں یا کوئی اور قاری چنیں";
+});
+QP.onended=function(){
+  if(QREP&&QI>=0&&!QSINGLE){qplay(QI,QALL);return}
+  if(QALL)qplay(QI+1,true);else qstop();
+};
 var QRECS=[
  {id:"ar.abdurrahmaansudais",n:"عبدالرحمٰن السدیس",g:"امامِ کعبہ (مکہ مکرمہ)"},
  {id:"ar.saoodshuraym",n:"سعود الشریم",g:"امامِ کعبہ (مکہ مکرمہ)"},
@@ -852,211 +662,108 @@ var QRECS=[
  {id:"ar.ahmedajamy",n:"احمد العجمی",g:"دیگر مشہور قاری"},
  {id:"ar.muhammadjibreel",n:"محمد جبریل",g:"دیگر مشہور قاری"}
 ];
-/* ===== قاری اسد عطاری مدنی (دعوتِ اسلامی) — آڈیو archive.org سے ===== */
-var ASAD_N="Al_Fatiha,Al_Baqarah,Aal_Imran,Nisa,Al_Maidah,Al_An_aam,Al_Araf,Al_Anfal,Tauba,Yunus,Hud,Yusuf,Raad,Ibrahim,Al_Hijar,Al_Nahl,Al_Isra,Al_Kahf,Maryam,Taa_Haa,Ambiya,Al_Hajj,Muminoon_,Noor,Furqaan,Ash_Shuara,Al_Naml,Al_Qasas,Ankaboot,Room,Luqman,Al_Sajdah,Al_Ahzab,Al_Saba,Al_Faatir,Yaseen,Saaffaat,Saad,Zumar,Momin,Fussilat,Shura,Zukhruf,Dukhaan,Jaasiyah,Ahqaaf,Muhammad,Fath,Hujraat,Qaaf,Zaariyat,Toor,Najm,Qamar,Rehmaan,Waaqi_ah,Hadeed,Mujaadalah,Hashr,Mumtahina,Saff,Jumu_ah,Munaafiqoon,Taghaabun,Talaaq,Tahreem,Mulk,Qalam,Haaqqah,Ma_aarij,Nuh,Jinn,Muzzammil,Muddathir,Qiyaamah,Dahr,Mursalaat,Nabaa,Naazi_aat,Abasa,Takweer,Infitaar,Mutaffifeen,Inshiqaaq,Burooj,Taariq,A_la,Ghaashiyah,Fajr,Balad,Shams,Layl,Duha,Alam_Nashrah,Teen,Alaq,Qadr,Bayyinah,Zilzaal,Aadiyaat,Qaari_ah,Takaathur,Asr,Humazah,Feel,Quraish,Maa_oon,Kausar,Kaafiroon,Nasr,Lahab,Ikhlaas,Falaq,Naas".split(",");
+/* اپنے قاری کی آڈیو کے لیے: ہر سورت کی mp3 کا لنک لکھیں، سورت نمبر کی جگہ {n} لکھیں (001، 002 ...)
+   مثال: var QCUSTOM=[{n:"جمیل راٹھور",u:"https://example.com/jamil/{n}.mp3"}]; */
+/* قاری اسد رضا عطاری المدنی: مکمل سورت کی mp3 (archive.org) */
+var ASAD_ID="RecitationQuranByQariAsadRazaAttariBestInTheWorldDawatEIslami";
+var ASAD_N="Al_Fatiha,Al_Baqarah,Aal_Imran,Nisa,Al_Maidah,Al_An_aam,Al_Araf,Al_Anfal,Tauba,Yunus,Hud,Yusuf,Raad,Ibrahim,Al_Hijar,Al_Nahl,Al_Isra,Al_Kahf,Maryam,Taa_Haa,Ambiya,Al_Hajj,Muminoon,Noor,Furqaan,Ash_Shuara,Al_Naml,Al_Qasas,Ankaboot,Room,Luqman,Al_Sajdah,Al_Ahzab,Al_Saba,Al_Faatir,Yaseen,Saaffaat,Saad,Zumar,Momin,Fussilat,Shura,Zukhruf,Dukhaan,Jaasiyah,Ahqaaf,Muhammad,Fath,Hujraat,Qaaf,Zaariyat,Toor,Najm,Qamar,Rehmaan,Waaqi_ah,Hadeed,Mujaadalah,Hashr,Mumtahina,Saff,Jumu_ah,Munaafiqoon,Taghaabun,Talaaq,Tahreem,Mulk,Qalam,Haaqqah,Ma_aarij,Nuh,Jinn,Muzzammil,Muddathir,Qiyaamah,Dahr,Mursalaat,Nabaa,Naazi_aat,Abasa,Takweer,Infitaar,Mutaffifeen,Inshiqaaq,Burooj,Taariq,A_la,Ghaashiyah,Fajr,Balad,Shams,Layl,Duha,Alam_Nashrah,Teen,Alaq,Qadr,Bayyinah,Zilzaal,Aadiyaat,Qaari_ah,Takaathur,Asr,Humazah,Feel,Quraish,Maa_oon,Kausar,Kaafiroon,Nasr,Lahab,Ikhlaas,Falaq,Naas".split(",");
 function asadUrl(n){
-  var by=(n==3||n==4||n==6)?"By":"by";
-  return "https://archive.org/download/RecitationQuranByQariAsadRazaAttariBestInTheWorldDawatEIslami/"+("00"+n).slice(-3)+"_Surah_"+ASAD_N[n-1]+"_"+by+"_Qari_Asad_Raza_"+(n==8?"Attri":"Attari")+"_Best_Quran_Recitation_in_the_"+(n==77?"Word":"World")+(n==1?"_20":n==2?"_2":"")+".mp3";
+  var t=ASAD_N[n-1];if(!t)return "";
+  var p=("00"+n).slice(-3),by=(n==3||n==4||n==6)?"By":"by",who=n==8?"Attri":"Attari",end=n==77?"Word":"World";
+  var tail=n==1?"_20":(n==2?"_2":""),nm=n==23?"Muminoon_":t;
+  return "https://archive.org/download/"+ASAD_ID+"/"+p+"_Surah_"+nm+"_"+by+"_Qari_Asad_Raza_"+who+"_Best_Quran_Recitation_in_the_"+end+tail+".mp3";
 }
-var QCUSTOM=[{n:"قاری اسد عطاری مدنی",f:asadUrl}];
+var QCUSTOM=[{n:"قاری اسد رضا عطاری المدنی",u:asadUrl}];
 var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
-function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u,fn:c.f}}}
+var QCUR=null,QSINGLE=false,QLAST=null;
+function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
 function qrecFill(list){
   var sel=$("qrec"),groups={},order=[],h="";
   list.forEach(function(x){if(!groups[x.g]){groups[x.g]=[];order.push(x.g)}groups[x.g].push(x)});
   order.forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+groups[g].map(function(x){return'<option value="'+x.id+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>'});
-  if(QCUSTOM.length)h+='<optgroup label="دعوتِ اسلامی / خصوصی قاری">'+QCUSTOM.map(function(x,i){return'<option value="c:'+i+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>';
+  if(QCUSTOM.length)h+='<optgroup label="خصوصی قاری">'+QCUSTOM.map(function(x,i){return'<option value="c:'+i+'">'+esc(x.n)+'</option>'}).join("")+'</optgroup>';
   sel.innerHTML=h;
   var ok=false;for(var i=0;i<sel.options.length;i++)if(sel.options[i].value==QREC)ok=true;
   if(!ok&&sel.options.length)QREC=sel.options[0].value;
   sel.value=QREC;qsetrec(QREC);
 }
 qrecFill(QRECS);
-
-/* ---- ترجمہ ---- */
-var QTRL=[{identifier:"ur.kanzuliman",name:"کنزالایمان — امام احمد رضا خان"},{identifier:"ur.qadri",name:"عرفان القرآن — ڈاکٹر طاہر القادری"},{identifier:"ur.jalandhry",name:"جالندھری — 🎙 اصل آواز: شمشاد علی خان"}];
-/* ترجمے کی اصل ریکارڈنگ (everyayah.com): شمشاد علی خان، ترجمہ فتح محمد جالندھری */
-var QHUMAN={"ur.jalandhry":"https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/"};
-var QID=[];
-function qhumanUrl(i){var b=QHUMAN[QTR],a=QID[i];if(!b||!a)return"";return b+("00"+a.s).slice(-3)+("00"+a.a).slice(-3)+".mp3"}
-var QTR="";try{QTR=localStorage.getItem("qtr")||""}catch(e){}
-function qtrFill(){
-  var sel=$("qtr"),h='<option value="">بغیر ترجمہ</option>';
-  QTRL.forEach(function(x){h+='<option value="'+esc(x.identifier)+'">'+esc("ترجمہ: "+x.name)+'</option>'});
-  sel.innerHTML=h;
-  var ok=QTRL.some(function(x){return x.identifier==QTR});if(!ok)QTR="";sel.value=QTR;
-}
-qtrFill();
-function qsave(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function qmodeUI(){[].forEach.call(document.querySelectorAll("#qmodes button"),function(b){b.classList.toggle("on",b.getAttribute("data-m")==QMODE)})}
-
-/* ---- کھولنا ---- */
-function qaudio(kind,n,tok){
-  QSINGLE=false;QA=[];QRA=false;qui();qnote();
-  if(QCUR&&QCUR.custom){
-    if(kind=="surah"&&(QCUR.url||QCUR.fn)){QSINGLE=true;QA=[QCUR.fn?QCUR.fn(+n):QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}
-    QRA=true;qui();qnote();qtry(tok);return;
-  }
-  qjson(QAPI+kind+"/"+n+"/"+QREC).then(function(d){
-    if(tok!==QTOK)return;
-    QA=d.data.ayahs.map(function(x){return x.audio});QRA=true;qui();qnote();qtry(tok);
-  }).catch(function(){if(tok!==QTOK)return;QA=[];QRA=true;qui();qnote();qtry(tok)});
-}
-function qrender(kind,d,tx){
-  var a=d.ayahs,html="",open=false,hasTr=!!(tx&&tx.length);
-  for(var i=0;i<a.length;i++){
-    var x=a[i],s=x.surah||d,txt=x.text;
-    if(x.numberInSurah==1){
-      if(open){html+="</p>";open=false}
-      html+='<div class="qban"><span class="qbn">'+esc(s.name)+'</span><small>'+(s.revelationType=="Meccan"?"مکی":"مدنی")+' · '+ard(s.numberOfAyahs)+' آیات</small></div>';
-      if(s.number!=1&&s.number!=9){
-        var w=txt.split(" ");
-        if(w.length>4&&qnorm(w[0])=="بسم"){html+='<div class="qbis">'+BIS+'</div>';txt=w.slice(4).join(" ")}
-      }
-    }else if(i==0&&kind=="juz"){html+='<div class="qcont">'+esc(s.name)+'</div>'}
-    var num='<span class="qn">'+ard(x.numberInSurah)+'</span>';
-    if(hasTr){
-      html+='<div class="qv qb" data-i="'+i+'"><div class="qar">'+esc(txt)+' '+num+'</div>'+(tx[i]?'<div class="qtr">'+esc(tx[i].text)+'</div>':'')+'</div>';
-    }else{
-      if(!open){html+='<p class="qa">';open=true}
-      html+='<span class="qv" data-i="'+i+'">'+esc(txt)+' '+num+'</span> ';
-    }
-  }
-  if(open)html+="</p>";
-  $("qtext").innerHTML=html;
-  QNODES=[].slice.call($("qtext").querySelectorAll(".qv"));qmark();
-}
-function qnavUpd(){if(!QLAST)return;var n=+QLAST[1];$("qprev").disabled=n<=1;$("qnext").disabled=n>=qmax(QLAST[0])}
-function qgo(d){if(!QLAST)return;var k=QLAST[0],n=+QLAST[1]+d;if(n<1||n>qmax(k))return;qopen(k,n,qttl(k,n),false)}
+fetch("https://api.alquran.cloud/v1/edition/format/audio").then(function(r){return r.json()}).then(function(j){
+  var have={};j.data.forEach(function(e){have[e.identifier]=1});
+  var f=QRECS.filter(function(x){return have[x.id]});if(f.length)qrecFill(f);
+}).catch(function(){});
+$("qrec").addEventListener("change",function(){
+  var play=QI>=0||!QP.paused;qsetrec(this.value);
+  try{localStorage.setItem("qrec",QREC)}catch(e){}
+  if(QLAST&&!$("qview").classList.contains("hide"))qopen(QLAST[0],QLAST[1],QLAST[2],play);
+});
+function qj0(base,ed){return fetch(base+ed).then(function(r){return r.json()}).then(function(j){var x=j&&j.data&&j.data.ayahs;if(!x)throw 0;return x})}
 function qopen(kind,n,title,auto){
-  QLAST=[kind,n,title];qsave("qlast",JSON.stringify(QLAST));
-  qstop();
-  var tok=++QTOK;QNODES=[];QA=[];QX=[];QID=[];QSINGLE=false;QRT=false;QRA=false;
-  QSTART=auto===true?0:(typeof auto==="number"?auto:-1);
-  if(QMODE!="ar"&&!QTR){QTR=QTRL[0].identifier;qsave("qtr",QTR);$("qtr").value=QTR}
-  $("qlist").classList.add("hide");$("qview").classList.remove("hide");
-  $("qtitle").textContent=title;$("qtitle").classList.toggle("hide",kind=="surah");
-  qnavUpd();qmodeUI();
-  $("qtext").innerHTML=qsk(9);
-  document.getElementById("quran").scrollIntoView();
-  qaudio(kind,n,tok);
-  var base=QAPI+kind+"/"+n+"/";
-  Promise.all([qjson(base+"quran-uthmani"),QTR?qjson(base+QTR).catch(function(){return null}):Promise.resolve(null)]).then(function(r){
-    if(tok!==QTOK)return;
-    var tx=(r[1]&&r[1].data)?r[1].data.ayahs:[];
-    QX=tx.map(function(x){return x.text});
-    QID=r[0].data.ayahs.map(function(x){return{s:(x.surah||r[0].data).number,a:x.numberInSurah}});
-    qrender(kind,r[0].data,tx);
-    QRT=true;qui();qnote();qtry(tok);
-  }).catch(function(){
-    if(tok!==QTOK)return;
-    QRT=true;qui();
-    $("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔<br><button type="button" class="b gold" id="qretry">دوبارہ کوشش کریں</button></p>';
-    qtry(tok);
-  });
+  QLAST=[kind,n,title];
+  qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
+  $("qtitle").textContent=title;$("qctl").innerHTML="";
+  $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
+  $("qtext").classList.toggle("notr",!QSHOW);
+  $("quran").scrollIntoView();
+  var base="https://api.alquran.cloud/v1/"+kind+"/"+n+"/";
+  function qj(ed){return qj0(base,ed)}
+  var cust=!!(QCUR&&QCUR.custom);
+  Promise.all([
+    qj("quran-uthmani"),
+    cust?Promise.resolve([]):qj(QREC).catch(function(){return []}),
+    qj("ur.kanzuliman").catch(function(){return qj("ur.jalandhry")}).catch(function(){return []})
+  ]).then(function(r){
+    var a=r[0],au=r[1],ur=r[2],html="";
+    QSINGLE=false;
+    if(cust){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[typeof QCUR.url==="function"?QCUR.url(+n):QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
+    else QA=au.map(function(x){return x.audio});
+    var c="";
+    if(QA.length)c+='<button class="b gold" id="qall">▶ شروع سے</button> <button class="b ghost" id="qpause">⏸ وقفہ</button> <button class="b ghost" id="qstop">⏹ روکیں</button>'+(QSINGLE?'':' <button class="b ghost'+(QREP?' on':'')+'" id="qrep">🔁 آیت دہرائیں</button>');
+    if(ur.length)c+=' <button class="b ghost'+(QSHOW?' on':'')+'" id="qtr">📖 اردو ترجمہ</button>';
+    c+='<small>'+(QA.length?(QSINGLE?"مکمل سورت چلے گی":"کسی بھی آیت پر دبائیں، وہیں سے تلاوت شروع ہو جائے گی"):"اس قاری کی آڈیو اس حصے کے لیے دستیاب نہیں، اوپر سے کوئی اور قاری چنیں")+'</small>';
+    $("qctl").innerHTML=c;
+    a.forEach(function(x,i){
+      if(kind=="juz"&&x.surah&&x.numberInSurah==1)html+='<h3 class="ktitle qsur">'+esc(x.surah.name)+'</h3>';
+      html+='<div class="qv" data-i="'+i+'"><div class="qh"><span class="qn">'+x.numberInSurah+'</span><button type="button" class="qpb" aria-label="آیت سنیں">▶</button></div><div class="qar" lang="ar">'+esc(x.text)+'</div>'+(ur[i]?'<div class="qur">'+esc(ur[i].text)+'</div>':'')+'</div>';
+    });
+    $("qtext").innerHTML=html;
+    if(auto&&QA.length)qplay(0,true);
+  }).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔</p>'});
 }
-
-/* ---- فہرستیں ---- */
-$("qparas").innerHTML=PARAS.map(function(x,i){
-  return '<button type="button" class="folder qcard" data-k="juz" data-n="'+(i+1)+'" data-t="پارہ '+(i+1)+' — '+esc(x)+'" data-s="'+esc(qnorm((i+1)+" "+x+" para juz پارہ"))+'"><span class="qnum"><i>'+(i+1)+'</i></span><span class="qname">'+x+'</span><span class="qmeta">پارہ '+ard(i+1)+'</span><span class="qpl" data-auto="1">▶ سنیں</span></button>';
-}).join("");
-$("qsurahs").innerHTML=SURAHS.map(function(r,i){
-  var p=r.split("|"),n=i+1;
-  return '<button type="button" class="folder qcard" data-k="surah" data-n="'+n+'" data-t="'+esc("سورۃ "+p[0])+'" data-s="'+esc(qnorm(n+" "+p[0]+" "+p[1]))+'"><span class="qnum"><i>'+n+'</i></span><span class="qname">'+esc(p[0])+'</span><span class="qmeta">'+esc(p[1])+'<br>'+(p[3]=="M"?"مکی":"مدنی")+' · '+ard(p[2])+' آیات</span><span class="qpl" data-auto="1">▶ سنیں</span></button>';
-}).join("");
-function qfilter(){
-  var q=qnorm($("qsearch").value.trim());
-  [].forEach.call(document.querySelectorAll("#qparas .qcard,#qsurahs .qcard"),function(c){
-    c.classList.toggle("hide",!!q&&(c.getAttribute("data-s")||"").indexOf(q)<0);
-  });
+function qrow(k,n,t,big,sub,meta,srch){
+  return '<button type="button" class="qrow" data-k="'+k+'" data-n="'+n+'" data-t="'+esc(t)+'" data-s="'+esc(srch)+'"><span class="qstar"><b>'+n+'</b></span><span class="qinfo"><b>'+big+'</b><small>'+sub+'</small></span><span class="qmeta">'+meta+'</span><span class="qpl" data-auto="1" role="button" aria-label="سنیں">▶</span></button>';
 }
-$("qsearch").addEventListener("input",qfilter);
-function qres(){
-  var r=null;try{r=JSON.parse(localStorage.getItem("qlast")||"null")}catch(e){}
-  if(!r||!r[0]){$("qresume").innerHTML="";return}
-  $("qresume").innerHTML='<button type="button" class="b gold" id="qres">📖 جہاں چھوڑا تھا وہاں سے پڑھیں: '+esc(r[2])+'</button>';
-  $("qres").onclick=function(){qopen(r[0],r[1],r[2],false)};
-}
-qres();
-function qinit(){
-  if(QINIT)return;QINIT=true;
-  setTimeout(function(){
-    qjson(QAPI+"edition/format/audio").then(function(j){
-      var have={};j.data.forEach(function(e){have[e.identifier]=1});
-      var f=QRECS.filter(function(x){return have[x.id]});if(f.length&&f.length!=QRECS.length)qrecFill(f);
-    }).catch(function(){});
-  },1200);
-}
-if("IntersectionObserver" in window){
-  var qio=new IntersectionObserver(function(en){if(en[0].isIntersecting){qio.disconnect();qinit()}},{rootMargin:"600px 0px"});
-  qio.observe($("quran"));
-}else qinit();
-[].forEach.call(document.querySelectorAll(".qt"),function(b){b.addEventListener("click",function(){
-  [].forEach.call(document.querySelectorAll(".qt"),function(x){x.classList.toggle("on",x===b)});
+$("qparas").innerHTML=PARAS.map(function(x,i){return qrow("juz",i+1,"پارہ "+(i+1)+" — "+x,x,"پارہ "+(i+1),"","para "+(i+1)+" "+x)}).join("");
+fetch("https://api.alquran.cloud/v1/surah").then(function(r){return r.json()}).then(function(j){
+  $("qsurahs").innerHTML=j.data.map(function(x){return qrow("surah",x.number,x.name,esc(x.name),esc(x.englishName)+" — "+esc(x.englishNameTranslation),(x.revelationType=="Meccan"?"مکی":"مدنی")+" · "+x.numberOfAyahs+" آیات",x.number+" "+x.englishName+" "+x.englishNameTranslation)}).join("");
+}).catch(function(){$("qsurahs").innerHTML='<p class="empty">سورتوں کی فہرست لوڈ نہیں ہو سکی۔</p>'});
+document.querySelectorAll(".qt").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".qt").forEach(function(x){x.classList.toggle("on",x===b)});
   $("qparas").classList.toggle("hide",b.getAttribute("data-q")!="qparas");
   $("qsurahs").classList.toggle("hide",b.getAttribute("data-q")!="qsurahs");
 })});
+$("qsearch").addEventListener("input",function(){
+  var q=this.value.trim().toLowerCase(),num=/^\d+$/.test(q);
+  document.querySelectorAll("#qlist .qrow").forEach(function(r){
+    var ok=!q||(num?r.getAttribute("data-n")===q:(r.getAttribute("data-s")+" "+r.getAttribute("data-t")).toLowerCase().indexOf(q)>-1);
+    r.style.display=ok?"":"none";
+  });
+});
 $("qlist").addEventListener("click",function(e){
   var t=e.target,b=t.closest?t.closest("[data-k]"):null;
   if(b)qopen(b.getAttribute("data-k"),b.getAttribute("data-n"),b.getAttribute("data-t"),!!(t.closest&&t.closest("[data-auto]")));
 });
-
-/* ---- ریڈر کے بٹن ---- */
-$("qback").addEventListener("click",function(){QTOK++;qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide");qres()});
-$("qprev").addEventListener("click",function(){qgo(-1)});
-$("qnext").addEventListener("click",function(){qgo(1)});
-$("qrec").addEventListener("change",function(){
-  var at=(QI>=0&&!QPAUSED)?QI:-1;
-  qsetrec(this.value);qsave("qrec",QREC);
-  if(QLAST&&!$("qview").classList.contains("hide")){var tok=QTOK;qstop();QSTART=at;qaudio(QLAST[0],QLAST[1],tok)}
-});
-$("qtr").addEventListener("change",function(){
-  var at=(QI>=0&&!QPAUSED)?QI:-1;QTR=this.value;qsave("qtr",QTR);
-  if(!QTR&&QMODE!="ar"){QMODE="ar";qsave("qmode",QMODE)}
-  if(QLAST&&!$("qview").classList.contains("hide"))qopen(QLAST[0],QLAST[1],QLAST[2],at);
-});
-$("qmodes").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("button[data-m]"):null;if(!b)return;
-  var m=b.getAttribute("data-m");if(m==QMODE)return;
-  var at=(QI>=0&&!QPAUSED)?QI:-1;
-  QMODE=m;qsave("qmode",m);qmodeUI();
-  if(m!="ar"&&!QTR){
-    QTR=QTRL[0].identifier;qsave("qtr",QTR);$("qtr").value=QTR;
-    if(QLAST)qopen(QLAST[0],QLAST[1],QLAST[2],at);
-    return;
-  }
-  if(m!="ar")qunlock();
-  qnote();qui();
-  if(at>=0)qplay(at,true);else if(QI>=0)qstop();
-});
-function qfs(v){QFS=Math.max(1.1,Math.min(3.2,v));$("qview").style.setProperty("--qfs",QFS);qsave("qfs",QFS)}
-var QFS=1.8;try{QFS=parseFloat(localStorage.getItem("qfs"))||1.8}catch(e){}
-qfs(QFS);
-$("qfp").addEventListener("click",function(){qfs(QFS+.2)});
-$("qfm").addEventListener("click",function(){qfs(QFS-.2)});
-(function(){
-  var d=null;try{d=localStorage.getItem("qdk")}catch(e){}
-  if(d===null){var th=document.documentElement.getAttribute("data-theme");d=(th=="dark"||(th!="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches))?"1":"0"}
-  function setd(on){$("qview").classList.toggle("qdk",on);$("qdk").textContent=on?"☀️":"🌙";qsave("qdk",on?"1":"0")}
-  setd(d=="1");
-  $("qdk").addEventListener("click",function(){setd(!$("qview").classList.contains("qdk"))});
-})();
-$("pbPlay").addEventListener("click",function(){
-  if(QMODE!="ar")qunlock();
-  if(QI>=0&&!QPAUSED)qpause();
-  else if(QI>=0&&QPAUSED)qresume();
-  else qplay(0,true);
-});
-$("pbStop").addEventListener("click",qstop);
-$("pbPrev").addEventListener("click",function(){qplay(QI<0?0:Math.max(0,QI-1),true)});
-$("pbNext").addEventListener("click",function(){qplay(QI<0?0:QI+1,true)});
+$("qback").addEventListener("click",function(){qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide")});
 $("qview").addEventListener("click",function(e){
   var t=e.target;if(!t||!t.closest)return;
-  if(t.closest("#qretry")){if(QLAST)qopen(QLAST[0],QLAST[1],QLAST[2],false);return}
+  if(t.closest("#qall")){qplay(0,true);return}
+  if(t.closest("#qpause")){qtoggle();return}
+  if(t.closest("#qstop")){qstop();return}
+  var rp=t.closest("#qrep");if(rp){QREP=!QREP;rp.classList.toggle("on",QREP);return}
+  var tr=t.closest("#qtr");if(tr){QSHOW=!QSHOW;try{localStorage.setItem("qtr",QSHOW?"1":"0")}catch(x){}$("qtext").classList.toggle("notr",!QSHOW);tr.classList.toggle("on",QSHOW);return}
   var b=t.closest(".qv");
-  if(b&&qCanPlay()){if(QMODE!="ar")qunlock();qplay(+b.getAttribute("data-i"),true)}
+  if(b&&QA.length){var i=+b.getAttribute("data-i");if(t.closest(".qpb")&&i===QI&&!QSINGLE){qtoggle();return}qplay(i,true)}
 });
-qmodeUI();qnote();qui();
 var KFOLDERS=[];
 function openFolder(i){
   var f=KFOLDERS[i];if(!f)return;
@@ -1090,7 +797,7 @@ var LIVE_ID={yt:"live-yt",web:"live-web",fb:"live-fb",page:"live-page"};
 function drawLive(k){
   var h;
   if(k=="web"){
-    h='<p><span class="dot"></span><b>ویب لائیو</b></p><div class="vid"><iframe src="https://player.twitch.tv/?channel='+TWITCH+'&parent='+location.hostname+'&autoplay=true&muted=true" title="Twitch Live" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p><a class="b gold" style="margin-top:6px" href="https://www.twitch.tv/'+TWITCH+'" target="_blank" rel="noopener">ٹوئچ پر کھولیں</a>';
+    h='<p><span class="dot"></span><b>ہماری ویب سائٹ پر براہِ راست نشریات</b></p><div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'&playsinline=1&rel=0" title="Website Live Stream" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب آپ یوٹیوب پر لائیو ہوں گے تو یہی نشریات یہاں بھی دیکھی جا سکیں گی۔</p>';
   }else if(k=="page"){
     h='<p><b>ہمارا فیس بک پیج</b></p><div class="fbbox"><iframe src="https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(FB_PAGE)+'&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false" title="Facebook Page" allow="encrypted-media" loading="lazy"></iframe></div><a class="b gold" style="margin-top:6px" href="'+LINKS.fb+'" target="_blank" rel="noopener">فیس بک پیج کھولیں</a>';
   }else if(k=="yt"){
@@ -1113,38 +820,12 @@ function drawLive(k){
 })();
 /* ===== یوٹیوب لائیو: API سے چیک کر کے خود دکھانا ===== */
 var YTL_ID="";
-/* یوٹیوب لائیو کی ویڈیو ID (YouTube Studio کے لنک میں /video/ کے بعد والا حصہ)۔
-   خالی "" رکھیں تو سائٹ خود بخود چینل کا موجودہ لائیو ڈھونڈ لے گی۔ */
-var YT_LIVE_ID="";
-var YTAPI=0;
-function ytErrMsg(c){
-  c=+c;
-  if(c===101||c===150)return"اس لائیو کے مالک نے دوسری ویب سائٹس پر چلانے کی اجازت نہیں دی (Allow embedding بند ہے، یا کاپی رائٹ دعویٰ کی وجہ سے بلاک ہے)۔";
-  if(c===153)return"یوٹیوب کو اس صفحے کا ریفرر نہیں ملا (عموماً ایپ/WebView یا فائل سے کھولنے پر ہوتا ہے)۔ براؤزر میں https لنک سے کھولیں۔";
-  if(c===100)return"یہ ویڈیو دستیاب نہیں یا نجی ہے۔";
-  return"پلیئر میں مسئلہ آیا (کوڈ "+c+")۔";
-}
-function ytMount(id,title){
-  var b=$("ytl");if(!b)return;
-  var cap='<p style="font-size:.85rem;opacity:.85">'+esc(title||"")+'</p>';
-  function plain(){b.innerHTML='<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&rel=0&playsinline=1" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'+cap}
-  function mk(){
-    b.innerHTML='<div class="vid"><div id="ytp"></div></div>'+cap;
-    try{new YT.Player("ytp",{videoId:id,playerVars:{autoplay:1,mute:1,rel:0,playsinline:1},events:{onError:function(e){
-      b.innerHTML='<p style="margin:14px 0">'+ytErrMsg(e.data)+'</p><p style="font-size:.78rem;opacity:.7;direction:ltr">ID: '+esc(id)+' • error '+e.data+'</p><a class="b gold" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>';
-    }}})}catch(x){plain()}
-  }
-  if(window.YT&&YT.Player){mk();return}
-  window.onYouTubeIframeAPIReady=mk;
-  if(!YTAPI){YTAPI=1;var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=plain;document.head.appendChild(t)}
-}
 function ytlFallback(){
   var b=$("ytl");if(!b)return;
-  b.innerHTML='<div class="vid"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p>';
+  b.innerHTML='<div class="vid"><iframe src="https://www.youtube.com/embed/live_stream?channel='+CHANNEL_ID+'" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="font-size:.85rem;opacity:.85">جب لائیو چل رہا ہوگا تو یہاں خود بخود نظر آئے گا۔</p>';
 }
 function ytLive(){
   var b=$("ytl");if(!b)return;
-  if(YT_LIVE_ID){if(YTL_ID!==YT_LIVE_ID){YTL_ID=YT_LIVE_ID;ytMount(YT_LIVE_ID,"")}return}
   if(typeof YT_API_KEY==="undefined"||!YT_API_KEY){if(!YTL_ID)ytlFallback();return}
   var k=encodeURIComponent(YT_API_KEY);
   fetch("https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=10&playlistId=UU"+CHANNEL_ID.slice(2)+"&key="+k)
@@ -1153,7 +834,7 @@ function ytLive(){
     if(j.error)throw j.error;
     var ids=(j.items||[]).map(function(x){return x.contentDetails.videoId}).join(",");
     if(!ids)return {items:[]};
-    return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails,contentDetails&id="+ids+"&key="+k).then(function(r){return r.json()});
+    return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails&id="+ids+"&key="+k).then(function(r){return r.json()});
   })
   .then(function(v){
     if(v.error)throw v.error;
@@ -1164,14 +845,12 @@ function ytLive(){
       if(c==="upcoming"&&!up)up=x;
     });
     if(live){
-      if(YTL_ID===live.id)return;
+      if(YTL_ID===live.id)return;YTL_ID=live.id;
       var emb=live.status&&live.status.embeddable;
-      if(emb!==false){YTL_ID=live.id;ytMount(live.id,live.snippet.title);return}
-      YTL_ID="x"+live.id; /* ہر منٹ دوبارہ چیک ہو گا، سیٹنگ ٹھیک ہوتے ہی خود چل پڑے گا */
-      var cd=live.contentDetails||{},why=[];
-      if(cd.contentRating&&cd.contentRating.ytRating==="ytAgeRestricted")why.push("ویڈیو age-restricted ہے");
-      if(live.status&&live.status.privacyStatus&&live.status.privacyStatus!=="public")why.push("پرائیویسی: "+esc(live.status.privacyStatus));
-      b.innerHTML='<p style="margin:14px 0">لائیو چل رہا ہے، لیکن یوٹیوب کے مطابق <b>اس لائیو</b> کی embedding بند ہے۔ Studio میں اسی لائیو کی Customization میں Allow embedding آن کریں، یا (اگر آن ہے) تو کاپی رائٹ دعویٰ دیکھیں۔</p>'+(why.length?'<p style="font-size:.85rem;opacity:.85">'+why.join(" • ")+'</p>':'')+'<p style="font-size:.78rem;opacity:.7;direction:ltr">ID: '+esc(live.id)+' • embeddable: false</p><a class="b gold" href="https://www.youtube.com/watch?v='+live.id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>';
+      var h=emb===false
+       ?'<p style="margin:14px 0">لائیو چل رہا ہے، لیکن یوٹیوب سٹوڈیو میں اس کی <b>Allow embedding</b> بند ہے، اس لیے یہاں نہیں چل سکتا۔</p><a class="b gold" href="https://www.youtube.com/watch?v='+live.id+'" target="_blank" rel="noopener">یوٹیوب پر لائیو دیکھیں</a>'
+       :'<div class="vid"><iframe src="https://www.youtube.com/embed/'+live.id+'?autoplay=1&mute=1&rel=0&playsinline=1" title="YouTube Live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p style="font-size:.85rem;opacity:.85">'+esc(live.snippet.title)+'</p>';
+      b.innerHTML=h;
     }else{
       if(YTL_ID==="none"+(up?up.id:""))return;YTL_ID="none"+(up?up.id:"");
       var msg='ابھی یوٹیوب لائیو نہیں چل رہا۔ لائیو شروع ہوتے ہی یہاں خود نظر آ جائے گا۔';
@@ -1201,7 +880,9 @@ fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https:
 $("yt-sub").href=LINKS.yt+"?sub_confirmation=1";$("h-yt").href=LINKS.yt+"?sub_confirmation=1";$("yt-open").href=LINKS.yt+"/videos";
 (function(){
   var onNl=/pages\.dev$/i.test(location.hostname);
-  ["h-site","l-site"].forEach(function(id){var a=$(id);if(!a)return;if(onNl){a.style.display="none";return}a.href=SITES.cf;a.textContent="لائیو ویب سائٹ"});
+  var url=onNl?SITES.gh:SITES.cf;
+  var label=onNl?"گِٹ ہب ویب سائٹ":"لائیو ویب سائٹ";
+  ["h-site","l-site"].forEach(function(id){var a=$(id);a.href=url;a.textContent=label});
 })();
 $("l-yt").href=LINKS.yt;$("l-fb").href=LINKS.fb;$("l-wa").href=LINKS.wa;$("h-fb").href=LINKS.fb;
 </script>
@@ -1394,7 +1075,7 @@ function load(u,boxId){
       var ic=document.createElement("div");ic.className="ic";ic.textContent="✦";
       var h=document.createElement("h3");h.textContent=x.title;
       var v=document.createElement("div");v.className="cv";
-      var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+m[1];f.title=x.title;f.referrerPolicy="strict-origin-when-cross-origin";f.loading="lazy";f.allowFullscreen=true;f.setAttribute("allow","accelerometer; encrypted-media; picture-in-picture");
+      var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+m[1];f.title=x.title;f.loading="lazy";f.allowFullscreen=true;f.setAttribute("allow","accelerometer; encrypted-media; picture-in-picture");
       v.appendChild(f);c.appendChild(ic);c.appendChild(h);c.appendChild(v);box.appendChild(c);
     });
   }).catch(function(){});
@@ -1435,56 +1116,20 @@ load();
 })();
 </script>
 <script>
-/* چیٹ کے نئے پیغامات کا بیج (صرف اس کے لیے جو چیٹ میں داخل ہو چکا ہو) */
-(function(){
-var CF="https://gosha-e-duroodsharif-live.pages.dev",API=/pages\.dev$/i.test(location.hostname)?"":CF;
-function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
-var a=document.getElementById("chatlnk");if(!a)return;
-var base=document.title,tm=null;
-function show(n){
-  var o=a.querySelector(".cb");
-  if(!n){if(o)o.parentNode.removeChild(o);document.title=base;return}
-  if(!o){o=document.createElement("span");o.className="cb";a.appendChild(o)}
-  o.textContent=n>99?"99+":n;document.title="("+n+") "+base;
-}
-function chk(){
-  clearTimeout(tm);
-  var pass=g("chat_ap"),tk=g("chat_tk"),seen=+g("chat_seen")||0;
-  if((!pass&&!tk)||!seen){tm=setTimeout(chk,60000);return}
-  var h={};if(pass)h["x-pass"]=pass;else h["x-token"]=tk;
-  fetch(API+"/api/chat/messages?since="+seen,{headers:h,cache:"no-store"})
-   .then(function(r){return r.ok?r.json():null})
-   .then(function(j){if(j&&j.msgs)show(j.msgs.filter(function(m){return !m.mine}).length)})
-   .catch(function(){})
-   .then(function(){tm=setTimeout(chk,document.hidden?120000:30000)});
-}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
-chk();
-})();
-</script>
-<script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 (function(){
-var dp=null,b=document.getElementById("h-install"),t=document.getElementById("ios-tip");
+var dp=null,b=document.getElementById("h-install");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(b)b.style.display=""});
+if(b)b.addEventListener("click",function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display="none"})});
+window.addEventListener("appinstalled",function(){if(b)b.style.display="none"});
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
-if(!b)return;
-if(standalone){b.style.display="none";return}
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
-window.addEventListener("appinstalled",function(){dp=null;b.style.display="none";if(t)t.style.display="none"});
-b.addEventListener("click",function(){
-  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
-  if(!t)return;
-  t.innerHTML=ios
-   ?'آئی فون پر: <b>Safari</b> کھولیں، نیچے <b>Share ⬆️</b> دبائیں، پھر <b>Add to Home Screen</b> چنیں۔<br><small>(Chrome یا WhatsApp/Facebook کے اندر والے براؤزر سے آئی فون پر انسٹال نہیں ہوتا)</small>'
-   :'اینڈرائیڈ/کمپیوٹر پر: <b>Chrome</b> میں اوپر <b>⋮</b> مینو دبائیں، پھر <b>Install app</b> یا <b>Add to Home screen</b> چنیں۔<br><small>(اگر یہ آپشن نہ ملے تو صفحہ https لنک سے کھولیں اور ایک بار ریفریش کریں)</small>';
-  t.style.display=t.style.display==="none"?"block":"none";
-});
+if(ios&&!standalone&&b){b.style.display="";b.textContent="📲 آئی فون پر انسٹال کریں";b.addEventListener("click",function(){var t=document.getElementById("ios-tip");if(t)t.style.display=t.style.display=="none"?"block":"none"})}
 })();
 </script>
 <script>
 (function(){
-var ids=["youtube","bayan-video","bayan-audio","books","quran"];
+var ids=["youtube","bayan-video","bayan-audio","books","quran","kanz"];
 ids.forEach(function(id){
   var sec=document.getElementById(id);if(!sec)return;
   var h=sec.querySelector("h2");if(!h)return;
@@ -1512,6 +1157,50 @@ window.addEventListener("hashchange",openHash);openHash();
     L.forEach(function(a,i){a.classList.toggle("on",i==c)});
   }
   window.addEventListener("scroll",sp,{passive:true});sp();
+})();
+</script>
+<script>
+/* کتب خانہ: کتاب صفحے کے اندر پاپ اپ میں کھلتی ہے، اور تلاش */
+(function(){
+  var g=document.getElementById("g-books");if(!g)return;
+  var ov=document.createElement("div");ov.id="bk-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+  ov.innerHTML='<div class="bk-pop"><button class="bk-x" type="button" aria-label="بند کریں">✕</button><h3></h3><div class="bk-f"></div><p class="bk-dl"></p></div>';
+  document.body.appendChild(ov);
+  var back=null,mobile=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  function viewSrc(u){
+    var a;try{a=new URL(u,location.href).href}catch(e){a=u}
+    return (mobile&&/^https?:/i.test(a))?"https://docs.google.com/viewer?embedded=true&url="+encodeURIComponent(a):a;
+  }
+  function openBook(u,t,from){
+    back=from;
+    ov.querySelector("h3").textContent=t||"";
+    var f=ov.querySelector(".bk-f");f.innerHTML="";
+    var fr=document.createElement("iframe");fr.title=t||"کتاب";fr.src=viewSrc(u);f.appendChild(fr);
+    var d=ov.querySelector(".bk-dl");d.innerHTML="";
+    var a=document.createElement("a");a.href=u;a.setAttribute("download","");a.textContent="ڈاؤن لوڈ";d.appendChild(a);
+    ov.classList.add("on");document.body.style.overflow="hidden";
+    ov.querySelector(".bk-x").focus();
+  }
+  function closeBook(){
+    ov.classList.remove("on");document.body.style.overflow="";
+    ov.querySelector(".bk-f").innerHTML="";
+    if(back&&back.focus)back.focus();
+  }
+  g.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest("a.bk-read"):null;
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();openBook(a.getAttribute("href"),a.getAttribute("data-t"),a);
+  });
+  ov.addEventListener("click",function(e){if(e.target===ov||e.target.classList.contains("bk-x"))closeBook()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))closeBook()});
+  var q=document.getElementById("bsearch");
+  if(q)q.addEventListener("input",function(){
+    var v=q.value.trim().toLowerCase();
+    g.querySelectorAll(".card").forEach(function(c){
+      var h=c.querySelector("h3");
+      c.style.display=(!v||(h&&h.textContent.toLowerCase().indexOf(v)>-1))?"":"none";
+    });
+  });
 })();
 </script>
 <script src="feed.js"></script>

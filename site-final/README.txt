@@ -25,3 +25,14 @@ After deployment, hard-refresh the website (Ctrl+Shift+R) and check:
 - /api/chat/messages
 
 No deployment was performed as part of preparing this package.
+
+UI UPDATE
+- feed.js: posts ab folder-style cards hain, tap par pop-up mein khulte hain.
+- chat.html aur admin.html: naya neela-sunehri style (logic/backend wahi hai).
+- index.html aur functions/ mein koi tabdeeli nahi.
+- Agar aap ki repo mein manifest.json, icon-192.png, apple-touch-icon.png aur doosri files pehle se site-final mein hain
+  to sirf feed.js, chat.html, admin.html replace karein.
+- Quran section ka naya UI: surah/para ki list (search ke saath), har aayat ka card (arabi + urdu tarjuma), play/pause/dohrana. Sirf index.html badli hai.
+- Kitab Khana: Dawateislami wala frame hata diya. Ab "کتب خانہ" aap ki apni PDF list hai (books/list.txt), "پڑھیں" par kitab page ke andar pop-up mein khulti hai, aur search bhi hai.
+  books/list.txt ki har line:  کتاب کا نام | فائل یا لنک (مثلاً: روش روشن | rawash_roshan_fainal.pdf)
+- Qari list mein "قاری اسد رضا عطاری المدنی" shamil (mukammal surah ki mp3, archive.org se). Sirf index.html badli hai.
