@@ -15,7 +15,6 @@ header .t{flex:1;line-height:1.4}
 header .t b{display:block}
 header .t small{opacity:.8;font-size:.78rem}
 header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:1rem;cursor:pointer}
-#mbar{display:none;width:100%;border:0;background:#fff3cd;color:#0b1f4b;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer;border-bottom:1px solid #e6d28a}
 #list{flex:1;overflow-y:auto;padding:10px 10px 6px;background:#efeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23d9d2c5'/%3E%3C/svg%3E")}
 .m{max-width:82%;width:fit-content;margin:3px 0;padding:5px 9px 3px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12);word-break:break-word;position:relative}
 .m.ot{background:#fff;margin-right:auto;margin-left:0;border-top-left-radius:2px}
@@ -40,39 +39,28 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
 #ov div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
 #ov input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:10px 0}
 #ov button{background:#0b1f4b;color:#fff;border:0;border-radius:20px;padding:8px 26px;font:inherit;cursor:pointer}
-#gate,#mp{position:fixed;inset:0;background:rgba(11,31,75,.94);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
-#gate>div,#mp>div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;text-align:center}
-#gate p{margin:6px 0;color:#445}
-#gate input,#mp input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:8px 0}
-#gate input{direction:ltr;text-align:center}
-#gate button.p,#mp button.p{display:block;width:100%;background:#0b1f4b;color:#fff;border:0;border-radius:20px;padding:8px 20px;font:inherit;cursor:pointer;margin:6px 0}
-#gerr{color:#d62839;min-height:26px;font-size:.9rem}
-#gadm{display:inline-block;margin-top:6px;color:#667;font-size:.8rem;cursor:pointer;text-decoration:underline}
-#dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#dlg>div{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
-#dlg input{width:100%;padding:10px;font:inherit;border:1px solid #ccc;border-radius:10px;margin:10px 0}
-#dlg button{border:0;border-radius:20px;padding:8px 24px;font:inherit;cursor:pointer;margin:4px;background:#0b1f4b;color:#fff}
-#dlg #dno{background:#667}
-#mp>div{max-height:90vh;display:flex;flex-direction:column;text-align:right}
-#ml{overflow-y:auto;flex:1;margin:6px 0;min-height:60px}
-.mr{display:flex;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:6px 0}
-.mr b{flex:1;word-break:break-word}
-.mr button{border:0;border-radius:10px;font:inherit;font-size:.78rem;padding:2px 10px;cursor:pointer;background:#e8eefc;color:#0b1f4b}
-.mr button.w{background:#d8f5df;color:#0a7a3d}
-.mr button.d{background:#fde4e7;color:#d62839}
-#ob{display:none;background:#fff;border-bottom:1px solid #ddd;font-size:.85rem}
-#ob .r{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer}
-#ob .dot{width:10px;height:10px;border-radius:50%;background:#aaa;flex:none}
-#ob.ok .dot{background:#1fa855;box-shadow:0 0 0 3px rgba(31,168,85,.22)}
-#ob.bad .dot{background:#d62839;box-shadow:0 0 0 3px rgba(214,40,57,.2)}
-#ob .s{flex:1;font-weight:700}
-#ob.bad .s{color:#d62839}
-#ob .nb{border:0;border-radius:12px;background:#0b1f4b;color:#fff;font:inherit;font-size:.78rem;padding:0 10px;cursor:pointer}
-#ol{display:none;flex-wrap:wrap;gap:6px;padding:2px 12px 8px}
-#ob.open #ol{display:flex}
-#ol span{background:#e9f7ee;color:#0a7a3d;border-radius:12px;padding:0 10px;font-size:.8rem}
-#ol span.a{background:#fde4e7;color:#d62839}
-#jump{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:20px;background:#0b1f4b;color:#fff;font:inherit;font-weight:700;padding:6px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+</style>
+<style id="premium-theme">
+/* === Premium theme === */
+header{background:linear-gradient(120deg,#071434,#173a7d);border-bottom:3px solid #c8962e}
+header .t b{color:#f6e3ad}
+#list{background-color:#eef1f8}
+.m{border-radius:16px;padding:7px 12px 4px;box-shadow:0 3px 10px -5px rgba(11,31,75,.35)}
+.m.ot{border-top-left-radius:4px}
+.m.me{background:#e3ebff;border:1px solid #cbd8fa;border-top-right-radius:4px}
+.bar,.rec{background:#fff;border-top:1px solid #dfe4f0}
+.bar textarea{background:#f0f3fa}
+.bar button{background:#f0f3fa}
+.bar #send,#ov button{background:#0b1f4b}
+#ov div{border-top:4px solid #c8962e;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9a93f;outline-offset:2px}
+</style>
+<style id="pop-buttons">
+button:not(.cd):not(.ytv),.b,nav a,.card a,.social a,header>a{box-shadow:inset 0 -3px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.3),0 5px 12px rgba(0,0,0,.3)!important;transition:transform .18s cubic-bezier(.34,1.8,.64,1),filter .15s!important}
+button:not(.cd):not(.ytv):hover,.b:hover,nav a:hover,.card a:hover,.social a:hover,header>a:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.1)}
+button:not(.cd):not(.ytv):active,.b:active,nav a:active,.card a:active,.social a:active,header>a:active{transform:translateY(1px) scale(.93);box-shadow:inset 0 3px 6px rgba(0,0,0,.35)!important}
+nav div{padding-block:10px 14px}
+@media (prefers-reduced-motion:reduce){button:not(.cd):not(.ytv),.b,nav a,.card a,.social a,header>a,button:not(.cd):not(.ytv):hover,.b:hover,nav a:hover,.card a:hover,.social a:hover,header>a:hover,button:not(.cd):not(.ytv):active,.b:active,nav a:active,.card a:active,.social a:active,header>a:active{transition:none!important;transform:none}}
 </style>
 </head>
 <body>
@@ -81,13 +69,9 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
   <div class="t"><b>گوشہ درود شریف فیضِ رضا — گروپ چیٹ</b><small id="who"></small></div>
   <button id="bell" title="آواز">🔔</button>
   <button id="ed" title="نام بدلیں">✎</button>
-  <button id="mb" title="ممبرز کی فہرست" aria-label="ممبرز" style="display:none">👥</button>
   <button id="key" title="ایڈمن">🔑</button>
 </header>
-<button id="mbar">👥 ممبرز کی فہرست  •  ➕ نیا ممبر شامل کریں</button>
-<div id="ob"><div class="r" id="orow"><i class="dot"></i><span class="s" id="os"></span><button class="nb" id="nbtn" style="display:none">🔔 اطلاعات چالو کریں</button><button class="nb" id="oc"></button></div><div id="ol"></div></div>
 <div id="list"></div>
-<button id="jump"></button>
 <div id="st"></div>
 <div class="bar" id="bar">
   <button id="att" title="تصویر">📎</button>
@@ -96,19 +80,6 @@ header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius
   <button id="send" title="بھیجیں">➤</button>
 </div>
 <div class="rec" id="rec"><span id="rt">🔴 ریکارڈنگ 0:00</span><button id="rc">✕ منسوخ</button><button id="rs" style="background:#0b1f4b;color:#fff">➤ بھیجیں</button></div>
-<div id="gate"><div><h3 style="margin:0">🔒 یہ چیٹ نجی ہے</h3>
-<p>اس چیٹ میں صرف وہی لوگ آ سکتے ہیں جنہیں ایڈمن نے اجازت دی ہو۔ ایڈمن سے ملا ہوا لنک کھولیں یا اپنا کوڈ یہاں لکھیں۔</p>
-<input id="gc" placeholder="کوڈ" autocomplete="off" spellcheck="false">
-<button class="p" id="gok">داخل ہوں</button>
-<div id="gerr"></div>
-<a id="gadm">ایڈمن لاگ اِن</a></div></div>
-<div id="mp"><div><h3 style="margin:0;text-align:center">👥 ممبرز (جنہیں اجازت ہے)</h3>
-<input id="mn" maxlength="30" placeholder="نئے ممبر کا نام">
-<button class="p" id="madd">➕ شامل کریں اور لنک بنائیں</button>
-<div id="mmsg" style="min-height:22px;font-size:.85rem;color:#0a7a3d;text-align:center"></div>
-<div id="ml"></div>
-<button class="p" id="mclose" style="background:#667">بند کریں</button></div></div>
-<div id="dlg"><div><p id="dmsg" style="margin:0;white-space:pre-wrap"></p><input id="din" autocomplete="off"><div><button id="dok">ٹھیک ہے</button><button id="dno">منسوخ</button></div></div></div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <div id="ov"><div><h3 style="margin:0">اپنا نام لکھیں</h3><input id="nm" maxlength="30" placeholder="مثلاً: احمد"><br><button id="ok">شروع کریں</button></div></div>
 
@@ -124,8 +95,6 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
 var uid=ls("chat_uid");if(!uid){uid="";var ch="abcdefghijklmnopqrstuvwxyz0123456789";for(var i=0;i<24;i++)uid+=ch.charAt(Math.floor(Math.random()*ch.length));ls("chat_uid",uid)}
 var name=ls("chat_name")||"",adminPass=ls("chat_ap")||"",sound=ls("chat_snd")!=="0";
-var tk=ls("chat_tk")||"",denied=false;
-function hdr(extra){var h=extra||{};if(adminPass)h["x-pass"]=adminPass;else if(tk)h["x-token"]=tk;return h}
 var last=0,first=true,busy=false,timer=null,sending=false;
 var COLORS=["#c0392b","#8e44ad","#2980b9","#16a085","#d35400","#2c3e50","#27ae60","#b9770e"];
 function colorOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
@@ -160,57 +129,50 @@ function render(m){
   d.innerHTML=h;return d;
 }
 function apply(j){
-  var L=$("list"),near=(L.scrollHeight-L.scrollTop-L.clientHeight)<140,add=false,fresh=[];
+  var L=$("list"),near=(L.scrollHeight-L.scrollTop-L.clientHeight)<140,add=false,other=false;
   (j.dels||[]).forEach(function(id){var e=$("m"+id);if(e)e.parentNode.removeChild(e)});
   (j.msgs||[]).forEach(function(m){
     if(m.id>last)last=m.id;
     if($("m"+m.id))return;
-    L.appendChild(render(m));add=true;if(!m.mine)fresh.push(m);
+    L.appendChild(render(m));add=true;if(!m.mine)other=true;
   });
   if(first){
     if(!L.children.length)setSt("ابھی کوئی پیغام نہیں، آپ پہلا پیغام لکھیں");
-    var back=fresh.filter(function(m){return seen>0&&m.id>seen}).length;
-    if(back)setSt("آپ کی غیر حاضری میں "+back+" نئے پیغام آئے",6000);
-    L.scrollTop=L.scrollHeight;first=false;if(!document.hidden)clearUnread();
+    L.scrollTop=L.scrollHeight;first=false;
   }else if(add){
     setSt("");
     var mineNew=(j.msgs||[]).some(function(m){return m.mine});
     if(near||mineNew)L.scrollTop=L.scrollHeight;
-    if(fresh.length){
-      if(document.hidden||!(near||mineNew)){unread+=fresh.length;updUnread()}else clearUnread();
-      if(document.hidden)showNote(fresh.length>1?fresh.length+" نئے پیغام":fresh[0].name,noteBody(fresh[fresh.length-1]));
-      beep();buzz();
-    }else if(mineNew&&!document.hidden)clearUnread();
+    if(other)beep();
   }
 }
 function diag(e){
   if(!e||e.code===undefined)return "❌ انٹرنیٹ یا کنکشن کا مسئلہ ہے";
-  if(e.code===200&&e.notJson||e.code===404)return "❌ چیٹ کا backend نہیں ملا: GitHub پر functions/api/chat فولڈر اور اس کی 5 فائلیں (messages, members, delete, ban, _middleware) چیک کریں، پھر Retry deployment کریں";
+  if(e.code===200&&e.notJson||e.code===404)return "❌ چیٹ کا backend نہیں ملا: GitHub پر functions/api/chat فولڈر اور اس کی 4 فائلیں چیک کریں، پھر Retry deployment کریں";
   if(e.code===500)return "❌ سرور error 500: Cloudflare میں D1 binding (نام DB، database chat) چیک کریں اور Retry deployment کریں";
   return "❌ سرور سے جواب میں مسئلہ (کوڈ "+e.code+")";
 }
 function poll(){
-  if(busy||denied)return;busy=true;clearTimeout(timer);
-  fetch(API+"/api/chat/messages?since="+last,{cache:"no-store",headers:hdr()})
+  if(busy)return;busy=true;clearTimeout(timer);
+  fetch(API+"/api/chat/messages?since="+last+"&uid="+encodeURIComponent(uid),{cache:"no-store"})
    .then(function(r){return r.text().then(function(t){
       var j=null;try{j=JSON.parse(t)}catch(e){}
       if(r.ok&&j&&j.msgs)return j;
       var er={code:r.status,notJson:!j};throw er;
    })})
-   .then(function(j){apply(j);setConn(true);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
-   .catch(function(e){if(e&&e.code===401){onDenied();return}setConn(false);setSt(diag(e))})
-   .then(function(){busy=false;if(!denied)timer=setTimeout(poll,document.hidden?15000:3000)});
+   .then(function(j){apply(j);if(String($("st").textContent).indexOf("❌")===0||$("st").textContent==="کنکشن میں مسئلہ")setSt("")})
+   .catch(function(e){setSt(diag(e))})
+   .then(function(){busy=false;timer=setTimeout(poll,document.hidden?15000:3000)});
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden){clearTimeout(timer);poll()}});
 
 function post(type,url,text){
   if(!name){askName();return Promise.resolve()}
   if(sending)return Promise.resolve();sending=true;
-  var hd=hdr({"content-type":"application/json"});
+  var hd={"content-type":"application/json"};if(adminPass)hd["x-pass"]=adminPass;
   return fetch(API+"/api/chat/messages",{method:"POST",headers:hd,body:JSON.stringify({uid:uid,name:name,type:type,url:url||"",text:text||""})})
    .then(function(r){
-     if(r.status===401){onDenied()}
-     else if(r.status===403)setSt("آپ کو اس چیٹ سے بلاک کر دیا گیا ہے",5000);
+     if(r.status===403)setSt("آپ کو اس چیٹ سے بلاک کر دیا گیا ہے",5000);
      else if(r.status===429)setSt("آہستہ بھیجیں",2500);
      else if(r.status===400)r.text().then(function(t){setSt(t==="name reserved"?"یہ نام استعمال نہیں ہو سکتا، کوئی اور نام لکھیں":"پیغام نہیں بھیجا جا سکا",4000);if(t==="name reserved")askName()});
      else if(r.status===404||r.status===500)setSt(diag({code:r.status}),8000);
@@ -232,16 +194,19 @@ $("tx").oninput=function(){this.style.height="42px";this.style.height=Math.min(t
 function upload(file,type,fname){
   if(CLOUD_NAME.indexOf("YOUR_")===0){setSt("chat.html میں Cloudinary کا نام اور preset لکھیں",5000);return}
   if(!name){askName();return}
-  var d=new FormData();if(fname)d.append("file",file,fname);else d.append("file",file);d.append("upload_preset",UPLOAD_PRESET);
+  var d=new FormData();if(fname)d.append("file",file,fname);else d.append("file",file);
   setSt("اپلوڈ ہو رہا ہے...");
-  var x=new XMLHttpRequest();x.open("POST","https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/auto/upload");
+  var x=new XMLHttpRequest();
   x.upload.onprogress=function(e){if(e.lengthComputable)setSt("اپلوڈ ہو رہا ہے... "+Math.round(e.loaded/e.total*100)+"%")};
   x.onload=function(){
     if(x.status===200){setSt("");post(type,JSON.parse(x.responseText).secure_url,"")}
     else{var m="";try{m=JSON.parse(x.responseText).error.message}catch(e){}setSt("اپلوڈ ناکام: "+m,5000)}
   };
   x.onerror=function(){setSt("اپلوڈ ناکام (نیٹ ورک)",4000)};
-  x.send(d);
+  fetch(API+"/api/sign",{method:"POST",headers:adminPass?{"x-pass":adminPass}:{},body:JSON.stringify({uid:uid,kind:type})})
+   .then(function(r){if(!r.ok)throw r.status;return r.json()})
+   .then(function(g){for(var k in g.fields)d.append(k,g.fields[k]);x.open("POST","https://api.cloudinary.com/v1_1/"+CLOUD_NAME+"/"+g.resource+"/upload");x.send(d)})
+   .catch(function(c){setSt(c===429?"تھوڑی دیر بعد کوشش کریں":"اپلوڈ کی اجازت نہیں ملی",5000)});
 }
 $("att").onclick=function(){$("fi").click()};
 $("fi").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>9.5*1024*1024){setSt("تصویر 10MB سے چھوٹی رکھیں",4000);return}upload(f,"image")};
@@ -269,189 +234,28 @@ $("mic").onclick=function(){
 $("rs").onclick=function(){if(rec&&rec.state!=="inactive")rec.stop()};
 $("rc").onclick=function(){rCancel=true;if(rec&&rec.state!=="inactive")rec.stop()};
 
-/* ایپ کے WebView میں prompt/confirm اکثر کام نہیں کرتے، اس لیے اپنا ڈائیلاگ */
-function dlg(msg,withInput,cb,pw,pre){
-  var i=$("din");$("dmsg").textContent=msg;
-  i.style.display=withInput?"block":"none";i.type=pw?"password":"text";i.value=pre||"";
-  $("dlg").style.display="flex";if(withInput){try{i.focus()}catch(e){}}
-  function done(v){$("dlg").style.display="none";cb(v)}
-  $("dok").onclick=function(){done(withInput?i.value:true)};
-  $("dno").onclick=function(){done(withInput?null:false)};
-  i.onkeydown=function(e){if(e.key==="Enter")$("dok").onclick()};
-}
 /* ایڈمن */
 function admCall(path,id){
   return fetch(API+"/api/chat/"+path,{method:"POST",headers:{"content-type":"application/json","x-pass":adminPass},body:JSON.stringify({id:id})});
 }
 $("key").onclick=function(){
-  if(adminPass){dlg("ایڈمن موڈ بند کریں؟",false,function(ok){if(ok){adminPass="";ls("chat_ap",null);location.reload()}});return}
-  dlg("ایڈمن پاس ورڈ لکھیں",true,function(p){
-    if(!p)return;
-    function bad(m){setSt(m,4000);if($("gate").style.display==="flex")$("gerr").textContent=m}
-    setSt("چیک ہو رہا ہے...");
-    fetch(API+"/api/chat/members",{headers:{"x-pass":p},cache:"no-store"}).then(function(r){
-      if(r.ok){adminPass=p;ls("chat_ap",p);location.reload()}
-      else if(r.status===401)bad("ایڈمن پاس ورڈ غلط ہے");
-      else bad(diag({code:r.status}));
-    }).catch(function(){bad("انٹرنیٹ کا مسئلہ، دوبارہ کوشش کریں")});
-  },true);
+  if(adminPass){if(confirm("ایڈمن موڈ بند کریں؟")){adminPass="";ls("chat_ap",null);location.reload()}return}
+  var p=prompt("ایڈمن پاس ورڈ لکھیں");if(!p)return;
+  adminPass=p;
+  admCall("delete",0).then(function(r){
+    if(r.ok){ls("chat_ap",p);location.reload()}
+    else{adminPass="";setSt("پاس ورڈ غلط ہے",3000)}
+  });
 };
 $("list").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("button[data-a]"):null;if(!b||!adminPass)return;
   var id=+b.getAttribute("data-id"),a=b.getAttribute("data-a");
-  dlg(a==="ban"?"اس صارف کو بلاک کریں؟ اس کے سب پیغامات بھی حذف ہو جائیں گے۔":"یہ پیغام حذف کریں؟",false,function(ok){
-    if(!ok)return;
-    admCall(a==="ban"?"ban":"delete",id).then(function(r){if(r.ok){clearTimeout(timer);busy=false;poll()}else setSt("ناکام",2500)});
-  });
+  if(a==="ban"&&!confirm("اس صارف کو بلاک کریں؟ اس کے سب پیغامات بھی حذف ہو جائیں گے۔"))return;
+  if(a==="del"&&!confirm("یہ پیغام حذف کریں؟"))return;
+  admCall(a==="ban"?"ban":"delete",id).then(function(r){if(r.ok){clearTimeout(timer);busy=false;poll()}else setSt("ناکام",2500)});
 });
 
-/* ===== نجی چیٹ: صرف ایڈمن کے شامل کیے ہوئے ممبرز ===== */
-function showGate(msg){$("gate").style.display="flex";$("gerr").textContent=msg||"";try{$("gc").focus()}catch(e){}}
-function onDenied(){
-  var wasAdmin=!!adminPass;
-  denied=true;clearTimeout(timer);connOk=null;drawOb();
-  if(wasAdmin){adminPass="";ls("chat_ap",null)}else{tk="";ls("chat_tk",null)}
-  showGate(wasAdmin?"ایڈمن پاس ورڈ اب درست نہیں":"آپ کو اس چیٹ کی اجازت نہیں رہی۔ ایڈمن سے نیا کوڈ لیں۔");
-}
-function tryCode(code){
-  code=String(code||"").trim().toLowerCase();
-  if(!/^[a-f0-9]{32}$/.test(code)){showGate("کوڈ درست نہیں، دوبارہ دیکھیں");return}
-  $("gate").style.display="flex";$("gerr").textContent="چیک ہو رہا ہے...";
-  fetch(API+"/api/chat/members",{headers:{"x-token":code},cache:"no-store"}).then(function(r){
-    if(r.status===401)throw {auth:1};
-    if(!r.ok)throw {};
-    return r.json();
-  }).then(function(j){
-    tk=code;ls("chat_tk",tk);name=j.name||"";who();denied=false;
-    $("gate").style.display="none";$("ed").style.display="none";
-    last=0;first=true;$("list").innerHTML="";poll();
-  }).catch(function(e){
-    if(e&&e.auth){tk="";ls("chat_tk",null);showGate("یہ کوڈ غلط ہے یا ایڈمن نے ختم کر دیا ہے")}
-    else showGate("انٹرنیٹ یا سرور کا مسئلہ، دوبارہ کوشش کریں");
-  });
-}
-$("gok").onclick=function(){tryCode($("gc").value)};
-$("gc").onkeydown=function(e){if(e.key==="Enter")$("gok").onclick()};
-$("gadm").onclick=function(){$("key").onclick()};
-
-/* ایڈمن کا ممبرز پینل */
-var MEM=[];
-function cnt(){$("mbar").textContent="👥 ممبرز ("+MEM.length+")  •  ➕ نیا ممبر شامل کریں"}
-function mFetch(path,opt){opt=opt||{};var h=opt.headers||{};h["x-pass"]=adminPass;opt.headers=h;opt.cache="no-store";return fetch(API+"/api/chat/members"+path,opt)}
-function mDraw(){
-  $("ml").innerHTML=MEM.length?MEM.map(function(m){var u=esc(m.uid);return '<div class="mr"><b>'+esc(m.name)+'</b><button class="w" data-a="wa" data-u="'+u+'">📲 بھیجیں</button><button data-a="lk" data-u="'+u+'">🔗 لنک</button><button data-a="cd" data-u="'+u+'">کوڈ</button><button class="d" data-a="rm" data-u="'+u+'">حذف</button></div>'}).join(""):'<p style="text-align:center;color:#667">ابھی کوئی ممبر شامل نہیں</p>';
-}
-function mLoad(){
-  $("ml").innerHTML='<p style="text-align:center">لوڈ ہو رہا ہے...</p>';
-  mFetch("?list=1").then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){MEM=j.members||[];mDraw();cnt()}).catch(function(c){$("ml").innerHTML='<p style="text-align:center">'+(c===404?"❌ members.js فائل نہیں ملی: GitHub میں functions/api/chat/members.js ڈالیں اور Retry deployment کریں":c===401?"ایڈمن پاس ورڈ درست نہیں، دوبارہ لاگ اِن کریں":c===500?"❌ سرور error 500: D1 binding (DB) چیک کریں":"فہرست لوڈ نہیں ہو سکی")+'</p>'});
-}
-function inviteLink(t){return location.href.split("#")[0].split("?")[0]+"#join="+t}
-function copyTxt(t,msg){
-  function done(){$("mmsg").textContent=msg}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){dlg("کاپی کر لیں:",true,function(){},false,t)});
-  else dlg("کاپی کر لیں:",true,function(){},false,t);
-}
-$("mb").onclick=$("mbar").onclick=function(){$("mmsg").textContent="";$("mp").style.display="flex";mLoad();setTimeout(function(){try{$("mn").focus()}catch(e){}},50)};
-$("mclose").onclick=function(){$("mp").style.display="none"};
-$("mn").onkeydown=function(e){if(e.key==="Enter")$("madd").onclick()};
-$("madd").onclick=function(){
-  var n=$("mn").value.trim();if(!n)return;
-  mFetch("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n})}).then(function(r){
-    if(r.status===400)return r.text().then(function(t){throw t});
-    if(!r.ok)throw "x";
-    return r.json();
-  }).then(function(m){
-    $("mn").value="";MEM.unshift(m);mDraw();cnt();
-    copyTxt(inviteLink(m.token),"✅ "+m.name+" شامل ہو گیا۔ لنک کاپی ہو گیا، اسے اسی شخص کو بھیجیں");
-  }).catch(function(t){$("mmsg").textContent=t==="name reserved"?"یہ نام استعمال نہیں ہو سکتا":(t==="name"?"نام لکھیں":"ناکام")});
-};
-$("ml").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("button[data-a]"):null;if(!b)return;
-  var u=b.getAttribute("data-u"),a=b.getAttribute("data-a"),m=null;
-  for(var i=0;i<MEM.length;i++)if(MEM[i].uid===u)m=MEM[i];
-  if(!m)return;
-  if(a==="wa"){window.open("https://wa.me/?text="+encodeURIComponent(m.name+" صاحب، گوشہ درود شریف کی نجی چیٹ میں شامل ہونے کے لیے یہ لنک کھولیں:\n"+inviteLink(m.token)),"_blank");return}
-  if(a==="lk")copyTxt(inviteLink(m.token),"✅ "+m.name+" کا لنک کاپی ہو گیا");
-  else if(a==="cd")copyTxt(m.token,"✅ "+m.name+" کا کوڈ کاپی ہو گیا");
-  else if(a==="rm"){
-    dlg(m.name+" کو ہٹا دیں؟ اس کا کوڈ فوراً بند ہو جائے گا۔",false,function(ok){
-      if(!ok)return;
-      mFetch("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({remove:u})}).then(function(r){
-        if(r.ok){MEM=MEM.filter(function(x){return x.uid!==u});mDraw();cnt();$("mmsg").textContent="ہٹا دیا گیا"}else $("mmsg").textContent="ناکام";
-      });
-    });
-  }
-});
-
-/* ===== نوٹیفکیشن + آن لائن ===== */
-var unread=0,baseTitle=document.title,seen=+ls("chat_seen")||0,ONL=[],connOk=null,onlineErr=false,beatOn=false;
-function markSeen(){seen=last;ls("chat_seen",String(last))}
-function updUnread(){
-  document.title=unread?"("+unread+") "+baseTitle:baseTitle;
-  var J=$("jump");J.textContent="⬇ "+unread+" نئے پیغام";J.style.display=(unread&&!document.hidden)?"block":"none";
-}
-function clearUnread(){unread=0;updUnread();markSeen()}
-function buzz(){try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}}
-$("jump").onclick=function(){var L=$("list");L.scrollTop=L.scrollHeight;clearUnread()};
-$("list").addEventListener("scroll",function(){var L=this;if(unread&&(L.scrollHeight-L.scrollTop-L.clientHeight)<140&&!document.hidden)clearUnread()});
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden)return;
-  var L=$("list");if((L.scrollHeight-L.scrollTop-L.clientHeight)<140)clearUnread();else updUnread();
-  beat();
-});
-function noteBody(m){return m.type==="image"?"📷 تصویر بھیجی"+(m.text?": "+m.text.slice(0,60):""):m.type==="audio"?"🎤 وائس نوٹ بھیجا":(m.name+": "+String(m.text||"").slice(0,80))}
-function canNotify(){return "Notification" in window&&Notification.permission==="granted"}
-function showNote(title,body){
-  if(!canNotify())return;
-  var o={body:body,tag:"gchat",renotify:true,dir:"rtl",lang:"ur"};
-  function plain(){try{new Notification(title,o)}catch(e){}}
-  try{
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
-      navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)r.showNotification(title,o);else plain()}).catch(plain);
-    else plain();
-  }catch(e){plain()}
-}
-$("nbtn").onclick=function(e){
-  e.stopPropagation();
-  if(!("Notification" in window)){setSt("اس براؤزر میں نوٹیفکیشن دستیاب نہیں",3000);return}
-  try{var p=Notification.requestPermission(function(){drawOb()});if(p&&p.then)p.then(drawOb)}catch(e){}
-};
-function setConn(ok){connOk=ok;drawOb();if(ok&&!beatOn){beatOn=true;beat();setInterval(beat,20000)}}
-function drawOb(){
-  var o=$("ob");
-  if(connOk===null){o.style.display="none";return}
-  o.style.display="block";o.classList.toggle("ok",!!connOk);o.classList.toggle("bad",!connOk);
-  $("os").textContent=connOk?"✅ چیٹ چل رہی ہے":"⚠️ کنکشن میں مسئلہ";
-  $("oc").textContent=onlineErr?"👥 —":"👥 آن لائن: "+ONL.length;
-  $("ol").innerHTML=onlineErr?"<span>آن لائن فہرست کے لیے functions/api/chat/online.js فائل ڈالیں</span>":
-    (ONL.length?ONL.map(function(u){return '<span class="'+(u.admin?"a":"")+'">'+esc(u.name)+(u.me?" (آپ)":"")+(u.admin?" • ایڈمن":"")+'</span>'}).join(""):"<span>کوئی آن لائن نہیں</span>");
-  $("nbtn").style.display=("Notification" in window&&Notification.permission==="default")?"":"none";
-}
-$("orow").onclick=function(){$("ob").classList.toggle("open")};
-function beat(){
-  if(denied||document.hidden||(!adminPass&&!tk))return;
-  fetch(API+"/api/chat/online",{method:"POST",headers:hdr({"content-type":"application/json"}),body:JSON.stringify({name:name}),cache:"no-store"})
-   .then(function(r){
-     if(r.status===401){onDenied();return null}
-     if(r.status===404||r.status===500){onlineErr=true;drawOb();return null}
-     return r.ok?r.json():null;
-   })
-   .then(function(j){if(j&&j.online){onlineErr=false;ONL=j.online;drawOb()}})
-   .catch(function(){});
-}
-
-/* شروع */
-who();
-$("mb").style.display=adminPass?"":"none";
-$("mbar").style.display=adminPass?"block":"none";
-if(adminPass)mFetch("?list=1").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.members)$("mbar").textContent="👥 ممبرز ("+j.members.length+")  •  ➕ نیا ممبر شامل کریں"}).catch(function(){});
-$("ed").style.display=adminPass?"":"none";
-var jm=/[#&]join=([a-fA-F0-9]{32})/.exec(location.hash||"");
-if(jm){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-if(adminPass){if(!name)askName();poll()}
-else if(jm)tryCode(jm[1]);
-else if(tk)tryCode(tk);
-else showGate("");
+who();if(!name)askName();poll();
 </script>
 </body>
 </html>
