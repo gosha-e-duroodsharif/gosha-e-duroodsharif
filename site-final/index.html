@@ -586,7 +586,7 @@ nav div{padding-block:10px 14px}
           if(String(j.success)!=="true")throw new Error(j.message||"Unknown error");
           f.reset();st.textContent="آپ کا پیغام بھیج دیا گیا، جزاک اللہ ✅";
         })
-        .catch(function(err){st.textContent="پیغام نہیں بھیجا جا سکا، دوبارہ کوشش کریں ("+((err&&err.message)||"network")+")"})
+        .catch(function(err){st.textContent="پیغام نہیں بھیجا جا سکا، دوبارہ کوشش کریں ("+((err&&err.message)||"network")+")";var t="";new FormData(f).forEach(function(v,k){if(k!=="_honey")t+=k+": "+v+"\n"});var a=document.createElement("a");a.href="https://mail.google.com/mail/?view=cm&fs=1&to=goshaeduroodsharif@gmail.com&su="+encodeURIComponent(data._subject)+"&body="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";a.textContent="📧 Gmail سے بھیجیں";a.style.display="block";st.appendChild(a)})
         .then(function(){btn.disabled=false});
     });
   })();
