@@ -580,13 +580,13 @@ nav div{padding-block:10px 14px}
       var data={_subject:"ویب سائٹ سے نیا تبصرہ",_template:"table"};
       new FormData(f).forEach(function(v,k){data[k]=v});
       btn.disabled=true;st.textContent="بھیجا جا رہا ہے...";
-      fetch("https://formsubmit.co/ajax/goshaeduroodsharif@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      fetch("https://formsubmit.co/ajax/e68f73ae6b9e6ff02be362749ad33e62",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
         .then(function(r){return r.json()})
         .then(function(j){
-          if(String(j.success)!=="true")throw 0;
+          if(String(j.success)!=="true")throw new Error(j.message||"Unknown error");
           f.reset();st.textContent="آپ کا پیغام بھیج دیا گیا، جزاک اللہ ✅";
         })
-        .catch(function(){st.textContent="پیغام نہیں بھیجا جا سکا، دوبارہ کوشش کریں"})
+        .catch(function(err){st.textContent="پیغام نہیں بھیجا جا سکا، دوبارہ کوشش کریں ("+((err&&err.message)||"network")+")"})
         .then(function(){btn.disabled=false});
     });
   })();
