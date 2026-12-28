@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:560px;margin:20px auto;padding:0 12px}
-input,button{display:block;width:100%;padding:10px;margin:8px 0;font:inherit;box-sizing:border-box}
+input,button,select{display:block;width:100%;padding:10px;margin:8px 0;font:inherit;box-sizing:border-box}
 button{background:#0b1f4b;color:#fff;border:0;border-radius:8px;cursor:pointer}
 .r{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding:6px 0}
 .r span{flex:1;word-break:break-word}.r button{width:auto;background:#d62839;margin:0}
@@ -17,7 +17,21 @@ progress{width:100%}
 <input id="l" placeholder="یا لنک (یوٹیوب / فیس بک وغیرہ)">
 <button id="go">اپلوڈ کریں</button>
 <progress id="pg" value="0" max="100" style="display:none"></progress>
-<p id="s"></p><h3>پوسٹس</h3><div id="L"></div>
+<p id="s"></p><h2>نئی تقریب</h2>
+<input id="en" placeholder="تقریب کا نام">
+<select id="ek">
+<option value="once">صرف ایک بار (انگریزی تاریخ)</option>
+<option value="gy">ہر سال (انگریزی تاریخ)</option>
+<option value="hm">ہر اسلامی مہینے</option>
+<option value="hy">ہر اسلامی سال</option>
+</select>
+<input id="ed" type="date">
+<input id="hd" type="number" min="1" max="30" placeholder="اسلامی تاریخ (1 سے 30)" hidden>
+<select id="hm" hidden></select>
+<input id="ec" placeholder="وقت / تفصیل (مثلاً رات 10:00 بجے)">
+<button id="eg">تقریب شامل کریں</button>
+<p id="es"></p>
+<h3>پوسٹس اور تقریبات</h3><div id="L"></div>
 <script>
 /* ===== یہاں اپنی Cloudinary کی دو چیزیں لکھیں ===== */
 var CLOUD_NAME="tw5vr1yj";
@@ -27,7 +41,7 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 $("p").value=localStorage.getItem("ap")||"";
 function list(){fetch("/api/feed",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){
-  $("L").innerHTML=a.length?a.map(function(x){return '<div class="r"><span>'+esc(x.title||x.url)+' <small>('+x.type+')</small></span><button data-id="'+x.id+'">حذف</button></div>'}).join(""):"<p>کوئی پوسٹ نہیں</p>"})}
+  $("L").innerHTML=a.length?a.map(function(x){return '<div class="r"><span>'+esc(x.title||x.url)+' <small>('+(String(x.url).indexOf("#ev=")>-1?"تقریب":x.type)+')</small></span><button data-id="'+x.id+'">حذف</button></div>'}).join(""):"<p>کوئی پوسٹ نہیں</p>"})}
 $("L").onclick=function(e){var id=e.target.getAttribute("data-id");if(!id||!confirm("حذف کریں؟"))return;
   fetch("/api/delete",{method:"POST",headers:{"x-pass":$("p").value},body:JSON.stringify({id:id})}).then(function(r){$("s").textContent=r.ok?"حذف ہو گیا":"ناکام (پاس ورڈ؟)";list()})};
 function save(title,url,type){
@@ -49,6 +63,22 @@ $("go").onclick=function(){
     else{var m="";try{m=JSON.parse(x.responseText).error.message}catch(e){}$("s").textContent="Cloudinary ناکام: "+m}};
   x.onerror=function(){$("pg").style.display="none";$("s").textContent="ناکام (نیٹ ورک)"};
   x.send(d);
+};
+/* ===== تقریبات ===== */
+"محرم,صفر,ربیع الاول,ربیع الآخر,جمادی الاولیٰ,جمادی الآخرہ,رجب,شعبان,رمضان,شوال,ذوالقعدہ,ذوالحجہ".split(",").forEach(function(n,i){$("hm").add(new Option(n,i+1))});
+function ekind(){var k=$("ek").value;$("ed").hidden=k.charAt(0)=="h";$("hd").hidden=k.charAt(0)!="h";$("hm").hidden=k!="hy"}
+$("ek").onchange=ekind;ekind();
+$("eg").onclick=function(){
+  localStorage.setItem("ap",$("p").value);
+  var k=$("ek").value,name=$("en").value.trim(),spec="";
+  if(!name){$("es").textContent="تقریب کا نام لکھیں";return}
+  if(k.charAt(0)=="h"){var d=+$("hd").value;if(!(d>=1&&d<=30&&d%1==0)){$("es").textContent="اسلامی تاریخ 1 سے 30 تک لکھیں";return}spec="h:"+d+"-"+(k=="hm"?"*":$("hm").value)}
+  else{var a=$("ed").value.split("-");if(a.length!=3){$("es").textContent="تاریخ منتخب کریں";return}spec="g:"+(+a[2])+"-"+(+a[1])+(k=="once"?"-"+a[0]:"")}
+  var url="https://www.gosha-e-duroodsharif.jo3.org/#ev="+encodeURIComponent(spec)+"&c="+encodeURIComponent($("ec").value.trim());
+  $("es").textContent="محفوظ ہو رہا ہے...";
+  fetch("/api/upload",{method:"POST",headers:{"x-pass":$("p").value,"content-type":"application/json"},body:JSON.stringify({title:name,url:url,type:"link"})}).then(function(r){
+    if(r.ok){$("es").textContent="تقریب شامل ہو گئی ✅";$("en").value=$("ec").value="";list()}
+    else $("es").textContent=r.status==401?"پاس ورڈ غلط ہے":"ناکام ("+r.status+")"}).catch(function(){$("es").textContent="ناکام (نیٹ ورک)"});
 };
 list();
 </script></body></html>
