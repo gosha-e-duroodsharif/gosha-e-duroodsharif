@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -392,6 +392,20 @@ nav div{padding-block:10px 14px}
 #kalam .grid>:not(.empty):active,#clips .grid>:not(.empty):active{transform:scale(.94)!important}
 @media (prefers-reduced-motion:reduce){#kalam .grid>:not(.empty),#clips .grid>:not(.empty),#kalam .grid>:not(.empty):hover,#clips .grid>:not(.empty):hover,#kalam .grid>:not(.empty):active,#clips .grid>:not(.empty):active{transition:none!important;transform:none!important}}
 </style>
+<script>
+/* تقریبات والی پوسٹس باقی ویب سائٹ کی فیڈ میں نہ دکھیں */
+(function(){
+  var raw=window.fetch.bind(window);window.rawFetch=raw;
+  window.fetch=function(u,o){
+    return raw(u,o).then(function(r){
+      if(!r.ok||!/\/api\/feed(\?|$)/.test(String(u&&u.url||u)))return r;
+      return r.clone().json().then(function(a){
+        return new Response(JSON.stringify(a.filter(function(x){return String(x.url).indexOf("#ev=")<0})),{status:r.status,headers:{"content-type":"application/json"}});
+      }).catch(function(){return r});
+    });
+  };
+})();
+</script>
 </head>
 <body>
 
@@ -529,6 +543,22 @@ nav div{padding-block:10px 14px}
 <section id="quran">
   <h2>قرآنِ مجید</h2><div class="orn">✦ ✦ ✦</div>
   <p class="qc"><label for="qrec"><b>🎧 قاری منتخب کریں:</b></label><br><select id="qrec" style="font:inherit;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#0f0f0f;max-width:100%;min-width:260px"></select></p>
+  <div class="qc">
+    <button type="button" class="b gold" id="kz-btn" aria-expanded="false">📖 ترجمہ کنزالایمان مع تفسیر خزائن العرفان</button>
+    <div id="kz-box" class="hide">
+      <iframe id="kz-frame" title="کنزالایمان مع خزائن العرفان" sandbox="allow-scripts allow-same-origin" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px"></iframe>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var b=document.getElementById("kz-btn"),x=document.getElementById("kz-box"),f=document.getElementById("kz-frame");
+    b.addEventListener("click",function(){
+      var hidden=x.classList.toggle("hide");
+      b.setAttribute("aria-expanded",hidden?"false":"true");
+      if(!hidden&&!f.getAttribute("src"))f.src="https://archive.org/embed/quran-kanzul-iman-urdu-with-tafsir-khazain-ul-irfan";
+    });
+  })();
+  </script>
   <div id="qlist">
     <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
     <div class="grid fgrid" id="qparas"></div>
@@ -580,7 +610,7 @@ nav div{padding-block:10px 14px}
       var data={_subject:"ویب سائٹ سے نیا تبصرہ",_template:"table"};
       new FormData(f).forEach(function(v,k){data[k]=v});
       btn.disabled=true;st.textContent="بھیجا جا رہا ہے...";
-      fetch("https://formsubmit.co/ajax/goshaeduroodsharif@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      fetch("https://formsubmit.co/ajax/e68f73ae6b9e6ff02be362749ad33e62",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
         .then(function(r){return r.json()})
         .then(function(j){
           if(String(j.success)!=="true")throw 0;
@@ -674,19 +704,13 @@ QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
 var QRECS=[
  {id:"ar.abdurrahmaansudais",n:"عبدالرحمٰن السدیس",g:"امامِ کعبہ (مکہ مکرمہ)"},
  {id:"ar.saoodshuraym",n:"سعود الشریم",g:"امامِ کعبہ (مکہ مکرمہ)"},
- {id:"ar.mahermuaiqly",n:"ماہر المعیقلی",g:"امامِ کعبہ (مکہ مکرمہ)"},
- {id:"ar.hudhaify",n:"علی الحذیفی",g:"امامِ مسجدِ نبوی (مدینہ منورہ)"},
- {id:"ar.muhammadayyoub",n:"محمد ایوب",g:"امامِ مسجدِ نبوی (مدینہ منورہ)"},
- {id:"ar.alafasy",n:"مشاری راشد العفاسی",g:"دیگر مشہور قاری"},
- {id:"ar.abdulbasitmurattal",n:"عبدالباسط عبدالصمد",g:"دیگر مشہور قاری"},
- {id:"ar.husary",n:"محمود خلیل الحصری",g:"دیگر مشہور قاری"},
- {id:"ar.minshawi",n:"محمد صدیق المنشاوی",g:"دیگر مشہور قاری"},
- {id:"ar.ahmedajamy",n:"احمد العجمی",g:"دیگر مشہور قاری"},
- {id:"ar.muhammadjibreel",n:"محمد جبریل",g:"دیگر مشہور قاری"}
+ {id:"ar.mahermuaiqly",n:"ماہر المعیقلی",g:"امامِ کعبہ (مکہ مکرمہ)"}
 ];
 /* اپنے قاری کی آڈیو کے لیے: ہر سورت کی mp3 کا لنک لکھیں، سورت نمبر کی جگہ {n} لکھیں (001، 002 ...)
    مثال: var QCUSTOM=[{n:"جمیل راٹھور",u:"https://example.com/jamil/{n}.mp3"}]; */
-var QCUSTOM=[];
+var QCUSTOM=[{n:"قاری محمد اسد عطاری (اردو ترجمے کے ساتھ)",u:"asad"}];
+var ASAD=["001 Surah Fatiha"].concat("Baqarah AlImran Nisa Maidah Anaam Araf Anfal Tauba Yunus Hood Yousuf Rad Ibrahim Hajar Nahl BaniIsrael Kahf Maryam Taha Anbiya Hajj Muminoon Noor Furqan Shuara Naml Qasas Ankaboot Room Luqman Sajda Ahzab Saba Fatir Ya-seen Saaffat Sad Zumar Momin HaMeemSajda Shura Zukhruf Dukhan Jasia Ahqaf Muhammad Fatah Hujurat Qaf Zariyat Tur Najam Qamar Rehman Waqiah Hadid Mujadila Hashr Mumtahina AsSaff Jumua Munafiqun Taghabun Talaq Tahrim Mulk Qalam Haqqa Maarij Nuh Jinn Muzzammil Mudassir Qiyamah Dahr Mursalat Naba Naziat Abasa Takwir Infitar Mutaffifin Inshiqaq Burooj Tariq Al-ala Ghashiya Fajr Balad Shams Al-lail Dhuha Sharh At-tin Al-alaq Qadr Bayyinah Zalzalah Adiyat Al-qariah Takasur Al-asr Humazah Al-fil Quraish Al-maun Kausar Kafirun Nasr Lahab Ikhlas Falaq Naas".split(" ").map(function(x,i){return ("00"+(i+2)).slice(-3)+"Surah"+x}));
+var ASADBASE="https://archive.org/download/TilawaatEQuranByMuhammadAsadAttariAndTarjumaEKanzUlImanByAbdulHabibAttari/";
 var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
 var QCUR=null,QSINGLE=false,QLAST=null;
 function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
@@ -721,7 +745,7 @@ function qopen(kind,n,title,auto){
   Promise.all([qj("quran-uthmani"),(QCUR&&QCUR.custom?Promise.resolve([]):qj(QREC).catch(function(){return []}))]).then(function(r){
     var a=r[0],au=r[1],html="",open=false;
     QSINGLE=false;
-    if(QCUR&&QCUR.custom){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
+    if(QCUR&&QCUR.custom){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[QCUR.url=="asad"?ASADBASE+encodeURIComponent(ASAD[n-1])+".mp3":QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
     else QA=au.map(function(x){return x.audio});
     $("qctl").innerHTML=QA.length?'<button class="b gold" id="qall">▶ شروع سے سنیں</button> <button class="b ghost" id="qstop">⏹ روکیں</button><br><small>'+(QSINGLE?"مکمل سورت چلے گی":"کسی بھی آیت پر کلک کریں، وہیں سے تلاوت شروع ہو جائے گی")+'</small>':'<small>اس قاری کی آڈیو اس حصے کے لیے دستیاب نہیں، اوپر سے کوئی اور قاری چنیں</small>';
     a.forEach(function(x,i){
@@ -1017,10 +1041,20 @@ $("aw-today").onclick=function(){di.value=todayIn(CITIES[+sel.value][4]);render(
 var BUILTIN_EV=[
  {t:"محفلِ شبِ 13 رجب المرجب",u:"g:22-12-2026",c:"رات ٹھیک 10:30 بجے"}
 ];
-loadList("events",function(items){
-  EVENTS=BUILTIN_EV.concat(items.filter(function(x){return !BUILTIN_EV.some(function(b){return b.u===x.u&&b.t===x.t})}));
+var EV_FILE=[],EV_ADMIN=[];
+function evMerge(){
+  EVENTS=BUILTIN_EV.concat(EV_FILE.filter(function(x){return !BUILTIN_EV.some(function(b){return b.u===x.u&&b.t===x.t})}),EV_ADMIN);
   evCache="";render()
-},"list.txt");
+}
+loadList("events",function(items){EV_FILE=items;evMerge()},"list.txt");
+/* ایڈمن پیج سے شامل کی گئی تقریبات */
+rawFetch((/(pages\.dev|jo3\.org)$/i.test(location.hostname)?"":"https://gosha-e-duroodsharif-live.pages.dev")+"/api/feed",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){
+  EV_ADMIN=a.map(function(x){
+    var m=String(x.url).match(/#ev=([^&]*)&c=(.*)$/);if(!m)return null;
+    try{return {t:x.title,u:decodeURIComponent(m[1]),c:decodeURIComponent(m[2])}}catch(e){return null}
+  }).filter(Boolean);
+  evMerge();
+}).catch(function(){});
 
 /* ===== ہیرو: ڈیجیٹل گھڑی، پانچ نمازوں کے اوقات اور اسلامی تاریخ ===== */
 var HP=[["فجر","fajr"],["ظہر","dhuhr"],["عصر","asr2"],["مغرب","sunset"],["عشاء","isha"]],hKey="",hT=null,hF=null,hNx="",hY=0,hM=0,hD=0,hC="",hDirty=false,hAft=false;
@@ -1133,13 +1167,7 @@ load();
         im.style.cssText="width:100%;aspect-ratio:9/16;object-fit:cover;display:block";
         h.textContent=sn.title;
         b.appendChild(im);b.appendChild(h);box.appendChild(b);any=true;
-        b.onclick=function(){
-          var f=document.createElement("iframe");
-          f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
-          f.title=sn.title;f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
-          f.style.cssText="width:100%;aspect-ratio:9/16;border:0;border-radius:14px";
-          box.replaceChild(f,b);
-        };
+        b.onclick=function(){shortPop(id,sn.title)};
       });
       token=j.nextPageToken||"";more.style.display=token?"block":"none";
     }).catch(function(){if(!any)rss()});
@@ -1161,7 +1189,7 @@ if(ios&&!standalone&&b){b.style.display="";b.textContent="📲 آئی فون پ�
 </script>
 <script>
 (function(){
-var ids=["youtube","bayan-video","bayan-audio","books","quran"];
+var ids=["youtube","clips","bayan-video","bayan-audio","books","quran"];
 ids.forEach(function(id){
   var sec=document.getElementById(id);if(!sec)return;
   var h=sec.querySelector("h2");if(!h)return;
@@ -1205,6 +1233,24 @@ window.addEventListener("hashchange",openHash);openHash();
   }
   check();setInterval(check,60000);
 })();
+</script>
+<script>
+/* ===== شارٹس پاپ اپ ===== */
+function shortPop(id,title){
+  var o=document.createElement("div"),w=document.createElement("div"),x=document.createElement("button"),f=document.createElement("iframe"),old=document.activeElement,ov=document.body.style.overflow;
+  o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",title||"Short");
+  o.style.cssText="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px";
+  w.style.cssText="display:flex;flex-direction:column;align-items:center;gap:8px";
+  x.type="button";x.className="b gold";x.textContent="✕ بند کریں";
+  f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
+  f.title=title||"Short";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
+  f.style.cssText="height:min(78vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border:0;border-radius:14px;background:#000";
+  function close(){o.remove();document.body.style.overflow=ov;document.removeEventListener("keydown",key);if(old&&old.focus)old.focus()}
+  function key(e){if(e.key==="Escape")close()}
+  x.onclick=close;o.onclick=function(e){if(e.target===o)close()};
+  document.addEventListener("keydown",key);
+  w.appendChild(x);w.appendChild(f);o.appendChild(w);document.body.appendChild(o);document.body.style.overflow="hidden";x.focus();
+}
 </script>
 </body>
 </html>
