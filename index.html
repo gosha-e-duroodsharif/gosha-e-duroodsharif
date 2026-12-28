@@ -546,7 +546,7 @@ nav div{padding-block:10px 14px}
   <div class="qc">
     <button type="button" class="b gold" id="kz-btn" aria-expanded="false">📖 ترجمہ کنزالایمان مع تفسیر خزائن العرفان</button>
     <div id="kz-box" class="hide">
-      <iframe id="kz-frame" title="کنزالایمان مع خزائن العرفان" sandbox="allow-scripts allow-same-origin" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px"></iframe>
+      <iframe id="kz-frame" title="کنزالایمان مع خزائن العرفان" sandbox="allow-scripts allow-same-origin allow-popups" allow="fullscreen" allowfullscreen style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px"></iframe>
     </div>
   </div>
   <script>
@@ -712,7 +712,7 @@ var QCUSTOM=[{n:"قاری محمد اسد عطاری (اردو ترجمے کے �
 var ASAD=["001 Surah Fatiha"].concat("Baqarah AlImran Nisa Maidah Anaam Araf Anfal Tauba Yunus Hood Yousuf Rad Ibrahim Hajar Nahl BaniIsrael Kahf Maryam Taha Anbiya Hajj Muminoon Noor Furqan Shuara Naml Qasas Ankaboot Room Luqman Sajda Ahzab Saba Fatir Ya-seen Saaffat Sad Zumar Momin HaMeemSajda Shura Zukhruf Dukhan Jasia Ahqaf Muhammad Fatah Hujurat Qaf Zariyat Tur Najam Qamar Rehman Waqiah Hadid Mujadila Hashr Mumtahina AsSaff Jumua Munafiqun Taghabun Talaq Tahrim Mulk Qalam Haqqa Maarij Nuh Jinn Muzzammil Mudassir Qiyamah Dahr Mursalat Naba Naziat Abasa Takwir Infitar Mutaffifin Inshiqaq Burooj Tariq Al-ala Ghashiya Fajr Balad Shams Al-lail Dhuha Sharh At-tin Al-alaq Qadr Bayyinah Zalzalah Adiyat Al-qariah Takasur Al-asr Humazah Al-fil Quraish Al-maun Kausar Kafirun Nasr Lahab Ikhlas Falaq Naas".split(" ").map(function(x,i){return ("00"+(i+2)).slice(-3)+"Surah"+x}));
 var ASADBASE="https://archive.org/download/TilawaatEQuranByMuhammadAsadAttariAndTarjumaEKanzUlImanByAbdulHabibAttari/";
 var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
-var QCUR=null,QSINGLE=false,QLAST=null;
+var QCUR=null,QSINGLE=false,QLAST=null,QREQ=0;
 function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
 function qrecFill(list){
   var sel=$("qrec"),groups={},order=[],h="";
@@ -735,14 +735,16 @@ $("qrec").addEventListener("change",function(){
   if(QLAST&&!$("qview").classList.contains("hide"))qopen(QLAST[0],QLAST[1],QLAST[2],play);
 });
 function qopen(kind,n,title,auto){
+  var req=++QREQ;
   QLAST=[kind,n,title];
   qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
   $("qtitle").textContent=title;$("qctl").innerHTML="";
   $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
   document.getElementById("quran").scrollIntoView();
   var base="https://api.alquran.cloud/v1/"+kind+"/"+n+"/";
-  function qj(ed){return fetch(base+ed).then(function(r){return r.json()}).then(function(j){return j.data.ayahs})}
+  function qj(ed){return fetch(base+ed).then(function(r){return r.json()}).then(function(j){if(!j.data||!j.data.ayahs)throw 0;return j.data.ayahs})}
   Promise.all([qj("quran-uthmani"),(QCUR&&QCUR.custom?Promise.resolve([]):qj(QREC).catch(function(){return []}))]).then(function(r){
+    if(req!==QREQ)return;
     var a=r[0],au=r[1],html="",open=false;
     QSINGLE=false;
     if(QCUR&&QCUR.custom){if(kind=="surah"&&QCUR.url){QSINGLE=true;QA=[QCUR.url=="asad"?ASADBASE+encodeURIComponent(ASAD[n-1])+".mp3":QCUR.url.replace("{n}",("00"+n).slice(-3)).replace("{N}",n)]}else QA=[]}
@@ -760,7 +762,7 @@ function qopen(kind,n,title,auto){
     if(open)html+="</p>";
     $("qtext").innerHTML=html;
     if(auto&&QA.length)qplay(0,true);
-  }).catch(function(){$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔</p>'});
+  }).catch(function(){if(req!==QREQ)return;$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔</p>'});
 }
 $("qparas").innerHTML=PARAS.map(function(x,i){return '<button class="folder" data-k="juz" data-n="'+(i+1)+'" data-t="پارہ '+(i+1)+' — '+x+'"><span class="fic">✦</span><b>پارہ '+(i+1)+'<br>'+x+'<br><span class="qpl" data-auto="1">▶ سنیں</span></b></button>'}).join("");
 fetch("https://api.alquran.cloud/v1/surah").then(function(r){return r.json()}).then(function(j){
@@ -775,7 +777,7 @@ $("qlist").addEventListener("click",function(e){
   var t=e.target,b=t.closest?t.closest("[data-k]"):null;
   if(b)qopen(b.getAttribute("data-k"),b.getAttribute("data-n"),b.getAttribute("data-t"),!!(t.closest&&t.closest("[data-auto]")));
 });
-$("qback").addEventListener("click",function(){qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide")});
+$("qback").addEventListener("click",function(){QREQ++;qstop();$("qview").classList.add("hide");$("qlist").classList.remove("hide")});
 $("qview").addEventListener("click",function(e){
   var t=e.target;if(!t||!t.closest)return;
   if(t.closest("#qall")){qplay(0,true);return}
@@ -1043,7 +1045,8 @@ var BUILTIN_EV=[
 ];
 var EV_FILE=[],EV_ADMIN=[];
 function evMerge(){
-  EVENTS=BUILTIN_EV.concat(EV_FILE.filter(function(x){return !BUILTIN_EV.some(function(b){return b.u===x.u&&b.t===x.t})}),EV_ADMIN);
+  var seen={};
+  EVENTS=BUILTIN_EV.concat(EV_FILE,EV_ADMIN).filter(function(x){var k=x.t+"|"+x.u;return seen[k]?false:(seen[k]=true)});
   evCache="";render()
 }
 loadList("events",function(items){EV_FILE=items;evMerge()},"list.txt");
