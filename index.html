@@ -406,6 +406,20 @@ nav div{padding-block:10px 14px}
   };
 })();
 </script>
+<style>
+/* Quran: design 5 (جاری تلاوت) */
+#quran{--bg:#eaf0fb;--card:#fff;--text:#14233f;--muted:#4d5b78;--line:#d5deef;color:var(--text);background:var(--bg);border-radius:24px;padding:20px 14px;color-scheme:light}
+#quran h2,#quran h3,#quran .ktitle,#quran .folder b,#quran .folder small{color:#14233f;text-shadow:none}
+#quran .back,#quran .b.ghost{background:#14233f;color:#fff;border-color:#14233f}
+#quran .qon{background:#f8e7ae}
+.qres{background:#14233f;color:#fff;border-radius:24px;padding:20px;margin:0 0 16px}
+#quran .qres h3{color:#fff;margin:0 0 6px}
+.qbar{height:8px;background:#3a4a6d;border-radius:8px;margin:8px 0 14px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:#f0d48a}
+.qres button,.qrow{font:inherit;cursor:pointer;min-height:46px;width:100%;border:0}
+.qres button{background:#f0d48a;color:#14233f;border-radius:999px;font-weight:700}
+.qrow{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#14233f;border-radius:14px;padding:6px 18px;margin-bottom:8px}
+</style>
 </head>
 <body>
 
@@ -560,6 +574,18 @@ nav div{padding-block:10px 14px}
   })();
   </script>
   <div id="qlist">
+    <div class="qres">
+      <small>تلاوت جاری رکھیں</small>
+      <h3 id="qrt">سورة الفاتحة</h3>
+      <span id="qrp">ابھی شروع کریں</span>
+      <div class="qbar"><i id="qrb"></i></div>
+      <button type="button" id="qrgo">پڑھنا شروع کریں</button>
+    </div>
+    <h3>معمول کی سورتیں</h3>
+      <button type="button" class="qrow" data-k="surah" data-n="18" data-t="سورة الكهف"><b>سورة الكهف</b><span>جمعہ</span></button>
+      <button type="button" class="qrow" data-k="surah" data-n="67" data-t="سورة الملك"><b>سورة الملك</b><span>رات</span></button>
+      <button type="button" class="qrow" data-k="surah" data-n="36" data-t="سورة يس"><b>سورة يس</b><span>صبح</span></button>
+      
     <p class="qc"><button class="qt on" data-q="qparas">پارے</button> <button class="qt" data-q="qsurahs">سورتیں</button></p>
     <div class="grid fgrid" id="qparas"></div>
     <div class="grid fgrid hide" id="qsurahs"></div>
@@ -698,6 +724,7 @@ function qplay(i,all){
   if(i>=QA.length){qstop();return}
   QALL=all;QI=i;QP.src=QA[i];
   var pr=QP.play();if(pr&&pr.catch)pr.catch(function(){});
+  if(!QSINGLE)qsave(i);
   qmark();var v=document.querySelectorAll("#qtext .qv")[i];if(v&&v.scrollIntoView)v.scrollIntoView({block:"center"});
 }
 QP.onended=function(){if(QALL)qplay(QI+1,true);else qstop()};
@@ -713,6 +740,18 @@ var ASAD=["001 Surah Fatiha"].concat("Baqarah AlImran Nisa Maidah Anaam Araf Anf
 var ASADBASE="https://archive.org/download/TilawaatEQuranByMuhammadAsadAttariAndTarjumaEKanzUlImanByAbdulHabibAttari/";
 var QREC="ar.abdurrahmaansudais";try{QREC=localStorage.getItem("qrec")||QREC}catch(e){}
 var QCUR=null,QSINGLE=false,QLAST=null,QREQ=0;
+var QPOS=null,QLEN=0;try{QPOS=JSON.parse(localStorage.getItem("qpos"))}catch(e){}
+function qshow(){
+  if(!QPOS||!QPOS.len)return;
+  $("qrt").textContent=QPOS.t;$("qrp").textContent="آیت "+(QPOS.i+1)+" از "+QPOS.len;
+  $("qrb").style.width=((QPOS.i+1)/QPOS.len*100)+"%";$("qrgo").textContent="یہیں سے پڑھیں";
+}
+function qsave(i){
+  if(!QLAST||!QLEN)return;
+  QPOS={k:QLAST[0],n:QLAST[1],t:QLAST[2],i:i,len:QLEN};
+  try{localStorage.setItem("qpos",JSON.stringify(QPOS))}catch(e){}
+  qshow();
+}
 function qsetrec(v){QREC=v;QCUR=null;if(String(v).indexOf("c:")==0){var c=QCUSTOM[+String(v).slice(2)];if(c)QCUR={custom:1,url:c.u}}}
 function qrecFill(list){
   var sel=$("qrec"),groups={},order=[],h="";
@@ -734,9 +773,9 @@ $("qrec").addEventListener("change",function(){
   try{localStorage.setItem("qrec",QREC)}catch(e){}
   if(QLAST&&!$("qview").classList.contains("hide"))qopen(QLAST[0],QLAST[1],QLAST[2],play);
 });
-function qopen(kind,n,title,auto){
+function qopen(kind,n,title,auto,resume){
   var req=++QREQ;
-  QLAST=[kind,n,title];
+  QLAST=[kind,n,title];QLEN=0;
   qstop();$("qlist").classList.add("hide");$("qview").classList.remove("hide");
   $("qtitle").textContent=title;$("qctl").innerHTML="";
   $("qtext").innerHTML='<p class="empty">لوڈ ہو رہا ہے...</p>';
@@ -761,6 +800,10 @@ function qopen(kind,n,title,auto){
     });
     if(open)html+="</p>";
     $("qtext").innerHTML=html;
+    QLEN=a.length;
+    var at=(QPOS&&QPOS.k==kind&&QPOS.n==n&&QPOS.i<QLEN)?QPOS.i:0;
+    qsave(at);
+    if(resume){var v=document.querySelectorAll("#qtext .qv")[at];if(v){v.classList.add("qon");v.scrollIntoView({block:"center"})}}
     if(auto&&QA.length)qplay(0,true);
   }).catch(function(){if(req!==QREQ)return;$("qtext").innerHTML='<p class="empty">قرآن لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں، یا کچھ دیر بعد دوبارہ کوشش کریں۔</p>'});
 }
@@ -782,8 +825,14 @@ $("qview").addEventListener("click",function(e){
   var t=e.target;if(!t||!t.closest)return;
   if(t.closest("#qall")){qplay(0,true);return}
   if(t.closest("#qstop")){qstop();return}
-  var b=t.closest(".qv");if(b&&QA.length)qplay(+b.getAttribute("data-i"),true);
+  var b=t.closest(".qv");if(!b)return;
+  if(QA.length)qplay(+b.getAttribute("data-i"),true);
+  if(QSINGLE||!QA.length)qsave(+b.getAttribute("data-i"));
 });
+$("qrgo").addEventListener("click",function(){
+  if(QPOS&&QPOS.len)qopen(QPOS.k,QPOS.n,QPOS.t,false,true);else qopen("surah",1,"سورة الفاتحة");
+});
+qshow();
 var KFOLDERS=[];
 function openFolder(i){
   var f=KFOLDERS[i];if(!f)return;
