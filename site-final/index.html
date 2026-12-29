@@ -1018,6 +1018,41 @@ function hij(y,m,d){
   if(HF){try{var p={};HF.formatToParts(t).forEach(function(x){p[x.type]=x.value});var r={d:parseInt(p.day,10),m:parseInt(p.month,10),y:parseInt(p.year,10)};if(r.d&&r.m&&r.y)return r}catch(e){}}
   return g2h(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());
 }
+/* خودکار اذان: azan.mp3 اور azan-fajr.mp3 کو index.html کے ساتھ رکھیں */
+(function(){
+  var en=document.documentElement.lang=="en"||function(){try{var l=localStorage.getItem("lang");return l?l=="en":!/^ur/i.test(navigator.language)}catch(e){return false}}();
+  var on=true,done="";try{on=localStorage.getItem("azan")!="off";done=localStorage.getItem("azan-done")||""}catch(e){}
+  var au=new Audio(),ready=false;au.preload="none";
+  var b=document.createElement("button");b.type="button";
+  b.style.cssText="position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #f0d48a;background:#0b1f4b;color:#fff;font:inherit;cursor:pointer";
+  function label(t){b.textContent=t||(on?(en?"🔔 Azan on":"🔔 اذان آن"):(en?"🔕 Azan off":"🔕 اذان بند"))}
+  function unlock(){
+    if(ready||!on)return;ready=true;au.muted=true;au.src="azan.mp3";
+    au.play().then(function(){au.pause();au.muted=false}).catch(function(){au.muted=false;ready=false});
+  }
+  document.addEventListener("click",function(e){if(e.target!==b)unlock()},true);
+  b.onclick=function(){
+    if(!au.paused&&!au.muted){au.pause();label();return}
+    on=!on;try{localStorage.setItem("azan",on?"on":"off")}catch(e){}
+    label();unlock();
+  };
+  au.onended=function(){label()};
+  function tick(){
+    if(!on)return;
+    var c=CITIES[+sel.value],day=todayIn(c[4]),a=day.split("-").map(Number);
+    var T=calc(c[2],c[3],a[0],a[1],a[2],offset(c[4],a[0],a[1],a[2])),now=nowHrs(c[4]);
+    [["fajr",T.fajr+2/60],["zuhr",T.dhuhr],["asr",T.asr2],["maghrib",T.sunset],["isha",T.isha]].forEach(function(p){
+      var key=day+p[0]+sel.value,late=(now-p[1])*3600;
+      if(late<0||late>90||done==key)return;
+      done=key;try{localStorage.setItem("azan-done",key)}catch(e){}
+      au.muted=false;au.src=p[0]=="fajr"?"azan-fajr.mp3":"azan.mp3";
+      au.play().then(function(){label(en?"⏹ Stop azan":"⏹ اذان روکیں")}).catch(function(){label(en?"Azan time. Tap to allow sound":"اذان کا وقت۔ آواز کے لیے دبائیں");ready=false;
+        document.addEventListener("click",function(){au.play().then(function(){label(en?"⏹ Stop azan":"⏹ اذان روکیں")})},{once:true});
+      });
+    });
+  }
+  label();document.body.appendChild(b);setTimeout(tick,1000);setInterval(tick,10000);
+})();
 var EVENTS=[],evCache="",evOut=[];
 function parseSpec(u){var m=String(u).trim().match(/^([hHgG])\s*:\s*(\d{1,2})\s*-\s*(\d{1,2}|\*)(?:\s*-\s*(\d{4}))?$/);if(!m)return null;return{k:m[1].toLowerCase(),d:+m[2],mo:m[3]=="*"?0:+m[3],yr:m[4]?+m[4]:0}}
 function upcoming(td){
